@@ -3,7 +3,7 @@
 <title>தைப்பொங்கல் மற்றும் தைப்பூசத் திருவிழா, ஆர். நயம்பாடி</title>
 <meta name="description" content="ஆர். நயம்பாடி திருவிழா நிகழ்ச்சி விவரம், நேரலை வரவு செலவு, UPI மூலம் பணம் செலுத்துதல்.">
 <meta property="og:title" content="தைப்பொங்கல் மற்றும் தைப்பூசத் திருவிழா 2027, ஆர். நயம்பாடி"><meta property="og:description" content="நிகழ்ச்சி விவரம், நேரலை வரவு செலவு, UPI மூலம் பணம் செலுத்த."><meta property="og:type" content="website"><meta property="og:url" content="https://nayampadi.web.app/"><meta property="og:image" content="https://nayampadi.web.app/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="theme-color" content="#6d0f1c"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#6d0f1c"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="app-192.png"><link rel="apple-touch-icon" href="app-192.png"><meta name="apple-mobile-web-app-title" content="Pongal 2K27"><meta name="application-name" content="Pongal 2K27">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@700&family=Mukta+Malar:wght@400;600;700&family=Noto+Serif+Tamil:wght@800&display=swap">
 <style>
@@ -164,6 +164,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:8px 4px;text-align:end;b
 <div class="sets">
 <details class="set" open><summary><span><b>Live page for the village</b><small>Copy or open the link</small></span></summary><div class="in2"><p class="soft">Anyone with this link sees the totals, graphs and expense items, without signing in. It never shows what each house paid.</p>
 <div class="chips"><button id="cpLive">Copy live link</button><button id="seeLive">See live page</button><button id="cpCom">Copy committee sign-in link</button></div></div></details>
+<details class="set"><summary><span><b>PDF reports</b><small>Each street, or everything with expenses</small></span></summary><div class="in2"><p class="soft">These show what each house paid. Share them only with people who should see that.</p><div class="chips"><button data-pdf="all" class="go">Overall report</button><button data-pdf="P">Periya street</button><button data-pdf="S">South street</button><button data-pdf="N">North street</button><button data-pdf="K">Katraja street</button></div><p class="err" id="ePdf" role="alert"></p></div></details>
 <details class="set sup"><summary><span><b>Committee access</b><small>Add or remove admins and collectors</small></span></summary><div class="in2"><p class="soft">Only you, the super admin, can give or remove access. Admins can enter payments and expenses, remove entries and edit houses. Collectors can enter house payments and remove only their own.</p>
 <div id="mem"></div>
 <form id="fMem" style="display:grid;gap:12px;margin-top:14px" autocomplete="off"><label>Google email<input id="mEmail" type="email" maxlength="120" required></label><label>Name shown on receipts<input id="mName" maxlength="40" required></label><label>Access<select id="mRole"><option value="admin">Admin</option><option value="collector">Collector</option></select></label><p class="err" id="eMem" role="alert"></p><button class="go" id="bMem">Give access</button></form></div></details>
@@ -558,6 +559,10 @@ const cell=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s)&&isNaN(s))s="'"+s;retur
 const CSV={houses:()=>[['House','Street','Name','Fixed','Paid','Balance','Gave in 2026','Phone','Status'],...H.map(h=>[h.id,ST[h.st],h.name,h.fixed,h.paid,h.due,h.last,h.phone,h.off?'Not collecting':''])],
 receipts:()=>[['Receipt','House','Name','Amount','Mode','Date','Collected by','Cancelled'],...live('receipts').map(r=>[r.no,r.house,H.find(h=>h.id===r.house)?.name,r.amt,r.mode,r.date,r.by,r.void?r.why:''])],
 spends:()=>[['Item','Type','Amount','Mode','Date','Paid out by','Cancelled'],...live('spends').map(r=>[E.find(x=>x.id===r.head)?.name,r.kind,r.amt,r.mode,r.date,r.by,r.void?r.why:''])]};
+async function pdf(k,b){const o=b.textContent,er=$('ePdf');er.textContent='';if(!ready){er.textContent='Load the house list first.';return}b.disabled=true;b.textContent='Making PDF…';
+ try{if(!window.REPORT)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='report.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});const all=k==='all',n=all?'Overall accounts':ST[k]+' street';
+  const f=await REPORT({H,E,income:live('income'),receipts:live('receipts'),spends:live('spends'),ST,year:YEAR,village:VIL,rs,dmy,street:all?null:k,title:n,now:new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})+(synced?'':'. Not connected: newer entries may be missing')});
+  saveFile(`Pongal-${YEAR}-${all?'overall':ST[k]+'-street'}-${today()}.pdf`,f,'application/pdf')}catch{er.textContent='The PDF could not be made. Check the internet and try again.'}b.disabled=false;b.textContent=o}
 const saveFile=(n,t,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if('close' in d)b.closest('dialog').close();
@@ -571,6 +576,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(d.tm){const x=TEAM[d.tm];if(b.dataset.sure)fs.doc('site/team').update({list:FV().arrayRemove(x)}).catch(z=>$('eTm').textContent=why(z));else{b.dataset.sure=1;b.textContent='Tap again to remove'}}
  else if(d.void){const r=D[d.c][d.void];voiding={c:d.c,id:d.void};$('fVoid').reset();$('eVoid').textContent='';$('vTxt').textContent=`${rs(r.amt)}, ${r.no||r.kind||r.what}, entered by ${r.by}`;$('dVoid').showModal()}
  else if(d.pic){const x=item(),q=x.pays.find(z=>z.id===d.pic);if(q)sharePic(x,q,b)}
+ else if(d.pdf)pdf(d.pdf,b);
  else if(d.csv){saveFile(`pongal-${YEAR}-${d.csv}.csv`,'\ufeff'+CSV[d.csv]().map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv')}
  else if(d.rm){if(b.dataset.sure){fs.doc('members/'+d.rm).delete().catch(x=>$('eMem').textContent=why(x))}else{b.dataset.sure=1;b.textContent='Tap again to remove'}}
 });
