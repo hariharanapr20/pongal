@@ -4,9 +4,9 @@ window.PONGAL = {
   year: 2027,
   village: "R. Nayampadi",
   firebase: {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    appId: ""
+    apiKey: "AIzaSyBiezdrvX9bRsjPRBpquFvm_GicZSfQI4w",
+    authDomain: "nayambadi-pongal-2027.firebaseapp.com",
+    projectId: "nayambadi-pongal-2027",
+    appId: "1:760650605506:web:551ca6ebeaf0dc5407ac5b"
   }
 };
