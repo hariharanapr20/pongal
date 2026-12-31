@@ -6,10 +6,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@700&family=Mukta+Malar:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0f10);--ink:light-dark(#2b1012,#fbeedd);--soft:light-dark(#74565a,#cdb0a5);--line:light-dark(#ecdcd3,#48292b);--field:light-dark(#fff6da,#2e1a1a);--red:light-dark(#a8142c,#ff8d8d);--btn:#a8142c;--sun:light-dark(#f7b90f,#7a4a00);--sunink:light-dark(#3a0c10,#fff1cf)}
+/* Clear full-height digits for all amounts */
+@font-face{font-family:Digits;font-weight:400;src:local("Roboto"),local("Arial"),local("ArialMT"),local("Helvetica"),local("Liberation Sans");unicode-range:U+30-39}
+@font-face{font-family:Digits;font-weight:600 700;src:local("Roboto Bold"),local("Roboto-Bold"),local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica-Bold"),local("Liberation Sans Bold");unicode-range:U+30-39}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0f10);--ink:light-dark(#2b1012,#fbeedd);--soft:light-dark(#74565a,#cdb0a5);--line:light-dark(#ecdcd3,#48292b);--field:light-dark(#fff6da,#2e1a1a);--red:light-dark(#a8142c,#ff8d8d);--btn:#a8142c;--sun:light-dark(#f7b90f,#7a4a00);--sunink:light-dark(#3a0c10,#fff1cf);--card:light-dark(#fff,#281617);--in:light-dark(#257de0,#338ced);--in2:light-dark(#84b9f3,#1757ac);--outc:light-dark(#f47230,#e76624);--m1:light-dark(#00b894,#00a888);--m2:light-dark(#f2a600,#d28e05);--m3:light-dark(#ee7fac,#e24d8b);--track:light-dark(#efe5df,#4a3032)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Mukta Malar",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Digits,"Mukta Malar",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
 h1,h2{font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;line-height:1.1;margin:0}h2{font-size:24px}
 .in{max-width:860px;margin:auto;padding-inline:16px}
 button,input,select{font:inherit;color:inherit;min-height:46px;border-radius:10px}
@@ -32,8 +35,14 @@ header svg{position:absolute;right:4px;bottom:-6px;width:clamp(112px,31vw,190px)
 .bar{height:12px;border-radius:9px;background:color-mix(in srgb,currentColor 18%,transparent);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--btn);border-radius:9px}
 header .bar{margin-top:8px;width:60%}
+#gotof{max-width:calc(100% - clamp(118px,32vw,200px))}
+.hbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px}.pill i{width:10px;height:10px;border-radius:50%;border:2px solid currentColor}
+.pill.on i{background:#0b7a1c;border-color:var(--sunink);animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}
+#toSign{background:var(--bg);color:var(--ink);border-color:transparent}
 </style>
 <header><div class="in">
+<div class="hbar"><span id="pill" class="pill" role="status"><i></i><span id="pillT">Connecting</span></span><button id="toSign">Committee sign in</button></div>
 <h1 id="ttl">Pongal festival fund</h1><p id="vil"></p>
 <div id="got">₹0</div><p id="gotof">Loading</p><div class="bar"><i id="gotbar" style="width:0"></i></div>
 <svg viewBox="0 -14 200 184" aria-hidden="true"><g stroke-linecap="round" fill="none"><path d="M28 168 48 12M166 168 146 12" stroke="#5b2140" stroke-width="10"/><path d="m31 142 8 1M36 108l8 1M40 74l8 1M44 40l8 1M159 142l-8 1M154 108l-8 1M150 74l-8 1M146 40l-8 1" stroke="#c98aa5" stroke-width="3"/><path d="M48 14C30 4 14 14 6 34M48 14C44-2 62-4 78 8M146 14c18-10 34 0 42 20M146 14c4-16-14-18-30-6" stroke="#3f7d35" stroke-width="7"/></g><path d="M62 78c-34 26-26 78 8 84h50c34-6 42-58 8-84z" fill="#b5482a"/><path d="M128 78c34 26 26 78-8 84h-18c30-14 38-56 14-84z" fill="#8d3019"/><path d="M58 66h74v13H58z" fill="#d06a3c"/><path d="M56 68c-2-18 12-24 20-16 6-16 30-16 36-1 12-6 24 4 20 17-4 12-12 4-16 12-5 11-13 3-17-3-7 9-17 3-21-3-8 8-20 6-22-6z" fill="#fffaf0"/><path d="M52 112q43 16 86 0" stroke="#f7d36a" stroke-width="5" fill="none"/><g fill="#fffaf0"><circle cx="75" cy="133" r="4"/><circle cx="95" cy="136" r="4"/><circle cx="115" cy="133" r="4"/></g></svg>
@@ -53,8 +62,18 @@ main{padding-block:18px}
 .top{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
 #note{background:var(--field);padding:12px 16px;border-radius:10px;margin-bottom:14px}
 .line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
-body:not(.admin) .adm,body.out nav{display:none!important}
+body:not(.admin) .adm,body:not(.super) .sup,body.out nav{display:none!important}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:var(--field);border-radius:12px;padding:14px}.trio b{display:block;font-size:clamp(18px,5.6vw,30px)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tiles>span{background:var(--field);border-radius:12px;padding:12px 14px;font-size:15px}.tiles b{display:block;font-size:clamp(21px,5.6vw,28px);line-height:1.2}.tiles small{color:var(--soft);font-size:14px}
+.dash{display:grid;gap:14px;margin-top:14px;grid-template-columns:minmax(0,1fr)}
+.two2{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.card h2{font-size:21px}.card>p{margin:2px 0 8px}.sign{max-width:460px;margin:auto}.sign .go{width:100%}
+@media(min-width:760px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.dash{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-column:1/-1}.two2{align-content:stretch}body.lv .in{max-width:1080px}}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}.key span{display:inline-flex;align-items:center;gap:7px}.key i{width:12px;height:12px;border-radius:3px;flex:none}
+.plot{position:relative;margin-top:8px}.plot svg{display:block;width:100%;touch-action:pan-y}.plot text{fill:var(--soft);font-size:13px;font-family:inherit}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 10px;font-size:14px;line-height:1.35;white-space:nowrap;z-index:2}
+.seg{display:flex;gap:2px;height:22px;margin:12px 0}.seg i{border-radius:4px;min-width:3px}
+.hb{padding:8px 0}.hb .t{height:14px;border-radius:0 4px 4px 0;margin-top:4px}.hb .t i{display:block;height:100%;border-radius:0 4px 4px 0;min-width:2px}.hb .top{flex-wrap:nowrap;align-items:baseline}
+summary{cursor:pointer;padding:11px 0;font-weight:600}
 .big{font:700 40px/1.1 "Baloo Thambi 2",sans-serif}
 section>h2:not(:first-child){margin-top:30px}
 table{width:100%;border-collapse:collapse}th,td{padding:8px 4px;text-align:end;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:start}
@@ -62,11 +81,22 @@ table{width:100%;border-collapse:collapse}th,td{padding:8px 4px;text-align:end;b
 <main class="in">
 <div id="note" role="status">Opening the register…</div>
 <section id="v-live" hidden>
-<div class="trio" id="lTrio"></div>
-<h2>Collection by street</h2><div id="lSt"></div>
-<h2>Where the money went</h2><div id="lEx"></div>
+<p id="lNone" class="soft" hidden>The figures and graphs will appear here when the committee starts the collection.</p>
+<div id="dash">
+<div class="tiles" id="lTrio"></div>
+<div class="dash">
+<div class="card wide"><h2>Money received and spent</h2><p class="soft">Running total, day by day</p><div class="key" id="kTime"></div><div class="plot" id="cTime"></div><details><summary>Show these figures as a table</summary><div id="tTime"></div></details></div>
+<div class="card"><h2>Received each day</h2><p class="soft" id="dayT"></p><div class="plot" id="cDay"></div></div>
+<div class="two2"><div class="card"><h2>Houses</h2><p class="soft">How many houses have paid</p><div id="cHs"></div></div><div class="card"><h2>How people paid</h2><p class="soft">House payments only</p><div id="cMd"></div></div></div>
+<div class="card"><h2>Collection by street</h2><p class="soft">Collected, out of the fixed amount</p><div id="cSt"></div></div>
+<div class="card"><h2>Where the money went</h2><p class="soft">Expenses, biggest first</p><div id="lEx"></div></div>
+</div></div>
 <p class="soft" id="lAt"></p>
-<p id="inBox"><button id="login" class="go">Committee sign in with Google</button></p><p class="err" id="eLog" role="alert"></p>
+</section>
+<section id="v-sign" hidden><div class="card sign">
+<h2>Committee sign in</h2><p>For the people who collect the money. Only a Google account that the super admin has added can enter.</p>
+<p><button id="login" class="go">Sign in with Google</button></p><p class="err" id="eLog" role="alert"></p>
+<p><button id="toLive">Back to the live page</button></p></div>
 </section>
 <section id="v-collect" hidden>
 <label for="q">Find a house</label><input id="q" type="search" placeholder="Name in Tamil or English, or number" autocomplete="off">
@@ -92,12 +122,12 @@ table{width:100%;border-collapse:collapse}th,td{padding:8px 4px;text-align:end;b
 <h2>Collected by</h2><p class="soft">What each person has received, to match when they hand over the money.</p><div id="byWho"></div>
 </section>
 <section id="v-more" hidden>
-<h2>Live page for the village</h2><p class="soft">Anyone with this link sees street totals and expenses. It never shows house names.</p>
-<div class="chips"><button id="cpLive">Copy live link</button><button id="seeLive">See live page</button></div>
-<div class="adm"><h2 style="margin-top:30px">Committee</h2><p class="soft">Admins can do everything. Collectors can enter house payments and see all pages.</p>
+<h2>Live page for the village</h2><p class="soft">Anyone with this link sees the totals, graphs and expense items, without signing in. It never shows house names.</p>
+<div class="chips"><button id="cpLive">Copy live link</button><button id="seeLive">See live page</button><button id="cpCom">Copy committee sign-in link</button></div>
+<div class="sup"><h2 style="margin-top:30px">Committee access</h2><p class="soft">Only you, the super admin, can give or remove access. Admins can enter payments and expenses, cancel entries and edit houses. Collectors can only enter house payments.</p>
 <div id="mem"></div>
-<form id="fMem" style="display:grid;gap:12px;margin-top:14px" autocomplete="off"><label>Google email<input id="mEmail" type="email" maxlength="120" required></label><label>Name shown on receipts<input id="mName" maxlength="40" required></label><label>Access<select id="mRole"><option value="collector">Collector</option><option value="admin">Admin</option></select></label><p class="err" id="eMem" role="alert"></p><button class="go" id="bMem">Give access</button></form>
-<h2 style="margin-top:30px">House list</h2><p class="soft">Load the starting list once, before collection begins.</p><label>Starting list file<input id="impF" type="file" accept=".json,application/json"></label><p><button id="bImp">Load list</button></p><p class="err" id="eImp" role="alert"></p></div>
+<form id="fMem" style="display:grid;gap:12px;margin-top:14px" autocomplete="off"><label>Google email<input id="mEmail" type="email" maxlength="120" required></label><label>Name shown on receipts<input id="mName" maxlength="40" required></label><label>Access<select id="mRole"><option value="admin">Admin</option><option value="collector">Collector</option></select></label><p class="err" id="eMem" role="alert"></p><button class="go" id="bMem">Give access</button></form></div>
+<div class="adm"><h2 style="margin-top:30px">House list</h2><p class="soft">Load the starting list once, before collection begins.</p><label>Starting list file<input id="impF" type="file" accept=".json,application/json"></label><p><button id="bImp">Load list</button></p><p class="err" id="eImp" role="alert"></p></div>
 <div style="margin-top:30px"><h2>Backup</h2><p class="soft">Download these every evening during collection. The first three open in Excel.</p><div class="chips"><button data-csv="houses">Houses</button><button data-csv="receipts">Payments</button><button data-csv="spends">Expenses</button><button id="nextY" class="adm">List for next year</button></div></div>
 <h2 style="margin-top:30px">Account</h2><p id="who"></p><p><button id="logout">Sign out</button></p><p class="err" id="eOut" role="alert"></p>
 </section>
@@ -149,7 +179,7 @@ dialog form{display:grid;gap:12px;margin-top:14px}
 const C=window.PONGAL||{},$=i=>document.getElementById(i),YEAR=+C.year||2027,VIL=C.village||'',ST={P:'Periya',S:'South',N:'North',K:'Katraja'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const num=v=>Number.isFinite(+v)?+v:0,rs=n=>(n<0?'−':'')+'₹'+Math.abs(num(n)).toLocaleString('en-IN');
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},today=()=>iso(Date.now());
 const dmy=s=>String(s||'').split('-').reverse().join('/');
 const amount=s=>{const t=String(s).replace(/[,\s₹]/g,'');return /^\d+$/.test(t)&&+t>0&&+t<=1e7?+t:0};
 /* Search: compare consonants only, so "venkatesh" finds the Tamil spelling */
@@ -157,7 +187,7 @@ const TA={க:'k',ங:'n',ச:'s',ஞ:'n',ட:'t',ண:'n',த:'t',ந:'n',ப:'p
 const LA={g:'k',c:'k',q:'k',d:'t',b:'p',f:'p',j:'s',w:'v',z:'l'};
 const skel=s=>[...s.toLowerCase().replace(/ch|sh/g,'s').replace(/x/g,'ks')].map(c=>TA[c]??LA[c]??(/[a-z]/.test(c)&&!/[aeiouh]/.test(c)?c:/\s/.test(c)?' ':'')).join('').replace(/([a-z])\1+/g,'$1');
 const D={base:{},houses:{},receipts:{},heads:{},spends:{},income:{}};
-let db=null,fs=null,me=null,PUB=null,M={},offline=true,lastPub='',synced=false,tab='live',st='P',pst='all',ctx=null,pend=null,voiding=null,H=[],E=[],ready=false;
+let db=null,fs=null,me=null,PUB=null,M={},offline=true,lastPub='',synced=false,tab='live',sup=false,pubLive=false,st='P',pst='all',ctx=null,pend=null,voiding=null,H=[],E=[],ready=false;
 const TABS={collect:'Collect',pending:'Pending',expenses:'Expenses',balance:'Balance',more:'More'};
 const live=c=>Object.entries(D[c]).map(([id,d])=>({id,...d})).sort((a,b)=>num(a.at)-num(b.at));
 const sum=(a,f)=>a.reduce((t,x)=>t+num(f(x)),0);
@@ -178,25 +208,73 @@ function draw(){
  build();const t=tot(),pc=t.fix?t.got/t.fix*100:0;
  $('got').textContent=rs(t.got);$('gotof').textContent=ready?`of ${rs(t.fix)}, ${Math.round(pc)}%`:'Loading';$('gotbar').style.width=Math.min(100,pc)+'%';
  $('tabs').innerHTML=Object.entries(TABS).map(([k,n])=>`<button data-tab="${k}" ${k===tab?'aria-current="page"':''}>${n}</button>`).join('');
- for(const k of ['live',...Object.keys(TABS)])$('v-'+k).hidden=k!==tab;$('inBox').hidden=true;
+ for(const k of ['live',...Object.keys(TABS)])$('v-'+k).hidden=k!==tab;$('v-sign').hidden=true;$('toSign').hidden=true;document.body.classList.toggle('lv',tab==='live');pill(navigator.onLine&&synced);
  ({collect:dCollect,pending:dPend,expenses:dExp,balance:dBal,more:dMore,live:dLive})[tab]();if($('dPay').open)dSheet();
 }
 const LST=(k,a,b)=>{const p=b?a/b*100:0;return `<div style="padding:9px 0"><div class="top"><b>${esc(ST[k])}</b><span>${rs(a)} of ${rs(b)}, ${Math.round(p)}%</span></div><div class="bar"><i style="width:${Math.min(100,p)}%"></i></div></div>`};
-function dLive(){
- const p=me&&ready?summary():PUB;if(!me){for(const k in TABS)$('v-'+k).hidden=true;$('v-live').hidden=false;$('inBox').hidden=false}
- if(!p){$('lTrio').innerHTML=$('lSt').innerHTML=$('lEx').innerHTML='';$('gotof').textContent='Collection has not started';return}
- const pc=p.fix?p.got/p.fix*100:0;$('got').textContent=rs(p.got);$('gotof').textContent=`of ${rs(p.fix)}, ${Math.round(pc)}%`;$('gotbar').style.width=Math.min(100,pc)+'%';
- $('lTrio').innerHTML=[['Money received',num(p.got)+num(p.inc)],['Spent',p.out],['In hand',num(p.got)+num(p.inc)-num(p.out)]].map(([a,b])=>`<span>${a}<b>${rs(b)}</b></span>`).join('');
- $('lSt').innerHTML=Object.keys(ST).map(k=>LST(k,num(p.st?.[k]?.a),num(p.st?.[k]?.b))).join('');
- $('lEx').innerHTML=(p.ex||[]).map(x=>`<div class="line"><span>${esc(x.n)}</span><b>${rs(x.a)}</b></div>`).join('')||'<p class="soft">No expenses entered yet.</p>';
- $('lAt').textContent=p.at?'Updated '+new Date(num(p.at)).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'';
+/* Live page */
+const pill=on=>{$('pill').classList.toggle('on',!!on);$('pillT').textContent=on?'Live':navigator.onLine?'Connecting':'No internet'};
+const short=n=>'₹'+(n>=1e5?+(n/1e5).toFixed(2)+'L':n>=1e3?+(n/1e3).toFixed(1)+'K':n);
+const dm=d=>new Date(d+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}),next=(d,n)=>{const x=new Date(d+'T00:00');x.setDate(x.getDate()+n);return iso(x)};
+const key=(c,n,v)=>`<span><i style="background:var(--${c})"></i>${n}${v==null?'':` <b>${v}</b>`}</span>`;
+function ticks(m){const e=10**Math.floor(Math.log10(m/3||1)),s=[1,2,2.5,5,10].map(x=>x*e).find(x=>m/x<=4)||m,o=[];for(let v=0;;v+=s){o.push(v);if(v>=m)return o}}
+/* One plot for lines or columns. rows: [{d, v:[…]}], cols: colour of each series */
+function plot(el,rows,cols,names,lines){
+ const W=el.clientWidth;if(!W)return;const Hh=lines?240:200,L=52,R=W-14,T=12,B=Hh-26,tk=ticks(Math.max(1,...rows.flatMap(r=>r.v))),mx=tk[tk.length-1];
+ const t0=+new Date(rows[0].d+'T00:00'),t1=+new Date(rows[rows.length-1].d+'T00:00'),bw=(R-L)/rows.length;
+ const X=lines?i=>L+(R-L)*(new Date(rows[i].d+'T00:00')-t0)/(t1-t0||1):i=>L+bw*(i+.5),Y=v=>B-(B-T)*v/mx,f=x=>x.toFixed(1);
+ let s=tk.map(v=>`<line x1="${L}" x2="${R}" y1="${f(Y(v))}" y2="${f(Y(v))}" stroke="var(--line)"/><text x="${L-8}" y="${f(Y(v)+4)}" text-anchor="end">${short(v)}</text>`).join('');
+ let last=-99;const xs=rows.map((_,i)=>i),end=xs.length-1;for(const i of xs){const x=X(i);if(i!==end&&(x-last<62||X(end)-x<62))continue;last=x;s+=`<text x="${f(x)}" y="${Hh-6}" text-anchor="${i===end&&lines?'end':i===0&&lines?'start':'middle'}">${dm(rows[i].d)}</text>`}
+ if(lines)cols.forEach((c,k)=>{const p=rows.map((r,i)=>f(X(i))+' '+f(Y(r.v[k]))).join('L');s+=`<path d="M${p}L${f(X(end))} ${B}L${f(X(0))} ${B}Z" fill="var(--${c})" opacity=".1"/><path d="M${p}" fill="none" stroke="var(--${c})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${f(X(end))}" cy="${f(Y(rows[end].v[k]))}" r="5" fill="var(--${c})" stroke="var(--card)" stroke-width="2"/>`});
+ else{const w=Math.min(24,bw-2);rows.forEach((r,i)=>{if(!r.v[0])return;const x=X(i)-w/2,y=Y(r.v[0]),q=Math.min(4,B-y);s+=`<path d="M${f(x)} ${B}V${f(y+q)}q0 ${-q} ${q} ${-q}h${f(w-2*q)}q${q} 0 ${q} ${q}V${B}Z" fill="var(--${cols[0]})"/>`})}
+ el.innerHTML=`<svg height="${Hh}" viewBox="0 0 ${W} ${Hh}" tabindex="0" role="img" aria-label="${esc(names.map((n,k)=>n+' '+rs(lines?rows[end].v[k]:sum(rows,r=>r.v[k]))).join(', '))}. Use the arrow keys to read each day.">${s}<line class="cr" y1="${T}" y2="${B}" stroke="var(--soft)" hidden/></svg><div class="tip" hidden></div>`;
+ const svg=el.firstChild,tip=el.lastChild,cr=svg.querySelector('.cr');let at=end;
+ const show=i=>{at=i;const x=X(i);cr.setAttribute('x1',x);cr.setAttribute('x2',x);cr.removeAttribute('hidden');tip.hidden=false;tip.innerHTML=`<b>${dm(rows[i].d)}</b><br>`+names.map((n,k)=>n+' '+rs(rows[i].v[k])).join('<br>');tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x-tip.offsetWidth/2))+'px'},hide=()=>{cr.setAttribute('hidden','');tip.hidden=true};
+ svg.onpointermove=svg.onpointerdown=e=>{const x=e.clientX-svg.getBoundingClientRect().left;show(xs.reduce((a,i)=>Math.abs(X(i)-x)<Math.abs(X(a)-x)?i:a,0))};
+ svg.onpointerleave=svg.onblur=hide;svg.onfocus=()=>{if(svg.matches(':focus-visible'))show(at)};svg.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();show(Math.max(0,Math.min(end,at+k)))}};
 }
-function summary(){const t=tot(),st={};for(const k in ST){const L=H.filter(h=>h.st===k);st[k]={a:sum(L,h=>h.paid),b:sum(L.filter(h=>!h.off),h=>h.fixed)}}return {got:t.got,fix:t.fix,inc:t.inc,out:t.out,st,ex:E.filter(x=>x.paid).map(x=>({n:String(x.name),a:x.paid}))}}
-let pubT;function pushPub(){clearTimeout(pubT);if(!me||!ready||!synced)return;pubT=setTimeout(()=>{if(!me||!synced)return;const p=summary(),j=JSON.stringify(p);if(j===lastPub)return;lastPub=j;fs.doc('public/'+YEAR).set({...p,at:Date.now()}).catch(()=>{lastPub=''})},1200)}
-const plain=p=>JSON.stringify({got:p.got,fix:p.fix,inc:p.inc,out:p.out,st:Object.fromEntries(Object.keys(ST).map(k=>[k,{a:p.st?.[k]?.a,b:p.st?.[k]?.b}])),ex:(p.ex||[]).map(x=>({n:x.n,a:x.a}))});
+const seg=L=>{const t=sum(L,x=>x[2]);return `<div class="seg" aria-hidden="true">${t?L.filter(x=>x[2]).map(([c,,v])=>`<i style="background:var(--${c});flex:${v}"></i>`).join(''):'<i style="background:var(--track);flex:1"></i>'}</div>`};
+const hbar=(n,v,txt,max,c,tr)=>`<div class="hb"><div class="top"><span style="overflow-wrap:anywhere">${esc(n)}</span><b style="white-space:nowrap">${txt}</b></div><div class="t" style="${tr?'background:var(--track)':''}"><i style="background:var(--${c});width:${max?Math.min(100,Math.max(0,v/max*100)):0}%"></i></div></div>`;
+let drawn='';
+function dLive(){
+ const p=me&&ready?summary():PUB;
+ if(!me){const sg=location.hash==='#committee';for(const k in TABS)$('v-'+k).hidden=true;$('v-live').hidden=sg;$('v-sign').hidden=!sg;$('toSign').hidden=sg;document.body.classList.toggle('lv',!sg);pill(pubLive)}
+ $('dash').hidden=!p;$('lNone').hidden=!!p;
+ if(!p){$('lAt').textContent='';$('gotof').textContent='Collection has not started';return}
+ const pc=p.fix?p.got/p.fix*100:0;$('got').textContent=rs(p.got);$('gotof').textContent=`of ${rs(p.fix)} from houses, ${Math.round(pc)}%`;$('gotbar').style.width=Math.min(100,pc)+'%';
+ $('lAt').textContent=p.at?'Updated '+new Date(num(p.at)).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'';
+ if($('v-live').hidden)return;const sig=plain(p)+$('cTime').clientWidth;if(sig===drawn)return;drawn=sig;
+ const rec=num(p.got)+num(p.inc),hs=p.hs||{},f=num(hs.f),h=num(hs.p),n=num(hs.n),all=f+h+n,md=p.md||{};
+ $('lTrio').innerHTML=[['Money received',rs(rec),p.inc?`Houses ${rs(p.got)}, other ${rs(p.inc)}`:'From houses'],['Spent',rs(p.out),(p.ex||[]).length+' expense items'],['In hand',rs(rec-num(p.out)),'Received minus spent'],['Houses paid',f+h,`of ${all} houses`]].map(([a,b,c])=>`<span>${a}<b>${b}</b><small>${c}</small></span>`).join('');
+ const D0=(p.day||[]).filter(x=>isDay.test(x.d));
+ $('kTime').innerHTML=key('in','Received',rs(rec))+key('outc','Spent',rs(p.out));
+ if(D0.length){let c=0,e=0;const run=[{d:next(D0[0].d,-1),v:[0,0]},...D0.map(x=>({d:x.d,v:[c+=num(x.c),e+=num(x.e)]}))];plot($('cTime'),run,['in','outc'],['Received','Spent'],true);
+  $('tTime').innerHTML=`<table><thead><tr><th>Day</th><th>Received</th><th>Spent</th></tr></thead><tbody>${D0.map(x=>`<tr><td>${dm(x.d)}</td><td>${rs(x.c)}</td><td>${rs(x.e)}</td></tr>`).join('')}</tbody></table>`;
+  const end=D0[D0.length-1].d,by=Object.fromEntries(D0.map(x=>[x.d,num(x.c)])),span=Math.max(7,Math.min(14,Math.round((new Date(end)-new Date(D0[0].d))/864e5)+1));
+  $('dayT').textContent=`${span} days up to ${dm(end)}`;plot($('cDay'),Array.from({length:span},(_,i)=>{const d=next(end,i-span+1);return {d,v:[by[d]||0]}}),['in'],['Received'],false)}
+ else{$('cTime').innerHTML=$('cDay').innerHTML='<p class="soft">The graph starts with the first entry.</p>';$('tTime').innerHTML=$('dayT').textContent=''}
+ const HS=[['in','Fully paid',f],['in2','Part paid',h],['track','Not paid yet',n]];$('cHs').innerHTML=seg(HS)+`<div class="key">${HS.map(x=>key(...x)).join('')}</div>`;
+ $('cSt').innerHTML=Object.keys(ST).map(k=>{const a=num(p.st?.[k]?.a),b=num(p.st?.[k]?.b);return hbar(ST[k],a,`${rs(a)} of ${rs(b)}`,b,'in',1)}).join('');
+ const MD=[['m1','Cash',num(md.Cash)],['m2','UPI',num(md.UPI)],['m3','Bank',num(md.Bank)]];$('cMd').innerHTML=seg(MD)+`<div class="key">${MD.map(([c,a,v])=>key(c,a,rs(v))).join('')}</div>`;
+ const X=[...(p.ex||[])].sort((a,b)=>num(b.a)-num(a.a));$('lEx').innerHTML=X.map(x=>hbar(x.n,num(x.a),rs(x.a),num(X[0].a),'outc')).join('')||'<p class="soft">No expenses entered yet.</p>';
+}
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!$('v-live').hidden)dLive()},150)});
+for(const k of ['online','offline'])addEventListener(k,()=>{if(!navigator.onLine)pubLive=false;draw()});
+/* Totals only. A wrong year typed in a date falls back to the day of entry. */
+const isDay=/^\d{4}-\d{2}-\d{2}$/,dayOf=r=>isDay.test(r.date)&&r.date>=YEAR-1+'-07-01'&&r.date<=YEAR+'-06-30'&&!isNaN(new Date(r.date+'T00:00'))?r.date:iso(num(r.at)||Date.now());
+function summary(){
+ const t=tot(),st={},dd={},md={Cash:0,UPI:0,Bank:0},on=H.filter(h=>!h.off||h.paid),add=(r,k)=>{if(!r.void)(dd[dayOf(r)]??={c:0,e:0})[k]+=num(r.amt)};
+ for(const k in ST){const L=H.filter(h=>h.st===k);st[k]={a:sum(L,h=>h.paid),b:sum(L.filter(h=>!h.off),h=>h.fixed)}}
+ for(const h of H)for(const r of h.pays){add(r,'c');if(!r.void&&r.mode in md)md[r.mode]+=num(r.amt)}
+ live('income').forEach(r=>add(r,'c'));for(const x of E)for(const r of x.pays)add(r,'e');
+ const f=on.filter(h=>h.paid&&!h.due).length,p=on.filter(h=>h.paid&&h.due).length;
+ return {got:t.got,fix:t.fix,inc:t.inc,out:t.out,st,ex:E.filter(x=>x.paid).map(x=>({n:String(x.name),a:x.paid})),day:Object.keys(dd).sort().map(d=>({d,...dd[d]})),hs:{f,p,n:on.length-f-p},md};
+}
+let pubT;function pushPub(){clearTimeout(pubT);if(!me||!ready||!synced)return;pubT=setTimeout(()=>{if(!me||!synced)return;const p=summary(),j=plain(p);if(j===lastPub)return;lastPub=j;fs.doc('public/'+YEAR).set({...p,at:Date.now()}).catch(()=>{lastPub=''})},1200)}
+const plain=p=>JSON.stringify({got:p.got,fix:p.fix,inc:p.inc,out:p.out,st:Object.fromEntries(Object.keys(ST).map(k=>[k,{a:p.st?.[k]?.a,b:p.st?.[k]?.b}])),ex:(p.ex||[]).map(x=>({n:x.n,a:x.a})),day:(p.day||[]).map(x=>({d:x.d,c:x.c,e:x.e})),hs:{f:p.hs?.f,p:p.hs?.p,n:p.hs?.n},md:{Cash:p.md?.Cash,UPI:p.md?.UPI,Bank:p.md?.Bank}});
 function dMore(){
- $('who').textContent=`${me.name}, ${me.email} (${me.role==='admin'?'Admin':'Collector'})`;
- $('mem').innerHTML=Object.entries(M).map(([e,m])=>`<div class="line"><span style="overflow-wrap:anywhere"><b>${esc(m.name)}</b> <small class="soft">${m.role==='admin'?'Admin':'Collector'}<br>${esc(e)}</small></span>${e===me.email?'<span class="soft">You</span>':`<button data-rm="${esc(e)}">Remove</button>`}</div>`).join('');
+ $('who').textContent=`${me.name}, ${me.email} (${sup?'Super admin':me.role==='admin'?'Admin':'Collector'})`;
+ $('mem').innerHTML=Object.entries(M).map(([e,m])=>`<div class="line"><span style="overflow-wrap:anywhere"><b>${esc(m.name)}</b> <small class="soft">${e===me.email?'Super admin':m.role==='admin'?'Admin':'Collector'}<br>${esc(e)}</small></span>${e===me.email?'<span class="soft">You</span>':`<button data-rm="${esc(e)}">Remove</button>`}</div>`).join('');
 }
 function dCollect(){
  const q=$('q').value.trim(),k=skel(q).trim();chips('streets',q?'':st);
@@ -303,10 +381,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
 $('q').oninput=dCollect;$('pf').onchange=dPend;$('addHouse').onclick=()=>edit('house');$('addHead').onclick=()=>edit('head');$('bEdit').onclick=()=>edit(ctx.t,item());
 $('addIncome').onclick=()=>{pend=null;$('fInc').reset();$('eInc').textContent='';$('dInc').showModal()};
 $('copyPend').onclick=e=>copy(`Pongal festival ${YEAR}, ${VIL}\nPending: ${pst==='all'?'all streets':ST[pst]+' street'}\n\n`+pendList().map(h=>`${h.id} ${h.name}: ${rs(h.due)}`).join('\n')+`\n\nTotal: ${rs(sum(pendList(),h=>h.due))}`,e.target);
-const hash=()=>{const k=location.hash.slice(1);if(me&&(TABS[k]||k==='live')&&k!==tab){tab=k;draw()}};addEventListener('hashchange',hash);
+const hash=()=>{const k=location.hash.slice(1);if(!me){dLive();return}if((TABS[k]||k==='live')&&k!==tab){tab=k;draw()}};addEventListener('hashchange',hash);
 const say=t=>{$('note').textContent=t;$('note').hidden=!t},stamp=()=>firebase.firestore.FieldValue.serverTimestamp();
 const liveUrl=()=>location.href.split('#')[0]+'#live';
-$('cpLive').onclick=e=>copy(liveUrl(),e.target);$('seeLive').onclick=()=>{location.hash='live'};
+$('cpLive').onclick=e=>copy(liveUrl(),e.target);$('seeLive').onclick=()=>{location.hash='live'};$('cpCom').onclick=e=>copy(location.href.split('#')[0]+'#committee',e.target);
+$('toSign').onclick=()=>{location.hash='committee';scrollTo(0,0)};$('toLive').onclick=()=>{location.hash='live';scrollTo(0,0)};
 $('nextY').onclick=()=>{const o={};for(const k in ST)o[k]={items:H.filter(h=>h.st===k).map(h=>({no:h.no,name:h.name,fixed:h.fixed,last:h.paid,...(h.phone?{phone:h.phone}:{}),...(h.off?{off:true}:{})}))};o.heads={items:E.map(x=>({no:x.no,name:x.name,last:x.paid}))};saveFile(`pongal-list-for-${YEAR+1}.json`,JSON.stringify(o),'application/json')};
 $('fMem').onsubmit=async e=>{e.preventDefault();const m=$('mEmail').value.trim().toLowerCase(),name=$('mName').value.trim();if(!m||!name)return;
  if(m===me.email){$('eMem').textContent='This is your own account.';return}
@@ -326,12 +405,13 @@ async function enter(u){
  try{let x=await ref.get();if(!x.exists&&!x.metadata.fromCache){/* only the owner named in the database rules may do this */
    try{await ref.set({name:(u.displayName||'Admin').slice(0,40),role:'admin'});x=await ref.get()}catch{}}m=x.exists&&x.data()}
  catch(e){say(e?.code==='permission-denied'?'':'Cannot reach the register. Check the internet and open the page again.');return}
- if(!m){$('eLog').textContent=email+' is not on the committee list. Ask an admin to add it.';firebase.auth().signOut();return}
+ if(!m){$('eLog').textContent=email+' is not on the committee list. Ask the super admin to add it.';firebase.auth().signOut();return}
  me={email,...m};document.body.classList.remove('out');document.body.classList.toggle('admin',m.role==='admin');tab='collect';hash();draw();say('Opening the register…');
  const slow=setTimeout(()=>say('The register is slow to open. Check your internet.'),10000),seen=new Set();
  const lost=()=>{clearTimeout(slow);say('The connection to the register stopped. Close the page and open it again.')};
  subs.push(ref.onSnapshot(x=>{if(x.exists){const n=x.data();if(n.role!==me.role||n.name!==me.name){me={email,...n};document.body.classList.toggle('admin',n.role==='admin');draw()}}else if(!x.metadata.fromCache)location.reload()},()=>location.reload()));
- if(m.role==='admin')subs.push(fs.collection('members').onSnapshot(q=>{M={};q.forEach(x=>M[x.id]=x.data());if(tab==='more')dMore()},()=>{}));
+ if(m.role==='admin')subs.push(fs.collection('members').onSnapshot({includeMetadataChanges:true},q=>{/* the database rules let only the super admin read this list */
+  if(q.metadata.fromCache&&!sup)return;sup=true;document.body.classList.add('super');M={};q.forEach(x=>M[x.id]=x.data());if(tab==='more')dMore()},()=>{}));
  const fresh={};
  for(const c of Object.keys(D))subs.push(db.collection(c).onSnapshot({includeMetadataChanges:true},q=>{
   D[c]={};WAIT[c]=0;q.forEach(x=>{D[c][x.id]=x.data();if(x.metadata.hasPendingWrites)WAIT[c]++});seen.add(c);fresh[c]=!q.metadata.fromCache&&!q.metadata.hasPendingWrites;
@@ -347,7 +427,7 @@ function boot(){
  fs.enablePersistence({synchronizeTabs:true}).catch(()=>{offline=false});
  db={collection:c=>fs.collection(`y/${YEAR}/${c}`),doc:p=>fs.doc(`y/${YEAR}/${p}`)};
  const slow=setTimeout(()=>say('The live figures are slow to open. Check your internet.'),10000);
- fs.doc('public/'+YEAR).onSnapshot(x=>{clearTimeout(slow);if(!me)say('');PUB=x.exists?x.data():null;if(PUB)lastPub=plain(PUB);if(!me)dLive();else pushPub()},()=>{clearTimeout(slow);if(!me)say('The live figures cannot be opened now. Try again later.')});
+ fs.doc('public/'+YEAR).onSnapshot({includeMetadataChanges:true},x=>{clearTimeout(slow);pubLive=!x.metadata.fromCache;if(!me)say('');PUB=x.exists?x.data():null;if(PUB)lastPub=plain(PUB);if(!me)dLive();else pushPub()},()=>{clearTimeout(slow);if(!me)say('The live figures cannot be opened now. Try again later.')});
  firebase.auth().onAuthStateChanged(u=>{if(u&&!me)enter(u)});
 }
 boot();
