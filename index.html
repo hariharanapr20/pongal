@@ -1,17 +1,19 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Pongal festival fund</title>
-<meta name="description" content="Live collection and expenses of the village Pongal festival fund.">
-<meta property="og:title" content="Pongal festival, live collection"><meta property="og:description" content="See the festival collection and expenses live."><meta property="og:type" content="website"><meta property="og:url" content="https://nayampadi.web.app/"><meta property="og:image" content="https://nayampadi.web.app/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<html lang="ta" class="wait"><head><meta charset="utf-8">
+<title>தைப்பொங்கல் மற்றும் தைப்பூசத் திருவிழா, ஆர். நயம்பாடி</title>
+<meta name="description" content="ஆர். நயம்பாடி திருவிழா நிகழ்ச்சி விவரம், நேரலை வரவு செலவு, UPI மூலம் பணம் செலுத்துதல்.">
+<meta property="og:title" content="தைப்பொங்கல் மற்றும் தைப்பூசத் திருவிழா 2027, ஆர். நயம்பாடி"><meta property="og:description" content="நிகழ்ச்சி விவரம், நேரலை வரவு செலவு, UPI மூலம் பணம் செலுத்த."><meta property="og:type" content="website"><meta property="og:url" content="https://nayampadi.web.app/"><meta property="og:image" content="https://nayampadi.web.app/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="theme-color" content="#f7b90f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@700&family=Mukta+Malar:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@700&family=Mukta+Malar:wght@400;600;700&family=Noto+Serif+Tamil:wght@800&display=swap">
 <style>
 /* Clear full-height digits for all amounts */
 @font-face{font-family:Digits;font-weight:400;src:local("Roboto"),local("Arial"),local("ArialMT"),local("Helvetica"),local("Liberation Sans");unicode-range:U+30-39}
 @font-face{font-family:Digits;font-weight:600 700;src:local("Roboto Bold"),local("Roboto-Bold"),local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica-Bold"),local("Liberation Sans Bold");unicode-range:U+30-39}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1d0f10);--ink:light-dark(#2b1012,#fbeedd);--soft:light-dark(#74565a,#cdb0a5);--line:light-dark(#ecdcd3,#48292b);--field:light-dark(#fff6da,#2e1a1a);--red:light-dark(#a8142c,#ff8d8d);--btn:#a8142c;--sun:light-dark(#f7b90f,#7a4a00);--sunink:light-dark(#3a0c10,#fff1cf);--card:light-dark(#fff,#281617);--in:light-dark(#257de0,#338ced);--in2:light-dark(#84b9f3,#1757ac);--outc:light-dark(#f47230,#e76624);--m1:light-dark(#00b894,#00a888);--m2:light-dark(#f2a600,#d28e05);--m3:light-dark(#ee7fac,#e24d8b);--track:light-dark(#efe5df,#4a3032)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@font-face{font-family:Kadampari;src:url(kadampari.woff2) format("woff2");font-display:swap}
+html.wait body>*{visibility:hidden}html:lang(ta) .en,html:lang(en) .ta{display:none!important}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Digits,"Mukta Malar",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
 h1,h2{font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;line-height:1.1;margin:0}h2{font-size:24px}
@@ -40,14 +42,33 @@ header .bar{margin-top:8px;width:60%}
 .hbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;position:relative;z-index:1}
 .pill{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px}.pill i{width:10px;height:10px;border-radius:50%;border:2px solid currentColor}
 .pill.on i{background:#0b7a1c;border-color:var(--sunink);animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}
-#toSign{background:var(--bg);color:var(--ink);border-color:transparent}
+#toSign,#lng{background:var(--bg);color:var(--ink);border-color:transparent;font-size:15px;padding-inline:12px}.hr{display:flex;gap:8px}
+body.lv header{background:#6d0f1c;color:#ffe9b0}body.lv header .in{padding-block:8px}body.lv header .in>:not(.hbar){display:none}body.lv .hbar{margin:0}body.lv #toSign{background:none;color:#ffe9b0;border-color:#ffe9b066}body:not(.lv) #hero{display:none}
+#hero{background:#fff8dc;color:#3a0c10;color-scheme:light}#hero .w{max-width:1080px;margin:auto}#hero img{display:block;width:100%;height:auto}
+.tn{padding:4px 16px 20px;text-align:center}.tn .pl{margin:8px auto 6px;font-weight:600;font-size:15px;color:#0b5a1e;max-width:46ch}.tn .pl b{color:#a3007c}
+.tn h1{font:400 clamp(24px,7.4vw,50px)/1.28 Kadampari,"Baloo Thambi 2",sans-serif;color:#d4000f;-webkit-text-stroke:.09em #ffe14d;paint-order:stroke fill}.tn h1 span{display:block}.tn h1 span+span{font-size:.78em}.tn h1 span+span+span{font-size:.64em}
+.tn h1.en{font-family:"Baloo Thambi 2",sans-serif;font-weight:700;font-size:clamp(22px,6vw,40px);line-height:1.2;-webkit-text-stroke:0}
+.plq{display:inline-block;margin:14px 0 0;padding:.42em 1em .38em;border-radius:14px;border:2px solid #d9a93a;outline:4px solid #7d0c14;background:linear-gradient(#8d0d14,#5c0509);color:#fff000;font:400 clamp(20px,5.7vw,36px)/1.3 Kadampari,"Baloo Thambi 2",sans-serif}.plq.en{font-family:"Baloo Thambi 2",sans-serif;font-weight:700;color:#ffe14d}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}.cta button,.cta a{flex:0 1 auto;min-height:50px;font-size:17px;padding-inline:20px;border-radius:99px;background:#fff;color:#3a0c10;border:1.5px solid #d9a93a;display:inline-flex;align-items:center;justify-content:center;font-weight:600;text-decoration:none}.cta .go{background:#a8142c;color:#fff;border-color:#a8142c}
+.sec{font-size:clamp(25px,6.4vw,34px);margin:30px 0 12px!important;padding-bottom:6px;border-bottom:3px solid var(--sun)}.sub{font-size:22px;margin:26px 0 0!important}
+.prog{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.prog article{border:1px solid #d9c98a;border-radius:14px;overflow:hidden;background:#fffdf0;color:#2b1012}.prog h3{margin:0;background:#0b6321;color:#fff;padding:9px 14px;font:800 17px/1.4 "Noto Serif Tamil","Mukta Malar",serif}.prog h3 b{display:block;color:#ffe14d;font-size:20px}.prog p{display:grid;grid-template-columns:max-content 1fr;gap:12px;margin:0;padding:8px 14px;border-top:1px solid #eee3bb}.prog p:first-of-type{border-top:0}.prog p>span:first-child{min-width:122px;font-size:15px;white-space:nowrap;color:#0b5a1e;font-weight:600}.prog p>span:last-child{font-weight:700}
+@media(min-width:760px){.prog{grid-template-columns:1fr 1fr}}.ppl .line:last-child{border:0}dialog>.top{flex-wrap:nowrap;align-items:flex-start}dialog>.top button{flex:none}body.lv .pill.on i{background:#5fe07a;border-color:#ffe9b0}
+.ppl{display:grid;gap:0}.ppl .line{align-items:center}.ppl .line>span:last-child{display:flex;gap:8px;flex:none}.ppl a{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border-radius:10px;border:1px solid var(--line);font-weight:600;text-decoration:none;color:inherit}
+.upi{display:grid;gap:12px;justify-items:center;text-align:center;background:var(--field);border-radius:14px;padding:14px}.upi p{margin:0}.upi .qr{background:#fff;padding:8px;border-radius:12px;width:min(250px,72vw)}.upi .qr svg{display:block;width:100%;height:auto}.upi dl{display:grid;gap:8px;margin:0;width:100%;text-align:start}.upi dl div{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:8px}.upi dt{font-size:14px;color:var(--soft)}.upi dd{margin:0;font-weight:700;font-size:18px;overflow-wrap:anywhere}
+.fnd{display:grid;gap:6px}.fnd button{text-align:start}.fnd button small{display:block;font-weight:400;color:var(--soft)}
 </style>
 <header><div class="in">
-<div class="hbar"><span id="pill" class="pill" role="status"><i></i><span id="pillT">Connecting</span></span><button id="toSign">Committee sign in</button></div>
+<div class="hbar"><span id="pill" class="pill" role="status"><i></i><span id="pillT">Connecting</span></span><span class="hr"><button id="lng" aria-label="Language"></button><button id="toSign">Committee sign in</button></span></div>
 <h1 id="ttl">Pongal festival fund</h1><p id="vil"></p>
 <div id="got">₹0</div><p id="gotof">Loading</p><div class="bar"><i id="gotbar" style="width:0"></i></div>
 <svg viewBox="0 -14 200 184" aria-hidden="true"><g stroke-linecap="round" fill="none"><path d="M28 168 48 12M166 168 146 12" stroke="#5b2140" stroke-width="10"/><path d="m31 142 8 1M36 108l8 1M40 74l8 1M44 40l8 1M159 142l-8 1M154 108l-8 1M150 74l-8 1M146 40l-8 1" stroke="#c98aa5" stroke-width="3"/><path d="M48 14C30 4 14 14 6 34M48 14C44-2 62-4 78 8M146 14c18-10 34 0 42 20M146 14c4-16-14-18-30-6" stroke="#3f7d35" stroke-width="7"/></g><path d="M62 78c-34 26-26 78 8 84h50c34-6 42-58 8-84z" fill="#b5482a"/><path d="M128 78c34 26 26 78-8 84h-18c30-14 38-56 14-84z" fill="#8d3019"/><path d="M58 66h74v13H58z" fill="#d06a3c"/><path d="M56 68c-2-18 12-24 20-16 6-16 30-16 36-1 12-6 24 4 20 17-4 12-12 4-16 12-5 11-13 3-17-3-7 9-17 3-21-3-8 8-20 6-22-6z" fill="#fffaf0"/><path d="M52 112q43 16 86 0" stroke="#f7d36a" stroke-width="5" fill="none"/><g fill="#fffaf0"><circle cx="75" cy="133" r="4"/><circle cx="95" cy="136" r="4"/><circle cx="115" cy="133" r="4"/></g></svg>
 </div></header>
+<section id="hero"><div class="w"><img src="hero.jpg" width="1200" height="617" alt="விநாயகர் துணை, முருகன் துணை, அம்மன் துணை" fetchpriority="high">
+<div class="tn"><p class="pl ta">விழுப்புரம் மாவட்டம், செஞ்சி வட்டம், <b>ஆர். நயம்பாடி கிராமத்தில்</b> எழுந்தருளி அருள்பாலிக்கும்</p><p class="pl en"><b>R. Nayampadi village</b>, Gingee taluk, Villupuram district</p>
+<h1 class="ta"><span>அருள்மிகு ஸ்ரீ வரசித்தி விநாயகர்,</span><span>ஸ்ரீ வள்ளி தேவசேனா சமேத ஸ்ரீ முத்துக்குமார சுவாமி,</span><span>ஸ்ரீ வாலகுண்டம்மன், ஸ்ரீ தனகுண்டம்மன் மற்றும் பரிவார தெய்வங்கள் ஆலய</span></h1>
+<h1 class="en"><span>Arulmigu Sri Varasiddhi Vinayagar,</span><span>Sri Valli Devasena Sametha Sri Muthukumara Swamy,</span><span>Sri Valagundamman, Sri Dhanagundamman and Parivara Deities Temple</span></h1>
+<p class="plq ta">தைப்பொங்கல் மற்றும் தைப்பூசத் திருவிழா</p><p class="plq en">Thai Pongal and Thaipusam Festival</p>
+<div class="cta"><button class="go" id="goUpi">Pay by UPI</button><button id="goAcc">See live accounts</button><a href="invite.jpg" target="_blank" rel="noopener">Invitation</a></div></div></div></section>
 <style>
 nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
 nav div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:860px;margin:auto}
@@ -82,18 +103,27 @@ table{width:100%;border-collapse:collapse}th,td{padding:8px 4px;text-align:end;b
 <main class="in">
 <div id="note" role="status">Opening the register…</div>
 <section id="v-live" hidden>
+<h2 class="sec">Festival programme</h2><div class="prog">
+<article><h3><span class="ta">14-01-2027 வியாழக்கிழமை</span><span class="en">Thursday, 14 January 2027</span><b><span class="ta">போகிப் பொங்கல்</span><span class="en">Bhogi Pongal</span></b></h3><p><span><span class="ta">காலை 9.00 மணி</span><span class="en">9.00 am</span></span><span><span class="ta">ஸ்ரீ விநாயகருக்குச் சிறப்பு அபிஷேகம்</span><span class="en">Special abhishekam for Sri Vinayagar</span></span></p><p><span><span class="ta">இரவு 7.00 மணி</span><span class="en">7.00 pm</span></span><span><span class="ta">கந்த சஷ்டி கவசப் பாராயணம்</span><span class="en">Kandha Sashti Kavasam recital</span></span></p><p><span><span class="ta">இரவு 9.00 மணி</span><span class="en">9.00 pm</span></span><span><span class="ta">ஸ்ரீ விநாயகர் திருவீதி உலா</span><span class="en">Sri Vinayagar street procession</span></span></p></article>
+<article><h3><span class="ta">16-01-2027 சனிக்கிழமை</span><span class="en">Saturday, 16 January 2027</span><b><span class="ta">பொங்கல் விளையாட்டு விழா</span><span class="en">Pongal games festival</span></b></h3><p><span><span class="ta">காலை 11.00 மணி</span><span class="en">11.00 am</span></span><span><span class="ta">பொங்கல் விளையாட்டுகள் மற்றும் மகிழ்ச்சி நிகழ்வுகள்</span><span class="en">Pongal games and fun events</span></span></p><p><span><span class="ta">மாலை 6.00 மணி</span><span class="en">6.00 pm</span></span><span><span class="ta">பரிசளிப்பு விழா, நடன நிகழ்ச்சி</span><span class="en">Prize giving and dance programme</span></span></p><p><span><span class="ta">இரவு 9.00 மணி</span><span class="en">9.00 pm</span></span><span><span class="ta">டி.ஜே. இசை நிகழ்ச்சி</span><span class="en">DJ music programme</span></span></p></article>
+<article><h3><span class="ta">17-01-2027 ஞாயிற்றுக்கிழமை</span><span class="en">Sunday, 17 January 2027</span><b><span class="ta">தைப்பூசக் கொடியேற்ற விழா</span><span class="en">Thaipusam flag hoisting</span></b></h3><p><span><span class="ta">காலை 10.00 மணி</span><span class="en">10.00 am</span></span><span><span class="ta">முருகன் கோயில் தைப்பூசக் கொடியேற்ற விழா</span><span class="en">Thaipusam flag hoisting at the Murugan temple</span></span></p><p><span><span class="ta">மாலை 6.00 மணி</span><span class="en">6.00 pm</span></span><span><span class="ta">அம்மன் கோயில் ஊர்ப் பொங்கல்</span><span class="en">Village Pongal at the Amman temple</span></span></p><p><span><span class="ta">இரவு 10.00 மணி</span><span class="en">10.00 pm</span></span><span><span class="ta">அம்மன் திருவிழா</span><span class="en">Amman festival</span></span></p></article>
+<article><h3><span class="ta">22-01-2027 வெள்ளிக்கிழமை</span><span class="en">Friday, 22 January 2027</span><b><span class="ta">தைப்பூசத் திருவிழா</span><span class="en">Thaipusam festival</span></b></h3><p><span><span class="ta">காலை 8.00 மணி</span><span class="en">8.00 am</span></span><span><span class="ta">ஸ்ரீ முருகன் சுவாமிக்குச் சிறப்பு அபிஷேகம்</span><span class="en">Special abhishekam for Sri Murugan Swamy</span></span></p><p><span><span class="ta">மதியம் 12.00 மணி</span><span class="en">12.00 noon</span></span><span><span class="ta">வேல் புறப்பாடு</span><span class="en">Vel procession</span></span></p><p><span><span class="ta">மதியம் 1.30 மணி</span><span class="en">1.30 pm</span></span><span><span class="ta">குளக்கரையில் வேல் மற்றும் தேர் புறப்பாடு</span><span class="en">Vel and chariot procession at the temple tank</span></span></p></article>
+</div>
+<h2 class="sec" id="acc">Live accounts</h2>
 <p id="lNone" class="soft" hidden>The figures and graphs will appear here when the committee starts the collection.</p>
 <div id="dash">
-<div class="tiles" id="lTrio"></div>
-<figure class="card inv"><h2>Festival invitation</h2><a href="invite.jpg" target="_blank" rel="noopener"><picture><source media="(min-width:700px)" srcset="invite-wide.jpg" width="1500" height="905"><img src="invite.jpg" width="1080" height="1607" loading="lazy" decoding="async" alt="தைப்பொங்கல் மற்றும் தைப்பூசத் திருவிழா அழைப்பிதழ். 14-01-2027 போகிப் பொங்கல், 16-01-2027 பொங்கல் விளையாட்டு விழா, 17-01-2027 தைப்பூசக் கொடியேற்ற விழா, 22-01-2027 தைப்பூசத் திருவிழா."></picture></a><figcaption class="soft">Press the picture to see it larger.</figcaption></figure>
-<div class="dash">
-<div class="card wide"><h2>Money received and spent</h2><p class="soft">Running total, day by day</p><div class="key" id="kTime"></div><div class="plot" id="cTime"></div><details><summary>Show these figures as a table</summary><div id="tTime"></div></details></div>
+<h2 class="sub">Overall</h2><div class="dash"><div class="wide"><div class="tiles" id="lTrio"></div></div>
+<div class="card wide"><h2>Money received and spent</h2><p class="soft">Running total, day by day</p><div class="key" id="kTime"></div><div class="plot" id="cTime"></div><details><summary>Show these figures as a table</summary><div id="tTime"></div></details></div></div>
+<h2 class="sub">Collection</h2><div class="dash">
+<div class="card wide"><b class="big" id="lGot"></b><div class="soft" id="lOf"></div><div class="bar" style="margin-top:8px"><i id="lBar"></i></div></div>
 <div class="card"><h2>Received each day</h2><p class="soft" id="dayT"></p><div class="plot" id="cDay"></div></div>
 <div class="two2"><div class="card"><h2>Houses</h2><p class="soft">How many houses have paid</p><div id="cHs"></div></div><div class="card"><h2>How people paid</h2><p class="soft">House payments only</p><div id="cMd"></div></div></div>
-<div class="card"><h2>Collection by street</h2><p class="soft">Collected, out of the fixed amount</p><div id="cSt"></div></div>
-<div class="card"><h2>Where the money went</h2><p class="soft">Expenses, biggest first</p><div id="lEx"></div></div>
-</div></div>
+<div class="card wide"><h2>Collection by street</h2><p class="soft">Collected, out of the fixed amount</p><div id="cSt"></div></div></div>
+<h2 class="sub">Expenses</h2><div class="dash"><div class="card wide"><b class="big" id="lOut"></b><h2 style="margin-top:8px">Where the money went</h2><p class="soft">Expenses, biggest first</p><div id="lEx"></div></div></div>
+</div>
 <p class="soft" id="lAt"></p>
+<div id="tmBox" hidden><h2 class="sec">Collection committee</h2><div class="card"><p>Give your money only to these people, or pay by UPI. Ask for a receipt.</p><div class="ppl" id="tm"></div></div></div>
+<div id="hpBox" hidden><h2 class="sec">Questions?</h2><div class="card"><p>For any question about the collection or this page, contact:</p><div class="ppl" id="hp"></div></div></div>
 </section>
 <section id="v-sign" hidden><div class="card sign">
 <h2>Committee sign in</h2><p>For the people who collect the money. Only a Google account that the super admin has added can enter.</p>
@@ -124,11 +154,14 @@ table{width:100%;border-collapse:collapse}th,td{padding:8px 4px;text-align:end;b
 <h2>Collected by</h2><p class="soft">What each person has received, to match when they hand over the money.</p><div id="byWho"></div>
 </section>
 <section id="v-more" hidden>
-<h2>Live page for the village</h2><p class="soft">Anyone with this link sees the totals, graphs and expense items, without signing in. It never shows house names.</p>
+<h2>Live page for the village</h2><p class="soft">Anyone with this link sees the totals, graphs and expense items, without signing in. It never shows what each house paid.</p>
 <div class="chips"><button id="cpLive">Copy live link</button><button id="seeLive">See live page</button><button id="cpCom">Copy committee sign-in link</button></div>
-<div class="sup"><h2 style="margin-top:30px">Committee access</h2><p class="soft">Only you, the super admin, can give or remove access. Admins can enter payments and expenses, cancel entries and edit houses. Collectors can only enter house payments.</p>
+<div class="sup"><h2 style="margin-top:30px">Committee access</h2><p class="soft">Only you, the super admin, can give or remove access. Admins can enter payments and expenses, remove entries and edit houses. Collectors can enter house payments and remove only their own.</p>
 <div id="mem"></div>
 <form id="fMem" style="display:grid;gap:12px;margin-top:14px" autocomplete="off"><label>Google email<input id="mEmail" type="email" maxlength="120" required></label><label>Name shown on receipts<input id="mName" maxlength="40" required></label><label>Access<select id="mRole"><option value="admin">Admin</option><option value="collector">Collector</option></select></label><p class="err" id="eMem" role="alert"></p><button class="go" id="bMem">Give access</button></form></div>
+<div class="adm"><h2 style="margin-top:30px">Collectors on the live page</h2><p class="soft">Everyone on the internet can see this name, street and number. Ask each person first.</p><div id="tmE"></div>
+<form id="fTm" style="display:grid;gap:12px;margin-top:14px" autocomplete="off"><label>Name<input id="tName" maxlength="40" required></label><div class="two"><label>Contact number<input id="tPh" type="tel" maxlength="18" required placeholder="10-digit mobile"></label><label>Street<select id="tSt"></select></label></div><p class="err" id="eTm" role="alert"></p><button class="go" id="bTm">Show on the live page</button></form></div>
+<div class="sup"><h2 style="margin-top:30px">Name search on the live page</h2><p class="soft">Switch this on so that villagers can find their own name when they pay by UPI. Anyone can then look up a name, street and house number. It never shows amounts or phone numbers.</p><p id="fdS" style="font-weight:600"></p><p><button id="bFd"></button></p><p class="err" id="eFd" role="alert"></p></div>
 <div class="adm"><h2 style="margin-top:30px">House list</h2><p class="soft">Load the starting list once, before collection begins.</p><label>Starting list file<input id="impF" type="file" accept=".json,application/json"></label><p><button id="bImp">Load list</button></p><p class="err" id="eImp" role="alert"></p></div>
 <div style="margin-top:30px"><h2>Backup</h2><p class="soft">Download these every evening during collection. The first three open in Excel.</p><div class="chips"><button data-csv="houses">Houses</button><button data-csv="receipts">Payments</button><button data-csv="spends">Expenses</button><button id="nextY" class="adm">List for next year</button></div></div>
 <h2 style="margin-top:30px">Account</h2><p id="who"></p><p><button id="logout">Sign out</button></p><p class="err" id="eOut" role="alert"></p>
@@ -138,7 +171,6 @@ table{width:100%;border-collapse:collapse}th,td{padding:8px 4px;text-align:end;b
 <style>
 dialog{border:0;color:var(--ink);background:var(--bg);width:min(560px,100%);max-width:100%;max-height:94dvh;margin:auto auto 0;padding:18px 16px 22px;border-radius:20px 20px 0 0;overflow-y:auto}
 @media(min-width:640px){dialog{margin:auto;border-radius:20px}}
-.inv{margin:16px 0}.inv a{display:block}.inv img{display:block;width:100%;height:auto;border-radius:10px}.inv figcaption{margin-top:8px}
 dialog::backdrop{background:#1a0508a6}
 dialog form{display:grid;gap:12px;margin-top:14px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
@@ -152,12 +184,13 @@ dialog form{display:grid;gap:12px;margin-top:14px}
 <div class="soft" id="pSub"></div><div class="sum" id="pSum"></div>
 <div class="done" id="pDone" hidden><p id="pDoneT"></p><div class="chips" id="pDoneB"></div></div>
 <form id="fPay" autocomplete="off">
-<label>Amount (₹)<input id="amt" inputmode="numeric" maxlength="9" required></label>
 <div class="chips" id="quick" style="margin:0"></div>
+<label>Amount (₹)<input id="amt" inputmode="numeric" maxlength="9" required></label>
 <label id="lWa">WhatsApp number for the receipt<input id="ph" type="tel" inputmode="tel" maxlength="18" placeholder="10-digit mobile" aria-describedby="phH"></label><p class="soft" id="phH" style="margin:-8px 0 0;font-size:14px">After you save, WhatsApp opens with the receipt ready. You only press Send. Leave this empty if they have no WhatsApp.</p>
 <label id="lKind">Type<select id="kind"><option>Advance</option><option>Final settlement</option><option>Other expense</option></select></label>
 <div class="two"><label>Paid by<select id="mode"><option>Cash</option><option>UPI</option><option>Bank</option></select></label>
 <label>Date (blank = today)<input id="date" type="date"></label></div>
+<div class="upi" id="pQr" hidden></div>
 <p class="err" id="ePay" role="alert"></p><button class="go" id="bPay">Save</button></form>
 <h2 style="margin-top:22px;font-size:20px" id="pHist">Payments</h2><div id="pList"></div>
 <p class="adm"><button id="bEdit">Edit details</button></p>
@@ -175,10 +208,19 @@ dialog form{display:grid;gap:12px;margin-top:14px}
 <label>Amount (₹)<input id="iamt" inputmode="numeric" maxlength="9" required></label>
 <label>Note (optional)<input id="inote" maxlength="80"></label>
 <p class="err" id="eInc" role="alert"></p><button class="go" id="bInc">Save</button></form></dialog>
-<dialog id="dVoid" aria-labelledby="vT"><div class="top"><h2 id="vT">Cancel this entry?</h2><button data-close>Close</button></div>
+<dialog id="dVoid" aria-labelledby="vT"><div class="top"><h2 id="vT">Remove this entry?</h2><button data-close>Close</button></div>
 <p id="vTxt"></p><form id="fVoid" autocomplete="off"><label>Reason<input id="why" maxlength="80" required placeholder="Example: wrong amount"></label>
-<p class="soft" style="margin:0">It stays in the list, crossed out, and no longer counts.</p><p class="err" id="eVoid" role="alert"></p><button class="go" id="bVoid">Cancel the entry</button></form></dialog>
-<script src="config.js"></script><script src="lib/firebase-app-compat.js"></script><script src="lib/firebase-auth-compat.js"></script><script src="lib/firebase-firestore-compat.js"></script>
+<p class="soft" style="margin:0">It stays in the list, crossed out, and no longer counts.</p><p class="err" id="eVoid" role="alert"></p><button class="go" id="bVoid">Remove the entry</button></form></dialog>
+<dialog id="dUpi" aria-labelledby="uT"><div class="top"><h2 id="uT">Pay by UPI</h2><button data-close>Close</button></div>
+<form id="fUpi" autocomplete="off"><label>Your name<input id="uName" maxlength="60" required placeholder="Type your name in Tamil or English"></label>
+<p class="soft" id="uHint" role="status" style="margin:-6px 0 0;font-size:15px" hidden></p><div class="fnd" id="uFound"></div>
+<div class="two"><label>Street<select id="uSt"></select></label><label>House number (if you know it)<input id="uNo" inputmode="numeric" maxlength="4"></label></div>
+<div class="chips" style="margin:0"><button type="button" data-ua="500">₹500</button><button type="button" data-ua="1000">₹1,000</button><button type="button" data-ua="2000">₹2,000</button></div>
+<label>Amount (₹)<input id="uAmt" inputmode="numeric" maxlength="7" required></label><p class="err" id="eUpi" role="alert"></p><button class="go">Continue to pay</button></form>
+<div id="uPay" hidden><h2 style="font-size:20px;margin:14px 0 8px">1. Pay with any UPI app</h2><div class="upi" id="uBox"></div>
+<h2 style="font-size:20px;margin:20px 0 4px">2. Tell the committee</h2><p>After you pay, press this. WhatsApp opens with the message ready. Send it with the payment screenshot.</p><p><a class="go" id="uSend" target="_blank" rel="noopener" style="width:100%">I have paid, send message</a></p>
+<p class="soft">The committee checks the money first. It shows on the live page after they enter it.</p><p><button id="uBack">Change details</button></p></div></dialog>
+<script src="lang.js"></script><script src="config.js"></script><script src="lib/qrcode.js"></script><script src="lib/firebase-app-compat.js"></script><script src="lib/firebase-auth-compat.js"></script><script src="lib/firebase-firestore-compat.js"></script>
 <script>{
 const C=window.PONGAL||{},$=i=>document.getElementById(i),YEAR=+C.year||2027,VIL=C.village||'',ST={P:'Periya',S:'South',N:'North',K:'Katraja'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -218,27 +260,26 @@ function draw(){
 const LST=(k,a,b)=>{const p=b?a/b*100:0;return `<div style="padding:9px 0"><div class="top"><b>${esc(ST[k])}</b><span>${rs(a)} of ${rs(b)}, ${Math.round(p)}%</span></div><div class="bar"><i style="width:${Math.min(100,p)}%"></i></div></div>`};
 /* Live page */
 const pill=on=>{const w=me?waiting():0;if(w){$('pill').classList.remove('on');$('pillT').textContent=w+' not uploaded';return}$('pill').classList.toggle('on',!!on);$('pillT').textContent=on?'Live':navigator.onLine?'Connecting':'No internet'};
-const short=n=>'₹'+(n>=1e5?+(n/1e5).toFixed(2)+'L':n>=1e3?+(n/1e3).toFixed(1)+'K':n);
-const dm=d=>new Date(d+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}),next=(d,n)=>{const x=new Date(d+'T00:00');x.setDate(x.getDate()+n);return iso(x)};
-const key=(c,n,v)=>`<span><i style="background:var(--${c})"></i>${n}${v==null?'':` <b>${v}</b>`}</span>`;
+const LC=()=>LANG.now==='ta'?'ta-IN':'en-IN',tr=s=>LANG.tr(s),dm=d=>new Date(d+'T00:00').toLocaleDateString(LC(),{day:'numeric',month:'short'}),next=(d,n)=>{const x=new Date(d+'T00:00');x.setDate(x.getDate()+n);return iso(x)};
+const key=(c,n,v)=>`<span><i style="background:var(--${c})"></i>${n} ${v==null?'':`<b>${v}</b>`}</span>`;
 function ticks(m){const e=10**Math.floor(Math.log10(m/3||1)),s=[1,2,2.5,5,10].map(x=>x*e).find(x=>m/x<=4)||m,o=[];for(let v=0;;v+=s){o.push(v);if(v>=m)return o}}
 /* One plot for lines or columns. rows: [{d, v:[…]}], cols: colour of each series */
 function plot(el,rows,cols,names,lines){
- const W=el.clientWidth;if(!W)return;const Hh=lines?240:200,L=52,R=W-14,T=12,B=Hh-26,tk=ticks(Math.max(1,...rows.flatMap(r=>r.v))),mx=tk[tk.length-1];
+ const W=el.clientWidth;if(!W)return;const Hh=lines?240:200,L=76,R=W-14,T=12,B=Hh-26,tk=ticks(Math.max(1,...rows.flatMap(r=>r.v))),mx=tk[tk.length-1];
  const t0=+new Date(rows[0].d+'T00:00'),t1=+new Date(rows[rows.length-1].d+'T00:00'),bw=(R-L)/rows.length;
  const X=lines?i=>L+(R-L)*(new Date(rows[i].d+'T00:00')-t0)/(t1-t0||1):i=>L+bw*(i+.5),Y=v=>B-(B-T)*v/mx,f=x=>x.toFixed(1);
- let s=tk.map(v=>`<line x1="${L}" x2="${R}" y1="${f(Y(v))}" y2="${f(Y(v))}" stroke="var(--line)"/><text x="${L-8}" y="${f(Y(v)+4)}" text-anchor="end">${short(v)}</text>`).join('');
+ let s=tk.map(v=>`<line x1="${L}" x2="${R}" y1="${f(Y(v))}" y2="${f(Y(v))}" stroke="var(--line)"/><text x="${L-8}" y="${f(Y(v)+4)}" text-anchor="end">${rs(v)}</text>`).join('');
  let last=-99;const xs=rows.map((_,i)=>i),end=xs.length-1;for(const i of xs){const x=X(i);if(i!==end&&(x-last<62||X(end)-x<62))continue;last=x;s+=`<text x="${f(x)}" y="${Hh-6}" text-anchor="${i===end&&lines?'end':i===0&&lines?'start':'middle'}">${dm(rows[i].d)}</text>`}
  if(lines)cols.forEach((c,k)=>{const p=rows.map((r,i)=>f(X(i))+' '+f(Y(r.v[k]))).join('L');s+=`<path d="M${p}L${f(X(end))} ${B}L${f(X(0))} ${B}Z" fill="var(--${c})" opacity=".1"/><path d="M${p}" fill="none" stroke="var(--${c})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${f(X(end))}" cy="${f(Y(rows[end].v[k]))}" r="5" fill="var(--${c})" stroke="var(--card)" stroke-width="2"/>`});
  else{const w=Math.min(24,bw-2);rows.forEach((r,i)=>{if(!r.v[0])return;const x=X(i)-w/2,y=Y(r.v[0]),q=Math.min(4,B-y);s+=`<path d="M${f(x)} ${B}V${f(y+q)}q0 ${-q} ${q} ${-q}h${f(w-2*q)}q${q} 0 ${q} ${q}V${B}Z" fill="var(--${cols[0]})"/>`})}
  el.innerHTML=`<svg height="${Hh}" viewBox="0 0 ${W} ${Hh}" tabindex="0" role="img" aria-label="${esc(names.map((n,k)=>n+' '+rs(lines?rows[end].v[k]:sum(rows,r=>r.v[k]))).join(', '))}. Use the arrow keys to read each day.">${s}<line class="cr" y1="${T}" y2="${B}" stroke="var(--soft)" hidden/></svg><div class="tip" hidden></div>`;
  const svg=el.firstChild,tip=el.lastChild,cr=svg.querySelector('.cr');let at=end;
- const show=i=>{at=i;const x=X(i);cr.setAttribute('x1',x);cr.setAttribute('x2',x);cr.removeAttribute('hidden');tip.hidden=false;tip.innerHTML=`<b>${dm(rows[i].d)}</b><br>`+names.map((n,k)=>n+' '+rs(rows[i].v[k])).join('<br>');tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x-tip.offsetWidth/2))+'px'},hide=()=>{cr.setAttribute('hidden','');tip.hidden=true};
+ const show=i=>{at=i;const x=X(i);cr.setAttribute('x1',x);cr.setAttribute('x2',x);cr.removeAttribute('hidden');tip.hidden=false;tip.innerHTML=`<b>${dm(rows[i].d)}</b><br>`+names.map((n,k)=>tr(n)+' '+rs(rows[i].v[k])).join('<br>');tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x-tip.offsetWidth/2))+'px'},hide=()=>{cr.setAttribute('hidden','');tip.hidden=true};
  svg.onpointermove=svg.onpointerdown=e=>{const x=e.clientX-svg.getBoundingClientRect().left;show(xs.reduce((a,i)=>Math.abs(X(i)-x)<Math.abs(X(a)-x)?i:a,0))};
  svg.onpointerleave=svg.onblur=hide;svg.onfocus=()=>{if(svg.matches(':focus-visible'))show(at)};svg.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();show(Math.max(0,Math.min(end,at+k)))}};
 }
 const seg=L=>{const t=sum(L,x=>x[2]);return `<div class="seg" aria-hidden="true">${t?L.filter(x=>x[2]).map(([c,,v])=>`<i style="background:var(--${c});flex:${v}"></i>`).join(''):'<i style="background:var(--track);flex:1"></i>'}</div>`};
-const hbar=(n,v,txt,max,c,tr)=>`<div class="hb"><div class="top"><span style="overflow-wrap:anywhere">${esc(n)}</span><b style="white-space:nowrap">${txt}</b></div><div class="t" style="${tr?'background:var(--track)':''}"><i style="background:var(--${c});width:${max?Math.min(100,Math.max(0,v/max*100)):0}%"></i></div></div>`;
+const hbar=(n,v,txt,max,c,tr)=>`<div class="hb"><div class="top"><span style="overflow-wrap:anywhere">${esc(n)}</span><b style="white-space:nowrap">${txt}</b></div><div class="t" style="${tr?'background:var(--track)':''}"><i style="background:var(--${c});width:${max?Math.min(100,Math.max(0,v/max*100)):0}%${v?'':';min-width:0'}"></i></div></div>`;
 let drawn='';
 function dLive(){
  const p=me&&ready?summary():PUB;
@@ -246,9 +287,10 @@ function dLive(){
  $('dash').hidden=!p;$('lNone').hidden=!!p;
  if(!p){$('lAt').textContent='';$('gotof').textContent='Collection has not started';return}
  const pc=p.fix?p.got/p.fix*100:0;$('got').textContent=rs(p.got);$('gotof').textContent=`of ${rs(p.fix)} from houses, ${Math.round(pc)}%`;$('gotbar').style.width=Math.min(100,pc)+'%';
- $('lAt').textContent=p.at?'Updated '+new Date(num(p.at)).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'';
- if($('v-live').hidden)return;const sig=plain(p)+$('cTime').clientWidth;if(sig===drawn)return;drawn=sig;
+ $('lAt').textContent=p.at?'Updated '+new Date(num(p.at)).toLocaleString(LC(),{dateStyle:'medium',timeStyle:'short',...(LANG.now==='ta'?{hourCycle:'h23'}:{})}):'';
+ if($('v-live').hidden)return;const sig=plain(p)+$('cTime').clientWidth+LANG.now;if(sig===drawn)return;drawn=sig;
  const rec=num(p.got)+num(p.inc),hs=p.hs||{},f=num(hs.f),h=num(hs.p),n=num(hs.n),all=f+h+n,md=p.md||{};
+ $('lGot').textContent=rs(p.got);$('lOf').textContent=$('gotof').textContent;$('lBar').style.width=Math.min(100,pc)+'%';$('lOut').textContent=rs(p.out);
  $('lTrio').innerHTML=[['Money received',rs(rec),p.inc?`Houses ${rs(p.got)}, other ${rs(p.inc)}`:'From houses'],['Spent',rs(p.out),(p.ex||[]).length+' expense items'],['In hand',rs(rec-num(p.out)),'Received minus spent'],['Houses paid',f+h,`of ${all} houses`]].map(([a,b,c])=>`<span>${a}<b>${b}</b><small>${c}</small></span>`).join('');
  const D0=(p.day||[]).filter(x=>isDay.test(x.d));
  $('kTime').innerHTML=key('in','Received',rs(rec))+key('outc','Spent',rs(p.out));
@@ -276,7 +318,49 @@ function summary(){
 }
 let pubT;function pushPub(){clearTimeout(pubT);if(!me||!ready||!synced)return;pubT=setTimeout(()=>{if(!me||!synced)return;const p=summary(),j=plain(p);if(j===lastPub)return;lastPub=j;fs.doc('public/'+YEAR).set({...p,at:Date.now()}).catch(()=>{lastPub=''})},1200)}
 const plain=p=>JSON.stringify({got:p.got,fix:p.fix,inc:p.inc,out:p.out,st:Object.fromEntries(Object.keys(ST).map(k=>[k,{a:p.st?.[k]?.a,b:p.st?.[k]?.b}])),ex:(p.ex||[]).map(x=>({n:x.n,a:x.a})),day:(p.day||[]).map(x=>({d:x.d,c:x.c,e:x.e})),hs:{f:p.hs?.f,p:p.hs?.p,n:p.hs?.n},md:{Cash:p.md?.Cash,UPI:p.md?.UPI,Bank:p.md?.Bank}});
-function dMore(){
+/* UPI: the QR and the link carry the UPI ID, name, amount and a short note */
+const U=C.upi||{},HP=C.help||{},upiUrl=(a,n)=>`upi://pay?pa=${U.id}&pn=${encodeURIComponent(U.name)}${a?`&am=${a}.00`:''}&cu=INR&tn=${encodeURIComponent(n)}`;
+const upiBox=(a,n,own)=>{const u=upiUrl(a,n),q=qrcode(0,'M');q.addData(u);q.make();return `${a?`<b class="big">${rs(a)}</b>`:'<p>Enter the amount first, then the QR carries it.</p>'}<div class="qr">${q.createSvgTag({cellSize:4,margin:4,scalable:true})}</div><p>Scan this with GPay, PhonePe or any UPI app.</p>${own&&matchMedia('(pointer:coarse)').matches?`<a class="go" href="${esc(u)}">Open UPI app</a><p class="soft">On this same phone, press the button below, or pay to the number or UPI ID.</p>`.replace(/(<a.*<\/a>)(<p.*<\/p>)/,'$2$1'):''}<dl>${[['Pay to',U.name],['GPay number',U.phone],['UPI ID',U.id]].map(([k,v],i)=>`<div><span><dt>${k}</dt><dd translate="no">${esc(v)}</dd></span>${i?`<button type="button" data-cp="${esc(v)}">Copy</button>`:''}</div>`).join('')}</dl>`};
+const payQr=()=>{const on=ctx?.t==='house'&&$('mode').value==='UPI'&&U.id;$('pQr').hidden=!on;if(on)$('pQr').innerHTML=upiBox(amount($('amt').value),'Pongal '+YEAR+' '+ctx.id)+'<p>After the money reaches the account, press Save.</p>'};
+$('mode').onchange=payQr;$('amt').oninput=payQr;
+/* Contacts on the live page */
+let TEAM=[],SF=null;const wam=(p,t)=>`https://wa.me/${phone(p)}${t?'?text='+encodeURIComponent(t):''}`,stN=s=>ST[s]?ST[s]+' street':'All streets';
+const person=(n,s,p)=>`<div class="line"><span><b>${esc(n)}</b>${s?`<br><span class="soft">${s}</span>`:''}<br><span translate="no">${esc(showPhone(p))}</span></span><span><a href="tel:+${phone(p)}">Call</a><a href="${wam(p)}" target="_blank" rel="noopener">WhatsApp</a></span></div>`;
+function dTeam(){const L=TEAM.filter(x=>x&&x.n&&phone(x.p)).sort((a,b)=>'PSNK'.indexOf(a.s)-'PSNK'.indexOf(b.s));$('tmBox').hidden=!L.length;$('tm').innerHTML=L.map(x=>person(x.n,stN(x.s),x.p)).join('');
+ $('hpBox').hidden=!HP.phone;if(HP.phone)$('hp').innerHTML=person(HP.name,'',HP.phone);
+ $('tmE').innerHTML=L.map(x=>`<div class="line"><span><b>${esc(x.n)}</b> <small class="soft"><span>${stN(x.s)}</span><br><span translate="no">${esc(showPhone(x.p))}</span></small></span><button data-tm="${TEAM.indexOf(x)}">Remove</button></div>`).join('')||'<p class="soft">Nobody is shown yet.</p>'}
+const FV=()=>firebase.firestore.FieldValue;
+$('tSt').innerHTML='<option value="">All streets</option>'+Object.keys(ST).map(k=>`<option value="${k}">${ST[k]}</option>`).join('');
+$('fTm').onsubmit=async e=>{e.preventDefault();if($('bTm').disabled)return;const n=$('tName').value.trim(),p=goodPhone($('tPh').value);if(!n){$('eTm').textContent='Enter the name.';return}if(!p){$('eTm').textContent='The mobile number needs 10 digits.';return}
+ if(await save('bTm','eTm',()=>fs.doc('site/team').set({list:FV().arrayUnion({n,p,s:$('tSt').value})},{merge:true})))$('fTm').reset()};
+/* Name search: one small record for each pair of first letters. The super admin switches it on. */
+const words=s=>skel(s).split(' ').filter(w=>w.length>1);let fBusy=false;
+function index(){const o={};for(const h of H)if(!h.off)for(const k of new Set(words(h.name).map(w=>w.slice(0,2))))(o[k]??=[]).push({i:h.id,n:String(h.name),s:h.st,o:h.no});return o}
+const sigOf=o=>{let x=5381;for(const c of JSON.stringify(o))x=(x*33^c.codePointAt(0))>>>0;return String(x)};
+async function syncFind(on){if(fBusy||!ready||!synced)return;const o=on?index():{},sig=on?sigOf(o):'';if(SF&&SF.on===on&&SF.sig===sig)return;fBusy=true;
+ try{const old=await fs.collection('find').get(),b=fs.batch();if(on&&!SF?.on)await fs.doc('site/find').set({on:true,sig:''});old.forEach(x=>{if(!o[x.id])b.delete(x.ref)});for(const k in o)b.set(fs.doc('find/'+k),{h:o[k]});b.set(fs.doc('site/find'),{on,sig});await b.commit()}finally{fBusy=false}}
+const dFind=()=>{$('fdS').textContent=SF?.on?'Name search is on.':'Name search is off.';$('bFd').textContent=SF?.on?'Switch off name search':'Switch on name search'};
+$('bFd').onclick=async()=>{const b=$('bFd');$('eFd').textContent='';if(!ready){$('eFd').textContent='Load the house list first.';return}b.disabled=true;try{await syncFind(!SF?.on)}catch(e){$('eFd').textContent=why(e)}b.disabled=false};
+/* A visitor pays by UPI. Nothing is written to the database: the committee gets a message and enters the payment after checking. */
+let FO=null,FC={},fTm;
+const stOpt=()=>{$('uSt').innerHTML='<option value="">Choose</option>'+Object.keys(ST).map(k=>`<option value="${k}">${ST[k]}</option>`).join('')+'<option value="x">Not sure, or from another place</option>'};
+$('goUpi').onclick=()=>{$('fUpi').reset();$('fUpi').hidden=false;$('uPay').hidden=true;$('uFound').innerHTML='';$('uHint').hidden=true;$('eUpi').textContent='';stOpt();$('dUpi').showModal();FC={};FO=fs?fs.doc('site/find').get().then(x=>!!x.data()?.on).catch(()=>false):null};
+$('goAcc').onclick=()=>$('acc').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+async function look(){const q=$('uName').value,w=words(q),hint=t=>{$('uHint').textContent=t;$('uHint').hidden=!t};if(!w.length||!await FO){$('uFound').innerHTML='';hint('');return}
+ const k=w[0].slice(0,2);let L;try{L=await(FC[k]??=fs.doc('find/'+k).get().then(x=>x.data()?.h||[]))}catch{delete FC[k];return}if($('uName').value!==q)return;
+ const F=L.filter(h=>{const n=words(h.n);return w.every(a=>n.some(b=>b.startsWith(a)))}).slice(0,8);
+ $('uFound').innerHTML=F.map(h=>`<button type="button" data-pick="${esc(h.i)}" data-n="${esc(h.n)}" data-s="${esc(h.s)}" data-o="${esc(h.o)}"><span translate="no">${esc(h.n)}</span><small>${ST[h.s]||''} street, house ${esc(h.o)}</small></button>`).join('');hint(F.length?'Choose your name if you see it. If not, just continue with the name you typed.':'Your name is not in the list. That is fine: continue, and the committee will add you.')}
+$('uName').oninput=()=>{clearTimeout(fTm);fTm=setTimeout(look,250)};
+$('fUpi').onsubmit=e=>{e.preventDefault();const n=$('uName').value.trim(),s=$('uSt').value,a=amount($('uAmt').value),o=$('uNo').value.replace(/\D/g,''),er=t=>$('eUpi').textContent=t;
+ if(!n)return er('Enter your name.');if(!s){er('Choose your street.');$('uSt').focus();return}if(!a){er('Enter the amount in whole rupees.');$('uAmt').focus();return}er('');
+ $('uBox').innerHTML=upiBox(a,'Pongal '+YEAR+(ST[s]&&o?' '+s+o:''),1);const T=LANG.now==='ta',st1=ST[s]?(T?tr(ST[s])+' தெரு':ST[s]+' street'):T?'தெருப் பட்டியலில் இல்லை':'not in the street list';
+ $('uSend').href=wam(HP.phone||U.phone,T?`வணக்கம். பொங்கல் திருவிழா ${YEAR}-க்கு UPI மூலம் *${rs(a)}* அனுப்பியுள்ளேன்.\n\nபெயர்: ${n}\nதெரு: ${st1}${o?`\nவீட்டு எண்: ${o}`:''}\n\nசரிபார்த்து ரசீது அனுப்பவும். பணம் செலுத்திய ஸ்கிரீன்ஷாட்டை இணைக்கிறேன்.`:`Vanakkam. I have sent *${rs(a)}* by UPI for the Pongal festival ${YEAR}.\n\nName: ${n}\nStreet: ${st1}${o?`\nHouse number: ${o}`:''}\n\nPlease check it and send my receipt. I am attaching the payment screenshot.`);
+ $('fUpi').hidden=true;$('uPay').hidden=false;$('dUpi').scrollTop=0};
+$('uBack').onclick=()=>{$('fUpi').hidden=false;$('uPay').hidden=true};
+/* Language */
+const lngBtn=()=>{$('lng').textContent=LANG.now==='ta'?'English':'தமிழ்';$('lng').lang=LANG.now==='ta'?'en':'ta'};
+$('lng').onclick=()=>{LANG.set(LANG.now==='ta'?'en':'ta');lngBtn();document.title=tr('Pongal festival '+YEAR)+', '+tr(VIL);draw()};
+function dMore(){dTeam();dFind();
  $('who').textContent=`${me.name}, ${me.email} (${sup?'Super admin':me.role==='admin'?'Admin':'Collector'})`;
  $('mem').innerHTML=Object.entries(M).map(([e,m])=>`<div class="line"><span style="overflow-wrap:anywhere"><b>${esc(m.name)}</b> <small class="soft">${e===me.email?'Super admin':m.role==='admin'?'Admin':'Collector'}<br>${esc(e)}</small></span>${e===me.email?'<span class="soft">You</span>':`<button data-rm="${esc(e)}">Remove</button>`}</div>`).join('');
 }
@@ -308,23 +392,25 @@ const phone=p=>{const d=String(p||'').replace(/\D/g,'').replace(/^0+/,'');return
 const goodPhone=s=>{const d=phone(s);return /^91[6-9]\d{9}$/.test(d)||(/^\s*(\+|00)/.test(s)&&/^\d{11,15}$/.test(d)&&!/^91/.test(d))?d:''},showPhone=p=>{const d=phone(p);return /^91\d{10}$/.test(d)?d.slice(2):d?'+'+d:''};
 const setPhone=(b,id,ph)=>b.set(db.doc('phones/'+id),{phone:ph,byEmail:me.email,at:Date.now()});
 const wa=(h,t)=>`https://wa.me/${phone(h.phone)}?text=${encodeURIComponent(t)}`;
+const site=()=>location.href.split('#')[0],ask=()=>HP.phone?`\n${LANG.now==='ta'?'கேள்விகளுக்கு':'Questions'}: ${tr(HP.name)}, ${HP.phone}`:'';
 function receipt(h,r){const upto=sum(h.pays.filter(x=>!x.void&&num(x.at)<=num(r.at)&&x.id!==r.id),x=>x.amt)+num(r.amt),left=h.fixed-upto;
- return `*Pongal festival ${YEAR}, ${VIL}*\nReceipt ${r.no}\n\nReceived from: ${h.name}\n${ST[h.st]} street, house ${h.no}\nAmount: *${rs(r.amt)}* (${r.mode})\nDate: ${dmy(r.date)}\n${h.fixed?`Paid so far: ${rs(upto)} of ${rs(h.fixed)}\n${left>0?'Balance: '+rs(left):'Fully paid'}\n`:''}Collected by: ${r.by}\n\nThank you. Happy Pongal!\n\nSee the live collection:\n${location.href.split('#')[0]}`}
-const remind=h=>`*Pongal festival ${YEAR}, ${VIL}*\n\n${h.name}, ${ST[h.st]} street\nFixed amount: ${rs(h.fixed)}\nPaid so far: ${rs(h.paid)}\nBalance: *${rs(h.due)}*\n\nPlease pay the balance to the festival committee when you can. Thank you.`;
+ if(LANG.now==='ta')return `*பொங்கல் திருவிழா ${YEAR}, ${tr(VIL)}*\nரசீது ${r.no}\n\nகொடுத்தவர்: ${h.name}\n${tr(ST[h.st])} தெரு, வீடு ${h.no}\nதொகை: *${rs(r.amt)}* (${tr(r.mode)})\nதேதி: ${dmy(r.date)}\n${h.fixed?`இதுவரை: ${rs(h.fixed)}-ல் ${rs(upto)}\n${left>0?'மீதி: '+rs(left):'முழுவதும் செலுத்தப்பட்டது'}\n`:''}வசூலித்தவர்: ${r.by}\n\nநன்றி. பொங்கல் நல்வாழ்த்துகள்!\n\nநேரலை வரவு செலவு:\n${site()}${ask()}`;
+ return `*Pongal festival ${YEAR}, ${VIL}*\nReceipt ${r.no}\n\nReceived from: ${h.name}\n${ST[h.st]} street, house ${h.no}\nAmount: *${rs(r.amt)}* (${r.mode})\nDate: ${dmy(r.date)}\n${h.fixed?`Paid so far: ${rs(upto)} of ${rs(h.fixed)}\n${left>0?'Balance: '+rs(left):'Fully paid'}\n`:''}Collected by: ${r.by}\n\nThank you. Happy Pongal!\n\nSee the live collection:\n${site()}${ask()}`}
+const remind=h=>LANG.now==='ta'?`*பொங்கல் திருவிழா ${YEAR}, ${tr(VIL)}*\n\n${h.name}, ${tr(ST[h.st])} தெரு\nநிர்ணயித்த தொகை: ${rs(h.fixed)}\nகொடுத்தது: ${rs(h.paid)}\nமீதி: *${rs(h.due)}*\n\nமுடிந்தபோது மீதித் தொகையைத் திருவிழா குழுவிடம் கொடுக்கவும். நன்றி.\n${site()}${ask()}`:`*Pongal festival ${YEAR}, ${VIL}*\n\n${h.name}, ${ST[h.st]} street\nFixed amount: ${rs(h.fixed)}\nPaid so far: ${rs(h.paid)}\nBalance: *${rs(h.due)}*\n\nPlease pay the balance to the festival committee when you can. Thank you.`;
 async function copy(t,b){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy not allowed here'}setTimeout(()=>b.textContent=o,1800)}
 /* Picture receipt. WhatsApp does not let a website attach a picture to a number, so the phone's share screen is used. */
 async function picture(h,r){
  const c=document.createElement('canvas'),W=c.width=1080,Hh=c.height=1500,g=c.getContext('2d'),hd='"Baloo Thambi 2","Mukta Malar",sans-serif',bd='Digits,"Mukta Malar",sans-serif';
- try{await Promise.all([document.fonts.load('700 60px "Baloo Thambi 2"',h.name+'Pongal₹'),document.fonts.load('600 40px "Mukta Malar"',h.name+'Pongal₹'),document.fonts.load('700 40px "Mukta Malar"',h.name+'Pongal₹')])}catch{}
+ try{await Promise.all([document.fonts.load('700 60px "Baloo Thambi 2"',h.name+'Pongalபொங்கல்₹'),document.fonts.load('600 40px "Mukta Malar"',h.name+'Pongalபொங்கல்₹'),document.fonts.load('700 40px "Mukta Malar"',h.name+'Pongalபொங்கல்₹')])}catch{}
  const im=new Image();im.src='receipt-top.jpg';let ok=1;try{await im.decode()}catch{ok=0}
  const T=(x,y,t,f,col,al='left',max=W-140)=>{g.font=f;let z=+f.match(/(\d+)px/)[1];while(g.measureText(t).width>max&&z>24){z-=2;g.font=f.replace(/\d+px/,z+'px')}g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y)};
  g.fillStyle='#fff';g.fillRect(0,0,W,Hh);g.fillStyle='#f7b90f';g.fillRect(0,0,W,603);if(ok)g.drawImage(im,0,0,W,603);
- g.fillStyle='#6d0f1c';g.fillRect(0,603,W,170);T(W/2,685,'Pongal festival '+YEAR,`700 76px ${hd}`,'#ffd34d','center');T(W/2,742,VIL,`600 40px ${bd}`,'#fff','center');g.translate(0,150);
- T(W/2,690,'Receipt '+r.no,`600 36px ${bd}`,'#74565a','center');T(W/2,805,rs(r.amt),`700 120px ${hd}`,'#a8142c','center');
+ g.fillStyle='#6d0f1c';g.fillRect(0,603,W,170);T(W/2,685,tr('Pongal festival '+YEAR),`700 76px ${hd}`,'#ffd34d','center');T(W/2,742,tr(VIL),`600 40px ${bd}`,'#fff','center');g.translate(0,150);
+ T(W/2,690,tr('Receipt')+' '+r.no,`600 36px ${bd}`,'#74565a','center');T(W/2,805,rs(r.amt),`700 120px ${hd}`,'#a8142c','center');
  const upto=sum(h.pays.filter(x=>!x.void&&num(x.at)<=num(r.at)&&x.id!==r.id),x=>x.amt)+num(r.amt),left=h.fixed-upto;
- const L=[['Received from',h.name],['House',ST[h.st]+' street, '+h.no],['Paid by',r.mode+', '+dmy(r.date)],['Collected by',r.by],...(h.fixed?[['Balance',left>0?rs(left):'Fully paid']]:[])];
- L.forEach(([a,b],i)=>{const y=885+i*72;g.fillStyle='#ecdcd3';g.fillRect(70,y+22,W-140,2);T(70,y,a,`600 34px ${bd}`,'#74565a');T(W-70,y,b,`700 38px ${bd}`,'#2b1012','right',640)});
- T(W/2,1290,'Thank you. Happy Pongal!',`700 56px ${hd}`,'#a8142c','center');
+ const L=[['Received from',h.name],['House',tr(ST[h.st]+' street')+', '+h.no],['Paid by',tr(r.mode)+', '+dmy(r.date)],['Collected by',r.by],...(h.fixed?[['Balance due',left>0?rs(left):tr('Fully paid')]]:[])];
+ L.forEach(([a,b],i)=>{const y=885+i*72;g.fillStyle='#ecdcd3';g.fillRect(70,y+22,W-140,2);T(70,y,tr(a),`600 34px ${bd}`,'#74565a');T(W-70,y,b,`700 38px ${bd}`,'#2b1012','right',640)});
+ T(W/2,1290,tr('Thank you. Happy Pongal!'),`700 56px ${hd}`,'#a8142c','center');
  return new File([await new Promise(k=>c.toBlob(k,'image/jpeg',.9))],`pongal-receipt-${r.no}.jpg`,{type:'image/jpeg'});
 }
 async function sharePic(h,r,b,ready){
@@ -335,11 +421,11 @@ async function sharePic(h,r,b,ready){
 }
 /* House and expense sheet */
 const item=()=>ctx&&(ctx.t==='house'?H:E).find(x=>x.id===ctx.id);
-const ent=(r,c,t)=>`<div class="ent ${r.void?'v':''}"><div>${esc(t)}</div><small class="soft">${esc(dmy(r.date))}, ${esc(r.by)}${r.void?'. Cancelled: '+esc(r.why):''}</small>${r.void?'':`<div class="chips">${c==='receipts'?`<a class="go" target="_blank" rel="noopener" href="${esc(wa(item(),receipt(item(),r)))}">Send receipt</a><button data-pic="${esc(r.id)}">Picture</button>`:''}${me.role==='admin'?`<button data-void="${esc(r.id)}" data-c="${c}">Cancel entry</button>`:''}</div>`}</div>`;
+const ent=(r,c,t)=>`<div class="ent ${r.void?'v':''}"><div>${esc(t)}</div><small class="soft">${esc(dmy(r.date))}, ${esc(r.by)}${r.void?'. Removed: '+esc(r.why):''}</small>${r.void?'':`<div class="chips">${c==='receipts'?`<a class="go" target="_blank" rel="noopener" href="${esc(wa(item(),receipt(item(),r)))}">Send receipt</a><button data-pic="${esc(r.id)}">Picture</button>`:''}${me.role==='admin'||(c==='receipts'&&r.byEmail===me.email)?`<button data-void="${esc(r.id)}" data-c="${c}">Remove entry</button>`:''}</div>`}</div>`;
 function dSheet(){
  const x=item();if(!x)return;const h=ctx.t==='house';
  $('pName').textContent=x.name;$('pSub').textContent=h?`${ST[x.st]} street, house ${x.no}`:'Expense';
- const left=x.fixed-x.paid;$('pSum').innerHTML=[[h?'Fixed':'Agreed',x.fixed?rs(x.fixed):'Not set'],['Paid',rs(x.paid)],left<0&&x.fixed?['Extra',rs(-left)]:['Balance',x.fixed?rs(left):'–']].map(([a,b])=>`<span>${a}<b>${b}</b></span>`).join('');
+ const left=x.fixed-x.paid;$('pSum').innerHTML=[[h?'Fixed':'Agreed',x.fixed?rs(x.fixed):'Not set'],['Paid',rs(x.paid)],left<0&&x.fixed?['Extra',rs(-left)]:['Balance due',x.fixed?rs(left):'–']].map(([a,b])=>`<span>${a}<b>${b}</b></span>`).join('');
  $('pSub').textContent+=x.last?`. ${h?'Gave':'Cost'} ${rs(x.last)} in 2026`:h&&x.fixed&&'last' in x?'. No payment in 2026':'';
  const Q=h?[...new Set([left,500,1000,1500,2000].filter(v=>v>0))].slice(0,5):left>0?[left]:[];$('quick').innerHTML=Q.map(v=>`<button type="button" data-amt="${v}">${rs(v)}</button>`).join('');
  $('pList').innerHTML=x.pays.map(r=>ent(r,h?'receipts':'spends',`${rs(r.amt)}, ${h?r.no+', ':r.kind+', '}${r.mode}`)).reverse().join('')||'<p class="soft">Nothing entered yet.</p>';
@@ -349,7 +435,7 @@ let doneMsg=null;const upMsg=w=>{if(!doneMsg)return;$('pDoneT').textContent=(w?'
 const payBtn=()=>{$('bPay').textContent=ctx.t==='house'&&goodPhone($('ph').value)?'Save and open WhatsApp':'Save'};$('ph').oninput=payBtn;
 function sheet(t,id){
  ctx={t,id};pend=null;const h=t==='house';$('fPay').reset();$('ePay').textContent='';$('pDone').hidden=true;$('fPay').hidden=t==='head'&&me.role!=='admin';
- $('lKind').hidden=h;$('lWa').hidden=$('phH').hidden=!h;$('ph').value=h?showPhone(item()?.phone):'';payBtn();$('pHist').textContent=h?'Payments received':'Payments made';dSheet();$('dPay').showModal();$('dPay').scrollTop=0;
+ $('lKind').hidden=h;$('lWa').hidden=$('phH').hidden=!h;$('ph').value=h?showPhone(item()?.phone):'';payBtn();payQr();$('pHist').textContent=h?'Payments received':'Payments made';dSheet();$('dPay').showModal();$('dPay').scrollTop=0;
 }
 function edit(t,x){
  const h=t==='house';ctx2={t,x};$('eT').textContent=x?'Edit details':h?'Add a house':'Add expense item';$('fEdit').reset();$('eEdit').textContent='';
@@ -380,7 +466,7 @@ $('fPay').onsubmit=async e=>{e.preventDefault();if($('bPay').disabled)return;con
  $('pDoneB').innerHTML=(h?`<a class="go" target="_blank" rel="noopener" href="${esc(wa(y,receipt(y,R1)))}">${ph?'Send receipt to '+esc(showPhone(ph)):'Send receipt on WhatsApp'}</a><button id="picR">Send picture receipt</button><button id="cpR">Copy receipt</button>`:'')+'<button id="again">Enter another</button>';
  if(h){$('cpR').onclick=ev=>copy(receipt(y,R1),ev.target);$('picR').onclick=ev=>sharePic(y,R1,ev.target,pic)}
  /* Open the chat by itself. If the browser blocks this, the button above does the same. */
- if(ph)try{window.open(wa(y,receipt(y,R1)),'_blank','noopener')}catch{}$('again').onclick=()=>{$('fPay').hidden=false;$('pDone').hidden=true;$('amt').focus()};$('dPay').scrollTop=0;
+ if(ph)try{window.open(wa(y,receipt(y,R1)),'_blank','noopener')}catch{}$('again').onclick=()=>{$('fPay').hidden=false;$('pDone').hidden=true;$('amt').focus()};$('dPay').scrollTop=0;payQr();
 };
 $('fEdit').onsubmit=async e=>{e.preventDefault();if($('bSaveE').disabled)return;const{t,x}=ctx2,h=t==='house',name=$('ename').value.trim(),f=$('efix').value.trim(),fixed=f&&f!=='0'?amount(f):0;
  if(!name){$('eEdit').textContent='Enter the name.';return}if(f&&f!=='0'&&!fixed){$('eEdit').textContent='Enter the amount in whole rupees.';return}
@@ -407,7 +493,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(d.tab){tab=d.tab;history.replaceState(null,'','#'+tab);draw();scrollTo(0,0)}
  else if(d.k){if(b.parentNode.id==='streets'){st=d.k;$('q').value=''}else pst=d.k;draw()}
  else if(d.house)sheet('house',d.house);else if(d.head)sheet('head',d.head);
- else if(d.amt){$('amt').value=d.amt}
+ else if(d.amt){$('amt').value=d.amt;payQr()}
+ else if(d.ua)$('uAmt').value=d.ua;else if(d.cp)copy(d.cp,b);
+ else if(d.pick){$('uName').value=d.n;$('uSt').value=d.s;$('uNo').value=d.o;$('uFound').innerHTML='';$('uHint').hidden=true;$('uAmt').focus()}
+ else if(d.tm){const x=TEAM[d.tm];if(b.dataset.sure)fs.doc('site/team').update({list:FV().arrayRemove(x)}).catch(z=>$('eTm').textContent=why(z));else{b.dataset.sure=1;b.textContent='Tap again to remove'}}
  else if(d.void){const r=D[d.c][d.void];voiding={c:d.c,id:d.void};$('fVoid').reset();$('eVoid').textContent='';$('vTxt').textContent=`${rs(r.amt)}, ${r.no||r.kind||r.what}, entered by ${r.by}`;$('dVoid').showModal()}
  else if(d.pic){const x=item(),q=x.pays.find(z=>z.id===d.pic);if(q)sharePic(x,q,b)}
  else if(d.csv){saveFile(`pongal-${YEAR}-${d.csv}.csv`,'\ufeff'+CSV[d.csv]().map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv')}
@@ -415,7 +504,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
 });
 $('q').oninput=dCollect;$('pf').onchange=dPend;$('addHouse').onclick=()=>edit('house');$('addHead').onclick=()=>edit('head');$('bEdit').onclick=()=>edit(ctx.t,item());
 $('addIncome').onclick=()=>{pend=null;$('fInc').reset();$('eInc').textContent='';$('dInc').showModal()};
-$('copyPend').onclick=e=>copy(`Pongal festival ${YEAR}, ${VIL}\nPending: ${pst==='all'?'all streets':ST[pst]+' street'}\n\n`+pendList().map(h=>`${h.id} ${h.name}: ${rs(h.due)}`).join('\n')+`\n\nTotal: ${rs(sum(pendList(),h=>h.due))}`,e.target);
+$('copyPend').onclick=e=>copy(`${tr('Pongal festival '+YEAR)}, ${tr(VIL)}\n${tr('Pending')}: ${tr(pst==='all'?'all streets':ST[pst]+' street')}\n\n`+pendList().map(h=>`${h.id} ${h.name}: ${rs(h.due)}`).join('\n')+`\n\n${tr('Total')}: ${rs(sum(pendList(),h=>h.due))}`,e.target);
 const hash=()=>{const k=location.hash.slice(1);if(!me){dLive();return}if((TABS[k]||k==='live')&&k!==tab){tab=k;draw()}};addEventListener('hashchange',hash);
 const say=t=>{$('note').textContent=t;$('note').classList.toggle('wait',/NOT UPLOADED/.test(t));$('note').hidden=!t},stamp=()=>firebase.firestore.FieldValue.serverTimestamp();
 const liveUrl=()=>location.href.split('#')[0]+'#live';
@@ -447,17 +536,18 @@ async function enter(u){
  subs.push(ref.onSnapshot(x=>{if(x.exists){const n=x.data();if(n.role!==me.role||n.name!==me.name){me={email,...n};document.body.classList.toggle('admin',n.role==='admin');draw()}}else if(!x.metadata.fromCache)location.reload()},()=>location.reload()));
  if(m.role==='admin')subs.push(fs.collection('members').onSnapshot({includeMetadataChanges:true},q=>{/* the database rules let only the super admin read this list */
   if(q.metadata.fromCache&&!sup)return;sup=true;document.body.classList.add('super');M={};q.forEach(x=>M[x.id]=x.data());if(tab==='more')dMore()},()=>{}));
+ if(m.role==='admin')subs.push(fs.doc('site/find').onSnapshot(x=>{SF=x.data()||{on:false,sig:''};if(tab==='more')dFind()},()=>{}));
  const fresh={};
  for(const c of Object.keys(D))subs.push(db.collection(c).onSnapshot({includeMetadataChanges:true},q=>{
   D[c]={};WAIT[c]=0;q.forEach(x=>{D[c][x.id]=x.data();if(x.metadata.hasPendingWrites)WAIT[c]++;if(doneMsg&&c===doneMsg.c&&x.id===doneMsg.id)upMsg(x.metadata.hasPendingWrites)});seen.add(c);fresh[c]=!q.metadata.fromCache&&!q.metadata.hasPendingWrites;
-  ready=!!D.base.P;synced=Object.keys(D).every(k=>fresh[k]);draw();if(synced)move();
+  ready=!!D.base.P;synced=Object.keys(D).every(k=>fresh[k]);draw();if(synced){move();if(me.role==='admin'&&SF?.on)syncFind(true).catch(()=>{})}
   if(seen.size===Object.keys(D).length){clearTimeout(slow);const n=waiting();say(n?`${n} ${n===1?'entry is':'entries are'} NOT UPLOADED yet. Close other tabs of this site and keep this one open with the internet on.`:ready?'':me.role==='admin'?'No house list yet. Go to More and load the starting list.':'The house list is not loaded yet. Ask an admin.');pushPub()}
  },lost));
 }
 /* The site has a new address. Leave the old one only when nothing is waiting to upload, because waiting entries stay with the old address. */
 const move=()=>{const m=C.moved;if(m&&location.hostname===m.from&&navigator.onLine&&!waiting()&&!document.querySelector('dialog[open]'))location.replace(m.to+location.hash)};
 function boot(){
- $('ttl').textContent='Pongal festival '+YEAR;$('vil').textContent=VIL;document.title='Pongal festival '+YEAR;document.body.classList.add('out');draw();
+ $('ttl').textContent='Pongal festival '+YEAR;$('vil').textContent=VIL;document.title=tr('Pongal festival '+YEAR)+', '+tr(VIL);lngBtn();dTeam();document.body.classList.add('out');draw();
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
  if(!C.firebase?.apiKey||!window.firebase){say('Setup is not finished: fill in config.js with your Firebase details.');$('login').disabled=true;return}
  firebase.initializeApp(C.firebase);fs=firebase.firestore();
@@ -465,6 +555,7 @@ function boot(){
  db={collection:c=>fs.collection(`y/${YEAR}/${c}`),doc:p=>fs.doc(`y/${YEAR}/${p}`)};
  const slow=setTimeout(()=>say('The live figures are slow to open. Check your internet.'),10000);
  fs.doc('public/'+YEAR).onSnapshot({includeMetadataChanges:true},x=>{clearTimeout(slow);pubLive=!x.metadata.fromCache;if(!me)say('');PUB=x.exists?x.data():null;if(PUB)lastPub=plain(PUB);if(!me)dLive();else pushPub()},()=>{clearTimeout(slow);if(!me)say('The live figures cannot be opened now. Try again later.')});
+ fs.doc('site/team').onSnapshot(x=>{TEAM=x.data()?.list||[];dTeam()},()=>{});
  firebase.auth().onAuthStateChanged(u=>{if(u&&!me)enter(u);else if(!u)move()});
 }
 boot();
