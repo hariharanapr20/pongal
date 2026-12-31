@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Pongal festival fund</title>
+<meta name="description" content="Live collection and expenses of the village Pongal festival fund.">
+<meta name="theme-color" content="#f7b90f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@700&family=Mukta+Malar:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0f10);--ink:light-dark(#2b1012,#fbeedd);--soft:light-dark(#74565a,#cdb0a5);--line:light-dark(#ecdcd3,#48292b);--field:light-dark(#fff6da,#2e1a1a);--red:light-dark(#a8142c,#ff8d8d);--btn:#a8142c;--sun:light-dark(#f7b90f,#7a4a00);--sunink:light-dark(#3a0c10,#fff1cf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Mukta Malar",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2{font-family:"Baloo Thambi 2","Mukta Malar",sans-serif;line-height:1.1;margin:0}h2{font-size:24px}
+.in{max-width:860px;margin:auto;padding-inline:16px}
+button,input,select{font:inherit;color:inherit;min-height:46px;border-radius:10px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--bg);padding:6px 14px;font-weight:600}
+input,select{width:100%;border:1.5px solid var(--line);background:var(--bg);padding:6px 12px;font-size:16px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.go{background:var(--btn);color:#fff;border-color:var(--btn)}.go:disabled{opacity:.55}
+a.go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:6px 16px;border-radius:10px;font-weight:600;text-decoration:none}
+label{display:block;font-weight:600;font-size:15px}label>*{margin-top:3px;font-weight:400}
+.soft{color:var(--soft)}.red{color:var(--red)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--sun);color:var(--sunink);overflow:hidden}
+header .in{position:relative;padding-block:20px 22px}
+header h1{font-size:clamp(28px,7vw,40px)}
+header p{margin:0;font-size:17px}
+#got{font:700 clamp(38px,11vw,58px)/1.05 "Baloo Thambi 2",sans-serif;margin-top:12px}
+header svg{position:absolute;right:4px;bottom:-6px;width:clamp(112px,31vw,190px)}
+.bar{height:12px;border-radius:9px;background:color-mix(in srgb,currentColor 18%,transparent);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--btn);border-radius:9px}
+header .bar{margin-top:8px;width:60%}
+</style>
+<header><div class="in">
+<h1 id="ttl">Pongal festival fund</h1><p id="vil"></p>
+<div id="got">₹0</div><p id="gotof">Loading</p><div class="bar"><i id="gotbar" style="width:0"></i></div>
+<svg viewBox="0 -14 200 184" aria-hidden="true"><g stroke-linecap="round" fill="none"><path d="M28 168 48 12M166 168 146 12" stroke="#5b2140" stroke-width="10"/><path d="m31 142 8 1M36 108l8 1M40 74l8 1M44 40l8 1M159 142l-8 1M154 108l-8 1M150 74l-8 1M146 40l-8 1" stroke="#c98aa5" stroke-width="3"/><path d="M48 14C30 4 14 14 6 34M48 14C44-2 62-4 78 8M146 14c18-10 34 0 42 20M146 14c4-16-14-18-30-6" stroke="#3f7d35" stroke-width="7"/></g><path d="M62 78c-34 26-26 78 8 84h50c34-6 42-58 8-84z" fill="#b5482a"/><path d="M128 78c34 26 26 78-8 84h-18c30-14 38-56 14-84z" fill="#8d3019"/><path d="M58 66h74v13H58z" fill="#d06a3c"/><path d="M56 68c-2-18 12-24 20-16 6-16 30-16 36-1 12-6 24 4 20 17-4 12-12 4-16 12-5 11-13 3-17-3-7 9-17 3-21-3-8 8-20 6-22-6z" fill="#fffaf0"/><path d="M52 112q43 16 86 0" stroke="#f7d36a" stroke-width="5" fill="none"/><g fill="#fffaf0"><circle cx="75" cy="133" r="4"/><circle cx="95" cy="136" r="4"/><circle cx="115" cy="133" r="4"/></g></svg>
+</div></header>
+<style>
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+nav div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:860px;margin:auto}
+nav button{border:0;border-radius:0;min-height:60px;padding:4px 2px;font-size:15px;border-top:4px solid transparent}
+nav [aria-current=page]{color:var(--red);border-top-color:var(--red)}
+main{padding-block:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chips button{border-radius:99px;padding-inline:15px}
+[aria-pressed=true]{background:var(--btn);color:#fff;border-color:var(--btn)}
+.row{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:11px 0;font-weight:400;background:none}
+.row b{font-size:18px;overflow-wrap:anywhere}.row small{font-size:14px;color:var(--soft);display:block}
+.row .n{font-weight:700;color:var(--soft)}.row .r{text-align:end;font-weight:700}.row .r small{font-weight:400}
+.top{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#note{background:var(--field);padding:12px 16px;border-radius:10px;margin-bottom:14px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+body:not(.admin) .adm,body.out nav{display:none!important}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:var(--field);border-radius:12px;padding:14px}.trio b{display:block;font-size:clamp(18px,5.6vw,30px)}
+.big{font:700 40px/1.1 "Baloo Thambi 2",sans-serif}
+section>h2:not(:first-child){margin-top:30px}
+table{width:100%;border-collapse:collapse}th,td{padding:8px 4px;text-align:end;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:start}
+</style>
+<main class="in">
+<div id="note" role="status">Opening the register…</div>
+<section id="v-live" hidden>
+<div class="trio" id="lTrio"></div>
+<h2>Collection by street</h2><div id="lSt"></div>
+<h2>Where the money went</h2><div id="lEx"></div>
+<p class="soft" id="lAt"></p>
+<p id="inBox"><button id="login" class="go">Committee sign in with Google</button></p><p class="err" id="eLog" role="alert"></p>
+</section>
+<section id="v-collect" hidden>
+<label for="q">Find a house</label><input id="q" type="search" placeholder="Name in Tamil or English, or number" autocomplete="off">
+<div class="chips" id="streets"></div>
+<div id="houses"></div>
+<p class="adm"><button id="addHouse">Add a house</button></p>
+</section>
+<section id="v-pending" hidden>
+<div class="top"><div><h2>Still to collect</h2><div class="big" id="pendAmt"></div><div class="soft" id="pendTxt"></div></div><button id="copyPend">Copy list</button></div>
+<div class="chips" id="pstreets"></div>
+<label for="pf">Show</label><select id="pf"><option value="all">All pending houses</option><option value="none">Paid nothing yet</option><option value="part">Part paid</option></select>
+<div id="pend"></div>
+</section>
+<section id="v-expenses" hidden>
+<div class="top"><div><h2>Spent so far</h2><div class="big" id="spent"></div><div class="soft" id="spentTxt"></div></div><button id="addHead" class="adm">Add expense item</button></div>
+<div id="heads"></div>
+</section>
+<section id="v-balance" hidden>
+<h2>Balance in hand</h2><div class="big" id="bal"></div><div id="balLines"></div>
+<p class="adm"><button id="addIncome" class="go">Add other money received</button></p>
+<div id="incomes"></div>
+<h2>By street</h2><div id="byStreet"></div>
+<h2>Collected by</h2><p class="soft">What each person has received, to match when they hand over the money.</p><div id="byWho"></div>
+</section>
+<section id="v-more" hidden>
+<h2>Live page for the village</h2><p class="soft">Anyone with this link sees street totals and expenses. It never shows house names.</p>
+<div class="chips"><button id="cpLive">Copy live link</button><button id="seeLive">See live page</button></div>
+<div class="adm"><h2 style="margin-top:30px">Committee</h2><p class="soft">Admins can do everything. Collectors can enter house payments and see all pages.</p>
+<div id="mem"></div>
+<form id="fMem" style="display:grid;gap:12px;margin-top:14px" autocomplete="off"><label>Google email<input id="mEmail" type="email" maxlength="120" required></label><label>Name shown on receipts<input id="mName" maxlength="40" required></label><label>Access<select id="mRole"><option value="collector">Collector</option><option value="admin">Admin</option></select></label><p class="err" id="eMem" role="alert"></p><button class="go" id="bMem">Give access</button></form>
+<h2 style="margin-top:30px">House list</h2><p class="soft">Load the starting list once, before collection begins.</p><label>Starting list file<input id="impF" type="file" accept=".json,application/json"></label><p><button id="bImp">Load list</button></p><p class="err" id="eImp" role="alert"></p></div>
+<div style="margin-top:30px"><h2>Backup</h2><p class="soft">Download these every evening during collection. The first three open in Excel.</p><div class="chips"><button data-csv="houses">Houses</button><button data-csv="receipts">Payments</button><button data-csv="spends">Expenses</button><button id="nextY" class="adm">List for next year</button></div></div>
+<h2 style="margin-top:30px">Account</h2><p id="who"></p><p><button id="logout">Sign out</button></p><p class="err" id="eOut" role="alert"></p>
+</section>
+</main>
+<nav aria-label="Sections"><div id="tabs"></div></nav>
+<style>
+dialog{border:0;color:var(--ink);background:var(--bg);width:min(560px,100%);max-width:100%;max-height:94dvh;margin:auto auto 0;padding:18px 16px 22px;border-radius:20px 20px 0 0;overflow-y:auto}
+@media(min-width:640px){dialog{margin:auto;border-radius:20px}}
+dialog::backdrop{background:#1a0508a6}
+dialog form{display:grid;gap:12px;margin-top:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--field);border-radius:12px;padding:10px 12px;margin-top:12px}.sum b{display:block;font-size:20px}
+.done{background:var(--field);border-radius:12px;padding:14px;margin-top:12px}.done p{margin:0 0 10px;font-weight:700;font-size:18px}
+#amt{font-size:26px;font-weight:700;min-height:58px}.ent{padding:10px 0;border-bottom:1px solid var(--line)}.ent .chips{margin:6px 0 0}.ent.v>div:first-child{text-decoration:line-through;color:var(--soft)}
+.err{color:var(--red);font-weight:600;margin:0}.err:empty{display:none}
+</style>
+<dialog id="dPay" aria-labelledby="pName">
+<div class="top"><h2 id="pName"></h2><button data-close>Close</button></div>
+<div class="soft" id="pSub"></div><div class="sum" id="pSum"></div>
+<div class="done" id="pDone" hidden><p id="pDoneT"></p><div class="chips" id="pDoneB"></div></div>
+<form id="fPay" autocomplete="off">
+<label>Amount (₹)<input id="amt" inputmode="numeric" maxlength="9" required></label>
+<div class="chips" id="quick" style="margin:0"></div>
+<label id="lKind">Type<select id="kind"><option>Advance</option><option>Final settlement</option><option>Other expense</option></select></label>
+<div class="two"><label>Paid by<select id="mode"><option>Cash</option><option>UPI</option><option>Bank</option></select></label>
+<label>Date (blank = today)<input id="date" type="date"></label></div>
+<p class="err" id="ePay" role="alert"></p><button class="go" id="bPay">Save</button></form>
+<h2 style="margin-top:22px;font-size:20px" id="pHist">Payments</h2><div id="pList"></div>
+<p class="adm"><button id="bEdit">Edit details</button></p>
+</dialog>
+<dialog id="dEdit" aria-labelledby="eT"><div class="top"><h2 id="eT"></h2><button data-close>Close</button></div>
+<form id="fEdit" autocomplete="off">
+<label id="lSt">Street<select id="est"></select></label>
+<label>Name<input id="ename" maxlength="80" required></label>
+<label><span id="lFix"></span><input id="efix" inputmode="numeric" maxlength="9"></label>
+<label id="lPh">WhatsApp number (optional)<input id="eph" type="tel" maxlength="16" placeholder="10-digit mobile"></label>
+<label id="lOff">Status<select id="eoff"><option value="">Collect this year</option><option value="1">Do not collect (moved or excused)</option></select></label>
+<p class="err" id="eEdit" role="alert"></p><button class="go" id="bSaveE">Save</button></form></dialog>
+<dialog id="dInc" aria-labelledby="iT"><div class="top"><h2 id="iT">Other money received</h2><button data-close>Close</button></div>
+<form id="fInc" autocomplete="off"><label>What is it?<select id="iwhat"><option>Balance from 2026</option><option>Goat auction</option><option>Donation</option><option>Other</option></select></label>
+<label>Amount (₹)<input id="iamt" inputmode="numeric" maxlength="9" required></label>
+<label>Note (optional)<input id="inote" maxlength="80"></label>
+<p class="err" id="eInc" role="alert"></p><button class="go" id="bInc">Save</button></form></dialog>
+<dialog id="dVoid" aria-labelledby="vT"><div class="top"><h2 id="vT">Cancel this entry?</h2><button data-close>Close</button></div>
+<p id="vTxt"></p><form id="fVoid" autocomplete="off"><label>Reason<input id="why" maxlength="80" required placeholder="Example: wrong amount"></label>
+<p class="soft" style="margin:0">It stays in the list, crossed out, and no longer counts.</p><p class="err" id="eVoid" role="alert"></p><button class="go" id="bVoid">Cancel the entry</button></form></dialog>
+<script src="config.js"></script><script src="lib/firebase-app-compat.js"></script><script src="lib/firebase-auth-compat.js"></script><script src="lib/firebase-firestore-compat.js"></script>
+<script>{
+const C=window.PONGAL||{},$=i=>document.getElementById(i),YEAR=+C.year||2027,VIL=C.village||'',ST={P:'Periya',S:'South',N:'North',K:'Katraja'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=v=>Number.isFinite(+v)?+v:0,rs=n=>(n<0?'−':'')+'₹'+Math.abs(num(n)).toLocaleString('en-IN');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dmy=s=>String(s||'').split('-').reverse().join('/');
+const amount=s=>{const t=String(s).replace(/[,\s₹]/g,'');return /^\d+$/.test(t)&&+t>0&&+t<=1e7?+t:0};
+/* Search: compare consonants only, so "venkatesh" finds the Tamil spelling */
+const TA={க:'k',ங:'n',ச:'s',ஞ:'n',ட:'t',ண:'n',த:'t',ந:'n',ப:'p',ம:'m',ய:'y',ர:'r',ல:'l',வ:'v',ழ:'l',ள:'l',ற:'r',ன:'n',ஜ:'s',ஷ:'s',ஸ:'s'};
+const LA={g:'k',c:'k',q:'k',d:'t',b:'p',f:'p',j:'s',w:'v',z:'l'};
+const skel=s=>[...s.toLowerCase().replace(/ch|sh/g,'s').replace(/x/g,'ks')].map(c=>TA[c]??LA[c]??(/[a-z]/.test(c)&&!/[aeiouh]/.test(c)?c:/\s/.test(c)?' ':'')).join('').replace(/([a-z])\1+/g,'$1');
+const D={base:{},houses:{},receipts:{},heads:{},spends:{},income:{}};
+let db=null,fs=null,me=null,PUB=null,M={},offline=true,lastPub='',synced=false,tab='live',st='P',pst='all',ctx=null,pend=null,voiding=null,H=[],E=[],ready=false;
+const TABS={collect:'Collect',pending:'Pending',expenses:'Expenses',balance:'Balance',more:'More'};
+const live=c=>Object.entries(D[c]).map(([id,d])=>({id,...d})).sort((a,b)=>num(a.at)-num(b.at));
+const sum=(a,f)=>a.reduce((t,x)=>t+num(f(x)),0);
+function build(){
+ const m={};for(const s in ST)for(const x of D.base[s]?.items||[])m[s+x.no]={id:s+x.no,st:s,...x};
+ for(const id in D.houses){const o=D.houses[id];if(ST[o.st])m[id]={...m[id],...o,id}}
+ const R=live('receipts');H=Object.values(m).sort((a,b)=>'PSNK'.indexOf(a.st)-'PSNK'.indexOf(b.st)||a.no-b.no);
+ for(const h of H){h.pays=R.filter(r=>r.house===h.id);h.paid=sum(h.pays.filter(r=>!r.void),r=>r.amt);h.fixed=num(h.fixed);h.due=h.off?0:Math.max(0,h.fixed-h.paid);h.k=skel(h.name||'')}
+ const e={};for(const x of D.base.heads?.items||[])e['h'+x.no]={id:'h'+x.no,...x};
+ for(const id in D.heads)e[id]={...e[id],...D.heads[id],id};
+ const S=live('spends');E=Object.values(e).sort((a,b)=>num(a.no)-num(b.no));
+ for(const x of E){x.pays=S.filter(r=>r.head===x.id);x.paid=sum(x.pays.filter(r=>!r.void),r=>r.amt);x.fixed=num(x.fixed)}
+}
+const tot=()=>({got:sum(H,h=>h.paid),fix:sum(H.filter(h=>!h.off),h=>h.fixed),inc:sum(live('income').filter(x=>!x.void),x=>x.amt),out:sum(E,x=>x.paid)});
+const chips=(el,cur,all)=>$(el).innerHTML=(all?[['all','All']]:[]).concat(Object.entries(ST)).map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===cur}">${n}</button>`).join('');
+function draw(){
+ if(!me){dLive();return}
+ build();const t=tot(),pc=t.fix?t.got/t.fix*100:0;
+ $('got').textContent=rs(t.got);$('gotof').textContent=ready?`of ${rs(t.fix)}, ${Math.round(pc)}%`:'Loading';$('gotbar').style.width=Math.min(100,pc)+'%';
+ $('tabs').innerHTML=Object.entries(TABS).map(([k,n])=>`<button data-tab="${k}" ${k===tab?'aria-current="page"':''}>${n}</button>`).join('');
+ for(const k of ['live',...Object.keys(TABS)])$('v-'+k).hidden=k!==tab;$('inBox').hidden=true;
+ ({collect:dCollect,pending:dPend,expenses:dExp,balance:dBal,more:dMore,live:dLive})[tab]();if($('dPay').open)dSheet();
+}
+const LST=(k,a,b)=>{const p=b?a/b*100:0;return `<div style="padding:9px 0"><div class="top"><b>${esc(ST[k])}</b><span>${rs(a)} of ${rs(b)}, ${Math.round(p)}%</span></div><div class="bar"><i style="width:${Math.min(100,p)}%"></i></div></div>`};
+function dLive(){
+ const p=me&&ready?summary():PUB;if(!me){for(const k in TABS)$('v-'+k).hidden=true;$('v-live').hidden=false;$('inBox').hidden=false}
+ if(!p){$('lTrio').innerHTML=$('lSt').innerHTML=$('lEx').innerHTML='';$('gotof').textContent='Collection has not started';return}
+ const pc=p.fix?p.got/p.fix*100:0;$('got').textContent=rs(p.got);$('gotof').textContent=`of ${rs(p.fix)}, ${Math.round(pc)}%`;$('gotbar').style.width=Math.min(100,pc)+'%';
+ $('lTrio').innerHTML=[['Money received',num(p.got)+num(p.inc)],['Spent',p.out],['In hand',num(p.got)+num(p.inc)-num(p.out)]].map(([a,b])=>`<span>${a}<b>${rs(b)}</b></span>`).join('');
+ $('lSt').innerHTML=Object.keys(ST).map(k=>LST(k,num(p.st?.[k]?.a),num(p.st?.[k]?.b))).join('');
+ $('lEx').innerHTML=(p.ex||[]).map(x=>`<div class="line"><span>${esc(x.n)}</span><b>${rs(x.a)}</b></div>`).join('')||'<p class="soft">No expenses entered yet.</p>';
+ $('lAt').textContent=p.at?'Updated '+new Date(num(p.at)).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'';
+}
+function summary(){const t=tot(),st={};for(const k in ST){const L=H.filter(h=>h.st===k);st[k]={a:sum(L,h=>h.paid),b:sum(L.filter(h=>!h.off),h=>h.fixed)}}return {got:t.got,fix:t.fix,inc:t.inc,out:t.out,st,ex:E.filter(x=>x.paid).map(x=>({n:String(x.name),a:x.paid}))}}
+let pubT;function pushPub(){clearTimeout(pubT);if(!me||!ready||!synced)return;pubT=setTimeout(()=>{if(!me||!synced)return;const p=summary(),j=JSON.stringify(p);if(j===lastPub)return;lastPub=j;fs.doc('public/'+YEAR).set({...p,at:Date.now()}).catch(()=>{lastPub=''})},1200)}
+const plain=p=>JSON.stringify({got:p.got,fix:p.fix,inc:p.inc,out:p.out,st:Object.fromEntries(Object.keys(ST).map(k=>[k,{a:p.st?.[k]?.a,b:p.st?.[k]?.b}])),ex:(p.ex||[]).map(x=>({n:x.n,a:x.a}))});
+function dMore(){
+ $('who').textContent=`${me.name}, ${me.email} (${me.role==='admin'?'Admin':'Collector'})`;
+ $('mem').innerHTML=Object.entries(M).map(([e,m])=>`<div class="line"><span style="overflow-wrap:anywhere"><b>${esc(m.name)}</b> <small class="soft">${m.role==='admin'?'Admin':'Collector'}<br>${esc(e)}</small></span>${e===me.email?'<span class="soft">You</span>':`<button data-rm="${esc(e)}">Remove</button>`}</div>`).join('');
+}
+function dCollect(){
+ const q=$('q').value.trim(),k=skel(q).trim();chips('streets',q?'':st);
+ const L=H.filter(h=>q?(/^[psnk]?\s*-?\d+$/i.test(q)?(h.id.toLowerCase()===q.toLowerCase().replace(/[\s-]/g,'')||String(h.no)===q):String(h.name).toLowerCase().includes(q.toLowerCase())||(k&&h.k.split(' ').concat(h.k).some(w=>w.startsWith(k)))):h.st===st);
+ $('houses').innerHTML=L.map(h=>`<button class="row" data-house="${esc(h.id)}"><span class="n">${esc(h.id)}</span><span><b>${esc(h.name)}</b><small>${q?ST[h.st]+' street. ':''}${h.off?'Not collecting this year':h.fixed?'Fixed '+rs(h.fixed):'Amount not fixed'}</small></span><span class="r">${h.paid?rs(h.paid):''}<small class="${h.due?'red':''}">${h.off?'':h.due?rs(h.due)+' due':h.paid?'Paid':''}</small></span></button>`).join('')||(ready?'<p class="soft">No house matches. Try fewer letters, or the house number.</p>':'');
+}
+const pendList=()=>H.filter(h=>h.due>0&&(pst==='all'||h.st===pst)&&($('pf').value==='all'||($('pf').value==='none')===(h.paid===0)));
+function dPend(){
+ chips('pstreets',pst,1);const L=pendList();$('pendAmt').textContent=rs(sum(L,h=>h.due));$('pendTxt').textContent=L.length+(L.length===1?' house':' houses');
+ $('pend').innerHTML=L.map(h=>`<div class="row"><span class="n">${esc(h.id)}</span><span><b>${esc(h.name)}</b><small>${ST[h.st]} street. Paid ${rs(h.paid)} of ${rs(h.fixed)}</small></span><span class="r red">${rs(h.due)}</span><span></span><span class="chips" style="grid-column:2/4;margin:0"><button data-house="${esc(h.id)}">Enter payment</button><a class="go" target="_blank" rel="noopener" href="${esc(wa(h,remind(h)))}">Remind on WhatsApp</a></span></div>`).join('')||'<p class="soft">Nothing pending here.</p>';
+}
+function dExp(){
+ const t=tot();$('spent').textContent=rs(t.out);$('spentTxt').textContent='2026 total was '+rs(sum(E,x=>x.last));
+ $('heads').innerHTML=E.map(x=>`<button class="row" data-head="${esc(x.id)}"><span class="n">${esc(x.no??'')}</span><span><b>${esc(x.name)}</b><small>${x.last?'2026: '+rs(x.last):'No 2026 amount'}${x.fixed?'. Agreed '+rs(x.fixed):''}</small></span><span class="r">${x.paid?rs(x.paid):''}<small class="red">${x.fixed>x.paid?rs(x.fixed-x.paid)+' to pay':''}</small></span></button>`).join('');
+}
+function dBal(){
+ const t=tot();$('bal').textContent=rs(t.got+t.inc-t.out);
+ $('balLines').innerHTML=[['House collection',t.got],['Other money received',t.inc],['Expenses',-t.out]].map(([a,b])=>`<div class="line"><span>${a}</span><b>${rs(b)}</b></div>`).join('');
+ $('incomes').innerHTML=live('income').map(x=>ent(x,'income',`${rs(x.amt)}, ${x.what}${x.note?' ('+x.note+')':''}`)).join('');
+ $('byStreet').innerHTML=Object.keys(ST).map(k=>{const L=H.filter(h=>h.st===k);return LST(k,sum(L,h=>h.paid),sum(L.filter(h=>!h.off),h=>h.fixed))}).join('');
+ const w={};for(const r of live('receipts'))if(!r.void){const o=w[r.by]??=[0,0];o[r.mode==='Cash'?0:1]+=num(r.amt)}
+ $('byWho').innerHTML=Object.keys(w).length?`<table><thead><tr><th>Name</th><th>Cash</th><th>UPI, bank</th><th>Total</th></tr></thead><tbody>${Object.entries(w).map(([n,[a,b]])=>`<tr><td>${esc(n)}</td><td>${rs(a)}</td><td>${rs(b)}</td><td><b>${rs(a+b)}</b></td></tr>`).join('')}</tbody></table>`:'<p>No payments entered yet.</p>';
+}
+/* Messages */
+const phone=p=>{const d=String(p||'').replace(/\D/g,'').replace(/^0+/,'');return d.length===10?'91'+d:d.length>10?d:''};
+const wa=(h,t)=>`https://wa.me/${phone(h.phone)}?text=${encodeURIComponent(t)}`;
+function receipt(h,r){const upto=sum(h.pays.filter(x=>!x.void&&num(x.at)<=num(r.at)&&x.id!==r.id),x=>x.amt)+num(r.amt),left=h.fixed-upto;
+ return `*Pongal festival ${YEAR}, ${VIL}*\nReceipt ${r.no}\n\nReceived from: ${h.name}\n${ST[h.st]} street, house ${h.no}\nAmount: *${rs(r.amt)}* (${r.mode})\nDate: ${dmy(r.date)}\n${h.fixed?`Paid so far: ${rs(upto)} of ${rs(h.fixed)}\n${left>0?'Balance: '+rs(left):'Fully paid'}\n`:''}Collected by: ${r.by}\n\nThank you. Happy Pongal!`}
+const remind=h=>`*Pongal festival ${YEAR}, ${VIL}*\n\n${h.name}, ${ST[h.st]} street\nFixed amount: ${rs(h.fixed)}\nPaid so far: ${rs(h.paid)}\nBalance: *${rs(h.due)}*\n\nPlease pay the balance to the festival committee when you can. Thank you.`;
+async function copy(t,b){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy not allowed here'}setTimeout(()=>b.textContent=o,1800)}
+/* House and expense sheet */
+const item=()=>ctx&&(ctx.t==='house'?H:E).find(x=>x.id===ctx.id);
+const ent=(r,c,t)=>`<div class="ent ${r.void?'v':''}"><div>${esc(t)}</div><small class="soft">${esc(dmy(r.date))}, ${esc(r.by)}${r.void?'. Cancelled: '+esc(r.why):''}</small>${r.void?'':`<div class="chips">${c==='receipts'?`<a class="go" target="_blank" rel="noopener" href="${esc(wa(item(),receipt(item(),r)))}">Send receipt</a>`:''}${me.role==='admin'?`<button data-void="${esc(r.id)}" data-c="${c}">Cancel entry</button>`:''}</div>`}</div>`;
+function dSheet(){
+ const x=item();if(!x)return;const h=ctx.t==='house';
+ $('pName').textContent=x.name;$('pSub').textContent=h?`${ST[x.st]} street, house ${x.no}`:'Expense';
+ const left=x.fixed-x.paid;$('pSum').innerHTML=[[h?'Fixed':'Agreed',x.fixed?rs(x.fixed):'Not set'],['Paid',rs(x.paid)],left<0&&x.fixed?['Extra',rs(-left)]:['Balance',x.fixed?rs(left):'–']].map(([a,b])=>`<span>${a}<b>${b}</b></span>`).join('');
+ $('pSub').textContent+=x.last?`. ${h?'Gave':'Cost'} ${rs(x.last)} in 2026`:h&&x.fixed&&'last' in x?'. No payment in 2026':'';
+ const Q=h?[...new Set([left,500,1000,1500,2000].filter(v=>v>0))].slice(0,5):left>0?[left]:[];$('quick').innerHTML=Q.map(v=>`<button type="button" data-amt="${v}">${rs(v)}</button>`).join('');
+ $('pList').innerHTML=x.pays.map(r=>ent(r,h?'receipts':'spends',`${rs(r.amt)}, ${h?r.no+', ':r.kind+', '}${r.mode}`)).reverse().join('')||'<p class="soft">Nothing entered yet.</p>';
+}
+function sheet(t,id){
+ ctx={t,id};pend=null;const h=t==='house';$('fPay').reset();$('ePay').textContent='';$('pDone').hidden=true;$('fPay').hidden=t==='head'&&me.role!=='admin';
+ $('lKind').hidden=h;$('pHist').textContent=h?'Payments received':'Payments made';dSheet();$('dPay').showModal();$('dPay').scrollTop=0;
+}
+function edit(t,x){
+ const h=t==='house';ctx2={t,x};$('eT').textContent=x?'Edit details':h?'Add a house':'Add expense item';$('fEdit').reset();$('eEdit').textContent='';
+ $('est').innerHTML=Object.entries(ST).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');$('est').value=x?.st||st;$('lSt').hidden=!h||!!x;
+ $('lPh').hidden=!h;$('lOff').hidden=!h||!x;$('lFix').textContent=h?'Fixed amount (₹)':'Agreed amount (₹, optional)';
+ $('ename').value=x?.name||'';$('efix').value=x?.fixed||'';$('eph').value=x?.phone||'';$('eoff').value=x?.off?'1':'';$('dEdit').showModal();
+}
+let ctx2=null;
+/* A write is kept on the phone first. Without internet it uploads later, when the app is open online. */
+let queued=false;
+async function save(btn,err,job){
+ const b=$(btn),o=b.textContent;b.disabled=true;b.textContent='Saving…';$(err).textContent='';queued=false;let tm;
+ try{const p=job();p.catch(e=>{if(queued)say('An entry made earlier was refused and removed: '+why(e))});
+  await Promise.race([p,new Promise(r=>tm=setTimeout(()=>{queued=true;r()},navigator.onLine?5000:600))]);
+  if(queued&&!offline){$(err).textContent='No answer yet. Keep this page open until the internet returns.'}return true}
+ catch(e){$(err).textContent=why(e);return false}
+ finally{clearTimeout(tm);b.disabled=false;b.textContent=o}
+}
+const why=e=>e?.code==='permission-denied'?'You do not have access to do this. Ask an admin.':e?.code==='resource-exhausted'?'The free daily limit is used up. Try again tomorrow.':'Not saved. Check the internet and try again.';
+$('fPay').onsubmit=async e=>{e.preventDefault();if($('bPay').disabled)return;const x=item(),h=ctx.t==='house',a=amount($('amt').value),by=me.name;
+ if(!a){$('ePay').textContent='Enter the amount in whole rupees.';$('amt').focus();return}const c=h?'receipts':'spends';
+ if(!pend){const n=x.pays.reduce((m,r)=>Math.max(m,+String(r.no||'').split('-')[1]||0),0)+1;pend={ref:db.collection(c).doc(),no:x.id+'-'+n,at:Date.now()}}
+ const r={amt:a,mode:$('mode').value,date:$('date').value||today(),by,at:pend.at,byEmail:me.email,void:false,...(h?{house:x.id,no:pend?.no}:{head:x.id,kind:$('kind').value})};
+ if(!await save('bPay','ePay',()=>pend.ref.set({...r,created:stamp()})))return;
+ const id=pend.ref.id;pend=null;D[c][id]??=r;draw();$('amt').value='';$('date').value='';$('fPay').hidden=true;$('pDone').hidden=false;const y=item();
+ $('pDoneT').textContent=`${rs(a)} saved${h?'. Receipt '+r.no:''}${queued?'. Kept on this phone until the internet returns.':''}`;
+ $('pDoneB').innerHTML=(h?`<a class="go" target="_blank" rel="noopener" href="${esc(wa(y,receipt(y,{...r,id})))}">Send receipt on WhatsApp</a><button id="cpR">Copy receipt</button>`:'')+'<button id="again">Enter another</button>';
+ if(h)$('cpR').onclick=ev=>copy(receipt(y,{...r,id}),ev.target);$('again').onclick=()=>{$('fPay').hidden=false;$('pDone').hidden=true;$('amt').focus()};$('dPay').scrollTop=0;
+};
+$('fEdit').onsubmit=async e=>{e.preventDefault();if($('bSaveE').disabled)return;const{t,x}=ctx2,h=t==='house',name=$('ename').value.trim(),f=$('efix').value.trim(),fixed=f&&f!=='0'?amount(f):0;
+ if(!name){$('eEdit').textContent='Enter the name.';return}if(f&&f!=='0'&&!fixed){$('eEdit').textContent='Enter the amount in whole rupees.';return}
+ const ph=$('eph').value.trim();if(h&&ph&&!phone(ph)){$('eEdit').textContent='The mobile number needs 10 digits.';return}
+ const s=x?.st||$('est').value,no=x?.no??Math.max(0,...(h?H.filter(q=>q.st===s):E).map(q=>num(q.no)))+1,id=x?.id||(h?s+no:'h'+no);
+ const v=h?{st:s,no,name,fixed,phone:ph,off:!!$('eoff').value}:{no,name,fixed},c=h?'houses':'heads';
+ if(await save('bSaveE','eEdit',()=>db.doc(c+'/'+id).set(v))){D[c][id]=v;$('dEdit').close();if(h&&!x){st=s;$('q').value=''}draw()}
+};
+$('fInc').onsubmit=async e=>{e.preventDefault();if($('bInc').disabled)return;const a=amount($('iamt').value),by=me.name;if(!a){$('eInc').textContent='Enter the amount in whole rupees.';return}
+ pend??={ref:db.collection('income').doc(),at:Date.now()};const v={what:$('iwhat').value,amt:a,note:$('inote').value.trim(),by,date:today(),at:pend.at,byEmail:me.email,void:false};
+ if(await save('bInc','eInc',()=>pend.ref.set({...v,created:stamp()}))){D.income[pend.ref.id]??=v;pend=null;$('dInc').close();draw()}
+};
+$('fVoid').onsubmit=async e=>{e.preventDefault();if($('bVoid').disabled)return;const why=$('why').value.trim();if(!why)return;const{c,id}=voiding;
+ if(await save('bVoid','eVoid',()=>db.doc(c+'/'+id).update({void:true,why,voidBy:me.email}))){D[c][id]={...D[c][id],void:true,why};$('dVoid').close();$('pDone').hidden=true;$('fPay').hidden=false;draw()}
+};
+/* Backup files */
+const cell=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s)&&isNaN(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+const CSV={houses:()=>[['House','Street','Name','Fixed','Paid','Balance','Gave in 2026','Phone','Status'],...H.map(h=>[h.id,ST[h.st],h.name,h.fixed,h.paid,h.due,h.last,h.phone,h.off?'Not collecting':''])],
+receipts:()=>[['Receipt','House','Name','Amount','Mode','Date','Collected by','Cancelled'],...live('receipts').map(r=>[r.no,r.house,H.find(h=>h.id===r.house)?.name,r.amt,r.mode,r.date,r.by,r.void?r.why:''])],
+spends:()=>[['Item','Type','Amount','Mode','Date','Paid out by','Cancelled'],...live('spends').map(r=>[E.find(x=>x.id===r.head)?.name,r.kind,r.amt,r.mode,r.date,r.by,r.void?r.why:''])]};
+const saveFile=(n,t,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if('close' in d)b.closest('dialog').close();
+ else if(d.tab){tab=d.tab;history.replaceState(null,'','#'+tab);draw();scrollTo(0,0)}
+ else if(d.k){if(b.parentNode.id==='streets'){st=d.k;$('q').value=''}else pst=d.k;draw()}
+ else if(d.house)sheet('house',d.house);else if(d.head)sheet('head',d.head);
+ else if(d.amt){$('amt').value=d.amt}
+ else if(d.void){const r=D[d.c][d.void];voiding={c:d.c,id:d.void};$('fVoid').reset();$('eVoid').textContent='';$('vTxt').textContent=`${rs(r.amt)}, ${r.no||r.kind||r.what}, entered by ${r.by}`;$('dVoid').showModal()}
+ else if(d.csv){saveFile(`pongal-${YEAR}-${d.csv}.csv`,'\ufeff'+CSV[d.csv]().map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv')}
+ else if(d.rm){if(b.dataset.sure){fs.doc('members/'+d.rm).delete().catch(x=>$('eMem').textContent=why(x))}else{b.dataset.sure=1;b.textContent='Tap again to remove'}}
+});
+$('q').oninput=dCollect;$('pf').onchange=dPend;$('addHouse').onclick=()=>edit('house');$('addHead').onclick=()=>edit('head');$('bEdit').onclick=()=>edit(ctx.t,item());
+$('addIncome').onclick=()=>{pend=null;$('fInc').reset();$('eInc').textContent='';$('dInc').showModal()};
+$('copyPend').onclick=e=>copy(`Pongal festival ${YEAR}, ${VIL}\nPending: ${pst==='all'?'all streets':ST[pst]+' street'}\n\n`+pendList().map(h=>`${h.id} ${h.name}: ${rs(h.due)}`).join('\n')+`\n\nTotal: ${rs(sum(pendList(),h=>h.due))}`,e.target);
+const hash=()=>{const k=location.hash.slice(1);if(me&&(TABS[k]||k==='live')&&k!==tab){tab=k;draw()}};addEventListener('hashchange',hash);
+const say=t=>{$('note').textContent=t;$('note').hidden=!t},stamp=()=>firebase.firestore.FieldValue.serverTimestamp();
+const liveUrl=()=>location.href.split('#')[0]+'#live';
+$('cpLive').onclick=e=>copy(liveUrl(),e.target);$('seeLive').onclick=()=>{location.hash='live'};
+$('nextY').onclick=()=>{const o={};for(const k in ST)o[k]={items:H.filter(h=>h.st===k).map(h=>({no:h.no,name:h.name,fixed:h.fixed,last:h.paid,...(h.phone?{phone:h.phone}:{}),...(h.off?{off:true}:{})}))};o.heads={items:E.map(x=>({no:x.no,name:x.name,last:x.paid}))};saveFile(`pongal-list-for-${YEAR+1}.json`,JSON.stringify(o),'application/json')};
+$('fMem').onsubmit=async e=>{e.preventDefault();const m=$('mEmail').value.trim().toLowerCase(),name=$('mName').value.trim();if(!m||!name)return;
+ if(m===me.email){$('eMem').textContent='This is your own account.';return}
+ if(await save('bMem','eMem',()=>fs.doc('members/'+m).set({name,role:$('mRole').value})))$('fMem').reset()};
+$('bImp').onclick=async()=>{const f=$('impF').files[0],er=$('eImp');er.textContent='';if(!f){er.textContent='Choose the file first.';return}
+ if(D.base.P){er.textContent='A list is already loaded. Use Edit details or Add a house to change it.';return}
+ let o;try{o=JSON.parse(await f.text())}catch{er.textContent='This is not a list file.';return}
+ const ok=['P','S','N','K','heads'].every(k=>Array.isArray(o[k]?.items)&&o[k].items.every(x=>Number.isInteger(x.no)&&typeof x.name==='string'));if(!ok){er.textContent='This is not a list file.';return}
+ if(await save('bImp','eImp',()=>{const w=fs.batch();for(const k of ['P','S','N','K','heads'])w.set(fs.doc(`y/${YEAR}/base/${k}`),{items:o[k].items});return w.commit()})){tab='collect';draw()}};
+$('login').onclick=async()=>{$('eLog').textContent='';try{await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){$('eLog').textContent=/popup-closed|cancelled/.test(e.code)?'':/unauthorized-domain/.test(e.code)?'This website address is not allowed in Firebase yet. See step 5 of the setup guide.':/popup-blocked|operation-not-supported/.test(e.code)?'Sign in is blocked here. Open the link in Chrome or Safari.':'Sign in did not work. Check the internet and try again.'}};
+const WAIT={};const waiting=()=>Object.values(WAIT).reduce((a,b)=>a+b,0);
+$('logout').onclick=async()=>{if(waiting()){$('eOut').textContent=waiting()+' entries are not uploaded yet. Connect to the internet first.';return}
+ stop();me=null;await firebase.auth().signOut();try{await fs.terminate();await fs.clearPersistence()}catch{}location.hash='';location.reload()};
+let subs=[];const stop=()=>{subs.forEach(f=>f());subs=[]};
+async function enter(u){
+ const email=(u.email||'').toLowerCase(),ref=fs.doc('members/'+email);let m;
+ try{let x=await ref.get();if(!x.exists&&!x.metadata.fromCache){/* only the owner named in the database rules may do this */
+   try{await ref.set({name:(u.displayName||'Admin').slice(0,40),role:'admin'});x=await ref.get()}catch{}}m=x.exists&&x.data()}
+ catch(e){say(e?.code==='permission-denied'?'':'Cannot reach the register. Check the internet and open the page again.');return}
+ if(!m){$('eLog').textContent=email+' is not on the committee list. Ask an admin to add it.';firebase.auth().signOut();return}
+ me={email,...m};document.body.classList.remove('out');document.body.classList.toggle('admin',m.role==='admin');tab='collect';hash();draw();say('Opening the register…');
+ const slow=setTimeout(()=>say('The register is slow to open. Check your internet.'),10000),seen=new Set();
+ const lost=()=>{clearTimeout(slow);say('The connection to the register stopped. Close the page and open it again.')};
+ subs.push(ref.onSnapshot(x=>{if(x.exists){const n=x.data();if(n.role!==me.role||n.name!==me.name){me={email,...n};document.body.classList.toggle('admin',n.role==='admin');draw()}}else if(!x.metadata.fromCache)location.reload()},()=>location.reload()));
+ if(m.role==='admin')subs.push(fs.collection('members').onSnapshot(q=>{M={};q.forEach(x=>M[x.id]=x.data());if(tab==='more')dMore()},()=>{}));
+ const fresh={};
+ for(const c of Object.keys(D))subs.push(db.collection(c).onSnapshot({includeMetadataChanges:true},q=>{
+  D[c]={};WAIT[c]=0;q.forEach(x=>{D[c][x.id]=x.data();if(x.metadata.hasPendingWrites)WAIT[c]++});seen.add(c);fresh[c]=!q.metadata.fromCache&&!q.metadata.hasPendingWrites;
+  ready=!!D.base.P;synced=Object.keys(D).every(k=>fresh[k]);draw();
+  if(seen.size===Object.keys(D).length){clearTimeout(slow);const n=waiting();say(n?`${n} ${n===1?'entry is':'entries are'} waiting for the internet. Open this app again when you are online.`:ready?'':me.role==='admin'?'No house list yet. Go to More and load the starting list.':'The house list is not loaded yet. Ask an admin.');pushPub()}
+ },lost));
+}
+function boot(){
+ $('ttl').textContent='Pongal festival '+YEAR;$('vil').textContent=VIL;document.title='Pongal festival '+YEAR;document.body.classList.add('out');draw();
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ if(!C.firebase?.apiKey||!window.firebase){say('Setup is not finished: fill in config.js with your Firebase details.');$('login').disabled=true;return}
+ firebase.initializeApp(C.firebase);fs=firebase.firestore();
+ fs.enablePersistence({synchronizeTabs:true}).catch(()=>{offline=false});
+ db={collection:c=>fs.collection(`y/${YEAR}/${c}`),doc:p=>fs.doc(`y/${YEAR}/${p}`)};
+ const slow=setTimeout(()=>say('The live figures are slow to open. Check your internet.'),10000);
+ fs.doc('public/'+YEAR).onSnapshot(x=>{clearTimeout(slow);if(!me)say('');PUB=x.exists?x.data():null;if(PUB)lastPub=plain(PUB);if(!me)dLive();else pushPub()},()=>{clearTimeout(slow);if(!me)say('The live figures cannot be opened now. Try again later.')});
+ firebase.auth().onAuthStateChanged(u=>{if(u&&!me)enter(u)});
+}
+boot();
+}</script></body></html>
