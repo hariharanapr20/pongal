@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Pongal festival fund</title>
 <meta name="description" content="Live collection and expenses of the village Pongal festival fund.">
-<meta property="og:title" content="Pongal festival, live collection"><meta property="og:description" content="See the festival collection and expenses live."><meta property="og:type" content="website"><meta property="og:url" content="https://hariharanapr20.github.io/pongal/"><meta property="og:image" content="https://hariharanapr20.github.io/pongal/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:title" content="Pongal festival, live collection"><meta property="og:description" content="See the festival collection and expenses live."><meta property="og:type" content="website"><meta property="og:url" content="https://hariharanapr20.github.io/pongal/"><meta property="og:image" content="https://hariharanapr20.github.io/pongal/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="theme-color" content="#f7b90f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@700&family=Mukta+Malar:wght@400;600;700&display=swap">
@@ -85,6 +85,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:8px 4px;text-align:end;b
 <p id="lNone" class="soft" hidden>The figures and graphs will appear here when the committee starts the collection.</p>
 <div id="dash">
 <div class="tiles" id="lTrio"></div>
+<figure class="card inv"><h2>Festival invitation</h2><a href="invite.jpg" target="_blank" rel="noopener"><picture><source media="(min-width:700px)" srcset="invite-wide.jpg" width="1500" height="905"><img src="invite.jpg" width="1080" height="1607" loading="lazy" decoding="async" alt="தைப்பொங்கல் மற்றும் தைப்பூசத் திருவிழா அழைப்பிதழ். 14-01-2027 போகிப் பொங்கல், 16-01-2027 பொங்கல் விளையாட்டு விழா, 17-01-2027 தைப்பூசக் கொடியேற்ற விழா, 22-01-2027 தைப்பூசத் திருவிழா."></picture></a><figcaption class="soft">Press the picture to see it larger.</figcaption></figure>
 <div class="dash">
 <div class="card wide"><h2>Money received and spent</h2><p class="soft">Running total, day by day</p><div class="key" id="kTime"></div><div class="plot" id="cTime"></div><details><summary>Show these figures as a table</summary><div id="tTime"></div></details></div>
 <div class="card"><h2>Received each day</h2><p class="soft" id="dayT"></p><div class="plot" id="cDay"></div></div>
@@ -137,6 +138,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:8px 4px;text-align:end;b
 <style>
 dialog{border:0;color:var(--ink);background:var(--bg);width:min(560px,100%);max-width:100%;max-height:94dvh;margin:auto auto 0;padding:18px 16px 22px;border-radius:20px 20px 0 0;overflow-y:auto}
 @media(min-width:640px){dialog{margin:auto;border-radius:20px}}
+.inv{margin:16px 0}.inv a{display:block}.inv img{display:block;width:100%;height:auto;border-radius:10px}.inv figcaption{margin-top:8px}
 dialog::backdrop{background:#1a0508a6}
 dialog form{display:grid;gap:12px;margin-top:14px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
@@ -312,25 +314,24 @@ const remind=h=>`*Pongal festival ${YEAR}, ${VIL}*\n\n${h.name}, ${ST[h.st]} str
 async function copy(t,b){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy not allowed here'}setTimeout(()=>b.textContent=o,1800)}
 /* Picture receipt. WhatsApp does not let a website attach a picture to a number, so the phone's share screen is used. */
 async function picture(h,r){
- const c=document.createElement('canvas'),W=c.width=1080,Hh=c.height=1350,g=c.getContext('2d'),hd='"Baloo Thambi 2","Mukta Malar",sans-serif',bd='Digits,"Mukta Malar",sans-serif';
+ const c=document.createElement('canvas'),W=c.width=1080,Hh=c.height=1500,g=c.getContext('2d'),hd='"Baloo Thambi 2","Mukta Malar",sans-serif',bd='Digits,"Mukta Malar",sans-serif';
  try{await Promise.all([document.fonts.load('700 60px "Baloo Thambi 2"',h.name+'Pongal₹'),document.fonts.load('600 40px "Mukta Malar"',h.name+'Pongal₹'),document.fonts.load('700 40px "Mukta Malar"',h.name+'Pongal₹')])}catch{}
- const s=document.querySelector('header svg').cloneNode(true);s.setAttribute('xmlns','http://www.w3.org/2000/svg');s.setAttribute('width',400);s.setAttribute('height',368);
- const im=new Image();im.src='data:image/svg+xml,'+encodeURIComponent(s.outerHTML);try{await im.decode()}catch{}
+ const im=new Image();im.src='receipt-top.jpg';let ok=1;try{await im.decode()}catch{ok=0}
  const T=(x,y,t,f,col,al='left',max=W-140)=>{g.font=f;let z=+f.match(/(\d+)px/)[1];while(g.measureText(t).width>max&&z>24){z-=2;g.font=f.replace(/\d+px/,z+'px')}g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y)};
- g.fillStyle='#fff';g.fillRect(0,0,W,Hh);g.fillStyle='#f7b90f';g.fillRect(0,0,W,600);
- T(W/2,110,'Pongal festival '+YEAR,`700 84px ${hd}`,'#3a0c10','center');T(W/2,170,VIL,`600 42px ${bd}`,'#3a0c10','center');try{g.drawImage(im,W/2-217,201,434,399)}catch{}
+ g.fillStyle='#fff';g.fillRect(0,0,W,Hh);g.fillStyle='#f7b90f';g.fillRect(0,0,W,603);if(ok)g.drawImage(im,0,0,W,603);
+ g.fillStyle='#6d0f1c';g.fillRect(0,603,W,170);T(W/2,685,'Pongal festival '+YEAR,`700 76px ${hd}`,'#ffd34d','center');T(W/2,742,VIL,`600 40px ${bd}`,'#fff','center');g.translate(0,150);
  T(W/2,690,'Receipt '+r.no,`600 36px ${bd}`,'#74565a','center');T(W/2,805,rs(r.amt),`700 120px ${hd}`,'#a8142c','center');
  const upto=sum(h.pays.filter(x=>!x.void&&num(x.at)<=num(r.at)&&x.id!==r.id),x=>x.amt)+num(r.amt),left=h.fixed-upto;
  const L=[['Received from',h.name],['House',ST[h.st]+' street, '+h.no],['Paid by',r.mode+', '+dmy(r.date)],['Collected by',r.by],...(h.fixed?[['Balance',left>0?rs(left):'Fully paid']]:[])];
  L.forEach(([a,b],i)=>{const y=885+i*72;g.fillStyle='#ecdcd3';g.fillRect(70,y+22,W-140,2);T(70,y,a,`600 34px ${bd}`,'#74565a');T(W-70,y,b,`700 38px ${bd}`,'#2b1012','right',640)});
  T(W/2,1290,'Thank you. Happy Pongal!',`700 56px ${hd}`,'#a8142c','center');
- return new File([await new Promise(k=>c.toBlob(k,'image/png'))],`pongal-receipt-${r.no}.png`,{type:'image/png'});
+ return new File([await new Promise(k=>c.toBlob(k,'image/jpeg',.9))],`pongal-receipt-${r.no}.jpg`,{type:'image/jpeg'});
 }
 async function sharePic(h,r,b,ready){
  const o=b.textContent,back=t=>{b.textContent=t;setTimeout(()=>b.textContent=o,3500)};let f;
  try{f=await(ready||picture(h,r))}catch{back('The picture could not be made');return}
  if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f],text:receipt(h,r)});return}catch(e){if(e.name==='AbortError')return}
- saveFile(f.name,f,'image/png');back('Picture saved. Attach it in WhatsApp');
+ saveFile(f.name,f,'image/jpeg');back('Picture saved. Attach it in WhatsApp');
 }
 /* House and expense sheet */
 const item=()=>ctx&&(ctx.t==='house'?H:E).find(x=>x.id===ctx.id);
