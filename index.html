@@ -342,8 +342,8 @@ $('tSt').innerHTML='<option value="">All streets</option>'+Object.keys(ST).map(k
 $('fTm').onsubmit=async e=>{e.preventDefault();if($('bTm').disabled)return;const n=$('tName').value.trim(),p=goodPhone($('tPh').value);if(!n){$('eTm').textContent='Enter the name.';return}if(!p){$('eTm').textContent='The mobile number needs 10 digits.';return}
  if(await save('bTm','eTm',()=>fs.doc('site/team').set({list:FV().arrayUnion({n,p,s:$('tSt').value})},{merge:true})))$('fTm').reset()};
 /* Name search: one small record for each pair of first letters. The super admin switches it on. */
-const words=s=>skel(s).split(' ').filter(w=>w.length>1);let fBusy=false;
-function index(){const o={};for(const h of H)if(!h.off)for(const k of new Set(words(h.name).map(w=>w.slice(0,2))))(o[k]??=[]).push({i:h.id,n:String(h.name),s:h.st,o:h.no});return o}
+const words=s=>skel(s).split(' ').filter(w=>w.length>1),one=s=>words(s).length?'':skel(s).trim().slice(0,1),keys=s=>words(s).length?words(s).map(w=>w.slice(0,2)):one(s)?[one(s)]:[];let fBusy=false;
+function index(){const o={};for(const h of H)if(!h.off)for(const k of new Set(keys(h.name)))(o[k]??=[]).push({i:h.id,n:String(h.name),s:h.st,o:h.no});return o}
 const sigOf=o=>{let x=5381;for(const c of JSON.stringify(o))x=(x*33^c.codePointAt(0))>>>0;return String(x)};
 async function syncFind(on){if(fBusy||!ready||!synced)return;const o=on?index():{},sig=on?sigOf(o):'';if(SF&&SF.on===on&&SF.sig===sig)return;fBusy=true;
  try{const old=await fs.collection('find').get(),b=fs.batch();if(on&&!SF?.on)await fs.doc('site/find').set({on:true,sig:''});old.forEach(x=>{if(!o[x.id])b.delete(x.ref)});for(const k in o)b.set(fs.doc('find/'+k),{h:o[k]});b.set(fs.doc('site/find'),{on,sig});await b.commit()}finally{fBusy=false}}
@@ -355,11 +355,11 @@ const uNew=on=>{NEW=on;$('lUph').hidden=!on;$('uPh').required=on},uHint=t=>{$('u
 function uPick(h){PK=h;$('eUpi').textContent='';$('uSel').hidden=!h;$('lUn').hidden=!!h;$('uName').required=!h;$('uFound').innerHTML='';uHint('');uNew(false);if(h){$('uSelN').textContent=h.n;$('uSelH').textContent=`${ST[h.s]} street, house ${h.o}`}}
 const GO={upi(){$('fUpi').reset();$('fUpi').hidden=false;$('uPay').hidden=true;$('eUpi').textContent='';uPick(null);$('dUpi').showModal();FC={};FO=fs?fs.doc('site/find').get().then(x=>!!x.data()?.on).catch(()=>false):null},acc:()=>jump('acc'),ev:()=>jump('ev'),help:()=>jump('hpBox')};
 const jump=i=>$(i).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-async function look(){const q=$('uName').value,w=words(q);if(PK)return;if(q.trim().length<2){$('uFound').innerHTML='';uHint('');uNew(false);return}
- let L=[];if(w.length){const k=w[0].slice(0,2);try{if(await Promise.race([FO,new Promise(r=>setTimeout(r,6000))]))L=await(FC[k]??=fs.doc('find/'+k).get().then(x=>x.data()?.h||[]))}catch{delete FC[k]}}if($('uName').value!==q||PK)return;
- const F=L.filter(h=>{const n=words(h.n);return w.every(a=>n.some(b=>b.startsWith(a)))}).slice(0,8);look.F=F;
- $('uFound').innerHTML=F.map((h,i)=>`<button type="button" data-pick="${i}"><span translate="no">${esc(h.n)}</span><small>${ST[h.s]||''} street, house ${esc(h.o)}</small></button>`).join('')+(F.length?'<button type="button" data-new="1">My name is not here</button>':'');
- uNew(!F.length);uHint(F.length?'Tap your name.':'Your name is not in the list. Give your mobile number and continue.')}
+async function look(){const q=$('uName').value,w=words(q),k=keys(q)[0];if(PK)return;if(q.trim().length<2){$('uFound').innerHTML='';uHint('');uNew(false);return}
+ let L=[];if(k){uNew(false);uHint('Searching…');try{if(await Promise.race([FO,new Promise(r=>setTimeout(r,6000))]))L=await(FC[k]??=fs.doc('find/'+k).get().then(x=>x.data()?.h||[]))}catch{delete FC[k]}}if($('uName').value!==q||PK)return;
+ const F=L.filter(h=>{if(!w.length)return one(h.n)===k;const n=words(h.n);return w.every(a=>n.some(b=>b.startsWith(a)))}).slice(0,8);look.F=F;
+ $('uFound').innerHTML=F.map((h,i)=>`<button type="button" data-pick="${i}"><span translate="no">${esc(h.n)}</span><small>${ST[h.s]||''} street, house ${esc(h.o)}</small></button>`).join('')+(F.length||!w.length?'<button type="button" data-new="1">My name is not here</button>':'');
+ uNew(!F.length&&!!w.length);uHint(F.length?'Tap your name.':!w.length?'Type more letters of your name.':'Your name is not in the list. Give your mobile number and continue.')}
 $('uName').oninput=()=>{uNew(false);clearTimeout(fTm);fTm=setTimeout(look,250)};$('uClr').onclick=()=>{uPick(null);$('uName').focus();look()};
 $('fUpi').onsubmit=async e=>{e.preventDefault();const er=(t,i)=>{$('eUpi').textContent=t;if(i)$(i).focus()};
  if(!PK&&!NEW){clearTimeout(fTm);await look();if(!NEW){er($('uName').value.trim()?'Tap your name in the list, or tap "My name is not here".':'Enter your name.','uName');return}}
