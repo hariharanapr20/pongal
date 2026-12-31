@@ -4,6 +4,8 @@
 let lang='ta';try{lang=localStorage.getItem('pongal-lang')||'ta'}catch{}
 let work=location.hash==='#committee';const ui=()=>work?'en':lang,now=()=>work?'ta':lang,on=n=>ui()==='ta'&&!(n.nodeType===1?n:n.parentElement)?.closest('nav');
 const X={
+'Stop the movement':'அசைவை நிறுத்து','Start the movement':'அசைவைத் தொடங்கு','Today':'இன்று','Tomorrow':'நாளை','Finished':'முடிந்தது','Other money':'பிற வரவு',
+'Turn on phone alerts':'போன் அறிவிப்பை இயக்கு','Phone alerts are on':'போன் அறிவிப்பு இயக்கத்தில் உள்ளது','Alerts also come when this page is in the background. They stop when the app is fully closed.':'இந்தப் பக்கம் பின்னணியில் இருந்தாலும் அறிவிப்பு வரும். செயலியை முழுவதும் மூடினால் வராது.','Alerts are blocked. Allow notifications for this site in the phone settings.':'அறிவிப்பு தடுக்கப்பட்டுள்ளது. போன் அமைப்பில் இந்தத் தளத்திற்கு அனுமதி கொடுங்கள்.','This browser cannot show phone alerts. Install the app first.':'இந்த உலாவியில் போன் அறிவிப்பு வராது. முதலில் செயலியை நிறுவுங்கள்.','Entered by others since you last opened the app':'நீங்கள் கடைசியாகத் திறந்த பிறகு மற்றவர்கள் பதிந்தவை',
 'Live':'நேரலை','Connecting':'இணைக்கிறது','No internet':'இணையம் இல்லை','Loading':'ஏற்றுகிறது','Committee sign in':'குழு உள்நுழைவு','Opening the register…':'பதிவேடு திறக்கிறது…',
 'R. Nayampadi':'ஆர். நயம்பாடி','Periya':'பெரிய','South':'தெற்கு','North':'வடக்கு','Katraja':'கட்ராஜா','All':'அனைத்தும்','All streets':'அனைத்து தெருக்கள்','all streets':'அனைத்து தெருக்கள்',
 'Pay by UPI':'UPI மூலம் பணம் செலுத்த','See live accounts':'நேரலை கணக்கைப் பார்க்க','Invitation':'அழைப்பிதழ்','Festival programme':'நிகழ்ச்சி விவரம்',
@@ -30,6 +32,7 @@ const X={
 };
 const M='(−?₹[\\d,]+)',R=(s,f)=>[new RegExp('^'+s.replaceAll('₹₹',M)+'$'),f],st='(Periya|South|North|Katraja)';
 const P=[
+R('(\\d+) days to go',a=>`இன்னும் ${a} நாட்கள்`),R('₹₹ received',a=>`${a} வரவு`),R('₹₹ collected by (.+)',(a,b)=>`${a} வசூலித்தவர் ${b}`),R('₹₹ entry removed',a=>`${a} பதிவு நீக்கப்பட்டது`),R('(\\d+) new payments?, ₹₹',(a,b)=>`${a} புதிய வரவுகள், ${b}`),R(st+' street: ₹₹',(a,b)=>`${X[a]} தெரு: ${b}`),
 R('Pongal festival (\\d+)',a=>`பொங்கல் திருவிழா ${a}`),
 R('of ₹₹, (\\d+)%',(a,b)=>`${a}-ல், ${b}%`),R('of ₹₹ from houses, (\\d+)%',(a,b)=>`வீட்டு வசூல் இலக்கு ${a}, ${b}%`),R('₹₹ of ₹₹',(a,b)=>`${b}-ல் ${a}`),R('₹₹ of ₹₹, (\\d+)%',(a,b,c)=>`${b}-ல் ${a}, ${c}%`),R('of (\\d+) houses',a=>`மொத்தம் ${a} வீடுகளில்`),R('(\\d+) expense items?',a=>`${a} செலவு வகைகள்`),R('Houses ₹₹, other ₹₹',(a,b)=>`வீடுகள் ${a}, பிற ${b}`),R('Updated (.+)',a=>`புதுப்பித்தது: ${a}`),R('(\\d+) days up to (.+)',(a,b)=>`${b} வரை ${a} நாட்கள்`),R('(Received|Spent) ₹₹',(a,b)=>`${X[a]} ${b}`),
 R('(\\d+) houses?',a=>`${a} வீடுகள்`),R('Fixed ₹₹',a=>`நிர்ணயம் ${a}`),R('₹₹ due',a=>`${a} நிலுவை`),R(st+' street\\. (.+)',(a,b)=>`${X[a]} தெரு. ${tr(b)}`),R('Paid ₹₹ of ₹₹',(a,b)=>`${b}-ல் ${a} கொடுத்தது`),R(st+' street, house (\\d+)(.*)',(a,b,c)=>`${X[a]} தெரு, வீடு ${b}${c?tr(c):''}`),R(st+' street',a=>`${X[a]} தெரு`),
