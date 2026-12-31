@@ -141,7 +141,7 @@ dialog::backdrop{background:#1a0508a6}
 dialog form{display:grid;gap:12px;margin-top:14px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--field);border-radius:12px;padding:10px 12px;margin-top:12px}.sum b{display:block;font-size:20px}
-.done{background:var(--field);border-radius:12px;padding:14px;margin-top:12px}.done p{margin:0 0 10px;font-weight:700;font-size:18px}
+.done.wait,#note.wait{outline:3px solid var(--red)}.done{background:var(--field);border-radius:12px;padding:14px;margin-top:12px}.done p{margin:0 0 10px;font-weight:700;font-size:18px}
 #amt{font-size:26px;font-weight:700;min-height:58px}.ent{padding:10px 0;border-bottom:1px solid var(--line)}.ent .chips{margin:6px 0 0}.ent.v>div:first-child{text-decoration:line-through;color:var(--soft)}
 .err{color:var(--red);font-weight:600;margin:0}.err:empty{display:none}
 </style>
@@ -215,7 +215,7 @@ function draw(){
 }
 const LST=(k,a,b)=>{const p=b?a/b*100:0;return `<div style="padding:9px 0"><div class="top"><b>${esc(ST[k])}</b><span>${rs(a)} of ${rs(b)}, ${Math.round(p)}%</span></div><div class="bar"><i style="width:${Math.min(100,p)}%"></i></div></div>`};
 /* Live page */
-const pill=on=>{$('pill').classList.toggle('on',!!on);$('pillT').textContent=on?'Live':navigator.onLine?'Connecting':'No internet'};
+const pill=on=>{const w=me?waiting():0;if(w){$('pill').classList.remove('on');$('pillT').textContent=w+' not uploaded';return}$('pill').classList.toggle('on',!!on);$('pillT').textContent=on?'Live':navigator.onLine?'Connecting':'No internet'};
 const short=n=>'₹'+(n>=1e5?+(n/1e5).toFixed(2)+'L':n>=1e3?+(n/1e3).toFixed(1)+'K':n);
 const dm=d=>new Date(d+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}),next=(d,n)=>{const x=new Date(d+'T00:00');x.setDate(x.getDate()+n);return iso(x)};
 const key=(c,n,v)=>`<span><i style="background:var(--${c})"></i>${n}${v==null?'':` <b>${v}</b>`}</span>`;
@@ -343,6 +343,8 @@ function dSheet(){
  const Q=h?[...new Set([left,500,1000,1500,2000].filter(v=>v>0))].slice(0,5):left>0?[left]:[];$('quick').innerHTML=Q.map(v=>`<button type="button" data-amt="${v}">${rs(v)}</button>`).join('');
  $('pList').innerHTML=x.pays.map(r=>ent(r,h?'receipts':'spends',`${rs(r.amt)}, ${h?r.no+', ':r.kind+', '}${r.mode}`)).reverse().join('')||'<p class="soft">Nothing entered yet.</p>';
 }
+/* Say plainly whether the entry has reached the database or is only on this phone */
+let doneMsg=null;const upMsg=w=>{if(!doneMsg)return;$('pDoneT').textContent=(w?'NOT UPLOADED YET: ':'Saved in the database: ')+doneMsg.t+(w?'. It is only on this phone. Keep this page open with the internet on.':'');$('pDone').classList.toggle('wait',w)};
 const payBtn=()=>{$('bPay').textContent=ctx.t==='house'&&goodPhone($('ph').value)?'Save and open WhatsApp':'Save'};$('ph').oninput=payBtn;
 function sheet(t,id){
  ctx={t,id};pend=null;const h=t==='house';$('fPay').reset();$('ePay').textContent='';$('pDone').hidden=true;$('fPay').hidden=t==='head'&&me.role!=='admin';
@@ -372,7 +374,7 @@ $('fPay').onsubmit=async e=>{e.preventDefault();if($('bPay').disabled)return;con
  const r={amt:a,mode:$('mode').value,date:$('date').value||today(),by,at:pend.at,byEmail:me.email,void:false,...(h?{house:x.id,no:pend?.no}:{head:x.id,kind:$('kind').value})};
  if(!await save('bPay','ePay',()=>{const b=fs.batch();b.set(pend.ref,{...r,created:stamp()});if(ph&&ph!==phone(x.phone))setPhone(b,x.id,ph);return b.commit()}))return;
  const id=pend.ref.id;pend=null;D[c][id]??=r;if(ph)D.phones[x.id]={phone:ph};draw();$('amt').value='';$('date').value='';$('fPay').hidden=true;$('pDone').hidden=false;const y=item();
- $('pDoneT').textContent=`${rs(a)} saved${h?'. Receipt '+r.no:''}${queued?'. Kept on this phone until the internet returns.':''}`;
+ doneMsg={c,id,t:`${rs(a)}${h?'. Receipt '+r.no:''}`};upMsg(queued);
  const R1={...r,id},pic=h?picture(y,R1):null;pic?.catch(()=>{});
  $('pDoneB').innerHTML=(h?`<a class="go" target="_blank" rel="noopener" href="${esc(wa(y,receipt(y,R1)))}">${ph?'Send receipt to '+esc(showPhone(ph)):'Send receipt on WhatsApp'}</a><button id="picR">Send picture receipt</button><button id="cpR">Copy receipt</button>`:'')+'<button id="again">Enter another</button>';
  if(h){$('cpR').onclick=ev=>copy(receipt(y,R1),ev.target);$('picR').onclick=ev=>sharePic(y,R1,ev.target,pic)}
@@ -414,7 +416,7 @@ $('q').oninput=dCollect;$('pf').onchange=dPend;$('addHouse').onclick=()=>edit('h
 $('addIncome').onclick=()=>{pend=null;$('fInc').reset();$('eInc').textContent='';$('dInc').showModal()};
 $('copyPend').onclick=e=>copy(`Pongal festival ${YEAR}, ${VIL}\nPending: ${pst==='all'?'all streets':ST[pst]+' street'}\n\n`+pendList().map(h=>`${h.id} ${h.name}: ${rs(h.due)}`).join('\n')+`\n\nTotal: ${rs(sum(pendList(),h=>h.due))}`,e.target);
 const hash=()=>{const k=location.hash.slice(1);if(!me){dLive();return}if((TABS[k]||k==='live')&&k!==tab){tab=k;draw()}};addEventListener('hashchange',hash);
-const say=t=>{$('note').textContent=t;$('note').hidden=!t},stamp=()=>firebase.firestore.FieldValue.serverTimestamp();
+const say=t=>{$('note').textContent=t;$('note').classList.toggle('wait',/NOT UPLOADED/.test(t));$('note').hidden=!t},stamp=()=>firebase.firestore.FieldValue.serverTimestamp();
 const liveUrl=()=>location.href.split('#')[0]+'#live';
 $('cpLive').onclick=e=>copy(liveUrl(),e.target);$('seeLive').onclick=()=>{location.hash='live'};$('cpCom').onclick=e=>copy(location.href.split('#')[0]+'#committee',e.target);
 $('toSign').onclick=()=>{location.hash='committee';scrollTo(0,0)};$('toLive').onclick=()=>{location.hash='live';scrollTo(0,0)};
@@ -446,9 +448,9 @@ async function enter(u){
   if(q.metadata.fromCache&&!sup)return;sup=true;document.body.classList.add('super');M={};q.forEach(x=>M[x.id]=x.data());if(tab==='more')dMore()},()=>{}));
  const fresh={};
  for(const c of Object.keys(D))subs.push(db.collection(c).onSnapshot({includeMetadataChanges:true},q=>{
-  D[c]={};WAIT[c]=0;q.forEach(x=>{D[c][x.id]=x.data();if(x.metadata.hasPendingWrites)WAIT[c]++});seen.add(c);fresh[c]=!q.metadata.fromCache&&!q.metadata.hasPendingWrites;
+  D[c]={};WAIT[c]=0;q.forEach(x=>{D[c][x.id]=x.data();if(x.metadata.hasPendingWrites)WAIT[c]++;if(doneMsg&&c===doneMsg.c&&x.id===doneMsg.id)upMsg(x.metadata.hasPendingWrites)});seen.add(c);fresh[c]=!q.metadata.fromCache&&!q.metadata.hasPendingWrites;
   ready=!!D.base.P;synced=Object.keys(D).every(k=>fresh[k]);draw();
-  if(seen.size===Object.keys(D).length){clearTimeout(slow);const n=waiting();say(n?`${n} ${n===1?'entry is':'entries are'} waiting for the internet. Open this app again when you are online.`:ready?'':me.role==='admin'?'No house list yet. Go to More and load the starting list.':'The house list is not loaded yet. Ask an admin.');pushPub()}
+  if(seen.size===Object.keys(D).length){clearTimeout(slow);const n=waiting();say(n?`${n} ${n===1?'entry is':'entries are'} NOT UPLOADED yet. Close other tabs of this site and keep this one open with the internet on.`:ready?'':me.role==='admin'?'No house list yet. Go to More and load the starting list.':'The house list is not loaded yet. Ask an admin.');pushPub()}
  },lost));
 }
 function boot(){
