@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Pongal festival fund</title>
 <meta name="description" content="Live collection and expenses of the village Pongal festival fund.">
+<meta property="og:title" content="Pongal festival, live collection"><meta property="og:description" content="See the festival collection and expenses live."><meta property="og:type" content="website"><meta property="og:url" content="https://hariharanapr20.github.io/pongal/"><meta property="og:image" content="https://hariharanapr20.github.io/pongal/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="theme-color" content="#f7b90f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@700&family=Mukta+Malar:wght@400;600;700&display=swap">
@@ -151,6 +152,7 @@ dialog form{display:grid;gap:12px;margin-top:14px}
 <form id="fPay" autocomplete="off">
 <label>Amount (₹)<input id="amt" inputmode="numeric" maxlength="9" required></label>
 <div class="chips" id="quick" style="margin:0"></div>
+<label id="lWa">WhatsApp number for the receipt<input id="ph" type="tel" inputmode="tel" maxlength="18" placeholder="10-digit mobile" aria-describedby="phH"></label><p class="soft" id="phH" style="margin:-8px 0 0;font-size:14px">After you save, WhatsApp opens with the receipt ready. You only press Send. Leave this empty if they have no WhatsApp.</p>
 <label id="lKind">Type<select id="kind"><option>Advance</option><option>Final settlement</option><option>Other expense</option></select></label>
 <div class="two"><label>Paid by<select id="mode"><option>Cash</option><option>UPI</option><option>Bank</option></select></label>
 <label>Date (blank = today)<input id="date" type="date"></label></div>
@@ -186,7 +188,7 @@ const amount=s=>{const t=String(s).replace(/[,\s₹]/g,'');return /^\d+$/.test(t
 const TA={க:'k',ங:'n',ச:'s',ஞ:'n',ட:'t',ண:'n',த:'t',ந:'n',ப:'p',ம:'m',ய:'y',ர:'r',ல:'l',வ:'v',ழ:'l',ள:'l',ற:'r',ன:'n',ஜ:'s',ஷ:'s',ஸ:'s'};
 const LA={g:'k',c:'k',q:'k',d:'t',b:'p',f:'p',j:'s',w:'v',z:'l'};
 const skel=s=>[...s.toLowerCase().replace(/ch|sh/g,'s').replace(/x/g,'ks')].map(c=>TA[c]??LA[c]??(/[a-z]/.test(c)&&!/[aeiouh]/.test(c)?c:/\s/.test(c)?' ':'')).join('').replace(/([a-z])\1+/g,'$1');
-const D={base:{},houses:{},receipts:{},heads:{},spends:{},income:{}};
+const D={base:{},houses:{},phones:{},receipts:{},heads:{},spends:{},income:{}};
 let db=null,fs=null,me=null,PUB=null,M={},offline=true,lastPub='',synced=false,tab='live',sup=false,pubLive=false,st='P',pst='all',ctx=null,pend=null,voiding=null,H=[],E=[],ready=false;
 const TABS={collect:'Collect',pending:'Pending',expenses:'Expenses',balance:'Balance',more:'More'};
 const live=c=>Object.entries(D[c]).map(([id,d])=>({id,...d})).sort((a,b)=>num(a.at)-num(b.at));
@@ -195,7 +197,7 @@ function build(){
  const m={};for(const s in ST)for(const x of D.base[s]?.items||[])m[s+x.no]={id:s+x.no,st:s,...x};
  for(const id in D.houses){const o=D.houses[id];if(ST[o.st])m[id]={...m[id],...o,id}}
  const R=live('receipts');H=Object.values(m).sort((a,b)=>'PSNK'.indexOf(a.st)-'PSNK'.indexOf(b.st)||a.no-b.no);
- for(const h of H){h.pays=R.filter(r=>r.house===h.id);h.paid=sum(h.pays.filter(r=>!r.void),r=>r.amt);h.fixed=num(h.fixed);h.due=h.off?0:Math.max(0,h.fixed-h.paid);h.k=skel(h.name||'')}
+ for(const h of H){if(D.phones[h.id])h.phone=D.phones[h.id].phone;h.pays=R.filter(r=>r.house===h.id);h.paid=sum(h.pays.filter(r=>!r.void),r=>r.amt);h.fixed=num(h.fixed);h.due=h.off?0:Math.max(0,h.fixed-h.paid);h.k=skel(h.name||'')}
  const e={};for(const x of D.base.heads?.items||[])e['h'+x.no]={id:'h'+x.no,...x};
  for(const id in D.heads)e[id]={...e[id],...D.heads[id],id};
  const S=live('spends');E=Object.values(e).sort((a,b)=>num(a.no)-num(b.no));
@@ -300,14 +302,39 @@ function dBal(){
 }
 /* Messages */
 const phone=p=>{const d=String(p||'').replace(/\D/g,'').replace(/^0+/,'');return d.length===10?'91'+d:d.length>10?d:''};
+/* Digits to save, or '' when the number cannot be right */
+const goodPhone=s=>{const d=phone(s);return /^91[6-9]\d{9}$/.test(d)||(/^\s*(\+|00)/.test(s)&&/^\d{11,15}$/.test(d)&&!/^91/.test(d))?d:''},showPhone=p=>{const d=phone(p);return /^91\d{10}$/.test(d)?d.slice(2):d?'+'+d:''};
+const setPhone=(b,id,ph)=>b.set(db.doc('phones/'+id),{phone:ph,byEmail:me.email,at:Date.now()});
 const wa=(h,t)=>`https://wa.me/${phone(h.phone)}?text=${encodeURIComponent(t)}`;
 function receipt(h,r){const upto=sum(h.pays.filter(x=>!x.void&&num(x.at)<=num(r.at)&&x.id!==r.id),x=>x.amt)+num(r.amt),left=h.fixed-upto;
- return `*Pongal festival ${YEAR}, ${VIL}*\nReceipt ${r.no}\n\nReceived from: ${h.name}\n${ST[h.st]} street, house ${h.no}\nAmount: *${rs(r.amt)}* (${r.mode})\nDate: ${dmy(r.date)}\n${h.fixed?`Paid so far: ${rs(upto)} of ${rs(h.fixed)}\n${left>0?'Balance: '+rs(left):'Fully paid'}\n`:''}Collected by: ${r.by}\n\nThank you. Happy Pongal!`}
+ return `*Pongal festival ${YEAR}, ${VIL}*\nReceipt ${r.no}\n\nReceived from: ${h.name}\n${ST[h.st]} street, house ${h.no}\nAmount: *${rs(r.amt)}* (${r.mode})\nDate: ${dmy(r.date)}\n${h.fixed?`Paid so far: ${rs(upto)} of ${rs(h.fixed)}\n${left>0?'Balance: '+rs(left):'Fully paid'}\n`:''}Collected by: ${r.by}\n\nThank you. Happy Pongal!\n\nSee the live collection:\n${location.href.split('#')[0]}`}
 const remind=h=>`*Pongal festival ${YEAR}, ${VIL}*\n\n${h.name}, ${ST[h.st]} street\nFixed amount: ${rs(h.fixed)}\nPaid so far: ${rs(h.paid)}\nBalance: *${rs(h.due)}*\n\nPlease pay the balance to the festival committee when you can. Thank you.`;
 async function copy(t,b){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy not allowed here'}setTimeout(()=>b.textContent=o,1800)}
+/* Picture receipt. WhatsApp does not let a website attach a picture to a number, so the phone's share screen is used. */
+async function picture(h,r){
+ const c=document.createElement('canvas'),W=c.width=1080,Hh=c.height=1350,g=c.getContext('2d'),hd='"Baloo Thambi 2","Mukta Malar",sans-serif',bd='Digits,"Mukta Malar",sans-serif';
+ try{await Promise.all([document.fonts.load('700 60px "Baloo Thambi 2"',h.name+'Pongal₹'),document.fonts.load('600 40px "Mukta Malar"',h.name+'Pongal₹'),document.fonts.load('700 40px "Mukta Malar"',h.name+'Pongal₹')])}catch{}
+ const s=document.querySelector('header svg').cloneNode(true);s.setAttribute('xmlns','http://www.w3.org/2000/svg');s.setAttribute('width',400);s.setAttribute('height',368);
+ const im=new Image();im.src='data:image/svg+xml,'+encodeURIComponent(s.outerHTML);try{await im.decode()}catch{}
+ const T=(x,y,t,f,col,al='left',max=W-140)=>{g.font=f;let z=+f.match(/(\d+)px/)[1];while(g.measureText(t).width>max&&z>24){z-=2;g.font=f.replace(/\d+px/,z+'px')}g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y)};
+ g.fillStyle='#fff';g.fillRect(0,0,W,Hh);g.fillStyle='#f7b90f';g.fillRect(0,0,W,600);
+ T(W/2,110,'Pongal festival '+YEAR,`700 84px ${hd}`,'#3a0c10','center');T(W/2,170,VIL,`600 42px ${bd}`,'#3a0c10','center');try{g.drawImage(im,W/2-217,201,434,399)}catch{}
+ T(W/2,690,'Receipt '+r.no,`600 36px ${bd}`,'#74565a','center');T(W/2,805,rs(r.amt),`700 120px ${hd}`,'#a8142c','center');
+ const upto=sum(h.pays.filter(x=>!x.void&&num(x.at)<=num(r.at)&&x.id!==r.id),x=>x.amt)+num(r.amt),left=h.fixed-upto;
+ const L=[['Received from',h.name],['House',ST[h.st]+' street, '+h.no],['Paid by',r.mode+', '+dmy(r.date)],['Collected by',r.by],...(h.fixed?[['Balance',left>0?rs(left):'Fully paid']]:[])];
+ L.forEach(([a,b],i)=>{const y=885+i*72;g.fillStyle='#ecdcd3';g.fillRect(70,y+22,W-140,2);T(70,y,a,`600 34px ${bd}`,'#74565a');T(W-70,y,b,`700 38px ${bd}`,'#2b1012','right',640)});
+ T(W/2,1290,'Thank you. Happy Pongal!',`700 56px ${hd}`,'#a8142c','center');
+ return new File([await new Promise(k=>c.toBlob(k,'image/png'))],`pongal-receipt-${r.no}.png`,{type:'image/png'});
+}
+async function sharePic(h,r,b,ready){
+ const o=b.textContent,back=t=>{b.textContent=t;setTimeout(()=>b.textContent=o,3500)};let f;
+ try{f=await(ready||picture(h,r))}catch{back('The picture could not be made');return}
+ if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f],text:receipt(h,r)});return}catch(e){if(e.name==='AbortError')return}
+ saveFile(f.name,f,'image/png');back('Picture saved. Attach it in WhatsApp');
+}
 /* House and expense sheet */
 const item=()=>ctx&&(ctx.t==='house'?H:E).find(x=>x.id===ctx.id);
-const ent=(r,c,t)=>`<div class="ent ${r.void?'v':''}"><div>${esc(t)}</div><small class="soft">${esc(dmy(r.date))}, ${esc(r.by)}${r.void?'. Cancelled: '+esc(r.why):''}</small>${r.void?'':`<div class="chips">${c==='receipts'?`<a class="go" target="_blank" rel="noopener" href="${esc(wa(item(),receipt(item(),r)))}">Send receipt</a>`:''}${me.role==='admin'?`<button data-void="${esc(r.id)}" data-c="${c}">Cancel entry</button>`:''}</div>`}</div>`;
+const ent=(r,c,t)=>`<div class="ent ${r.void?'v':''}"><div>${esc(t)}</div><small class="soft">${esc(dmy(r.date))}, ${esc(r.by)}${r.void?'. Cancelled: '+esc(r.why):''}</small>${r.void?'':`<div class="chips">${c==='receipts'?`<a class="go" target="_blank" rel="noopener" href="${esc(wa(item(),receipt(item(),r)))}">Send receipt</a><button data-pic="${esc(r.id)}">Picture</button>`:''}${me.role==='admin'?`<button data-void="${esc(r.id)}" data-c="${c}">Cancel entry</button>`:''}</div>`}</div>`;
 function dSheet(){
  const x=item();if(!x)return;const h=ctx.t==='house';
  $('pName').textContent=x.name;$('pSub').textContent=h?`${ST[x.st]} street, house ${x.no}`:'Expense';
@@ -316,15 +343,16 @@ function dSheet(){
  const Q=h?[...new Set([left,500,1000,1500,2000].filter(v=>v>0))].slice(0,5):left>0?[left]:[];$('quick').innerHTML=Q.map(v=>`<button type="button" data-amt="${v}">${rs(v)}</button>`).join('');
  $('pList').innerHTML=x.pays.map(r=>ent(r,h?'receipts':'spends',`${rs(r.amt)}, ${h?r.no+', ':r.kind+', '}${r.mode}`)).reverse().join('')||'<p class="soft">Nothing entered yet.</p>';
 }
+const payBtn=()=>{$('bPay').textContent=ctx.t==='house'&&goodPhone($('ph').value)?'Save and open WhatsApp':'Save'};$('ph').oninput=payBtn;
 function sheet(t,id){
  ctx={t,id};pend=null;const h=t==='house';$('fPay').reset();$('ePay').textContent='';$('pDone').hidden=true;$('fPay').hidden=t==='head'&&me.role!=='admin';
- $('lKind').hidden=h;$('pHist').textContent=h?'Payments received':'Payments made';dSheet();$('dPay').showModal();$('dPay').scrollTop=0;
+ $('lKind').hidden=h;$('lWa').hidden=$('phH').hidden=!h;$('ph').value=h?showPhone(item()?.phone):'';payBtn();$('pHist').textContent=h?'Payments received':'Payments made';dSheet();$('dPay').showModal();$('dPay').scrollTop=0;
 }
 function edit(t,x){
  const h=t==='house';ctx2={t,x};$('eT').textContent=x?'Edit details':h?'Add a house':'Add expense item';$('fEdit').reset();$('eEdit').textContent='';
  $('est').innerHTML=Object.entries(ST).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');$('est').value=x?.st||st;$('lSt').hidden=!h||!!x;
  $('lPh').hidden=!h;$('lOff').hidden=!h||!x;$('lFix').textContent=h?'Fixed amount (₹)':'Agreed amount (₹, optional)';
- $('ename').value=x?.name||'';$('efix').value=x?.fixed||'';$('eph').value=x?.phone||'';$('eoff').value=x?.off?'1':'';$('dEdit').showModal();
+ $('ename').value=x?.name||'';$('efix').value=x?.fixed||'';$('eph').value=showPhone(x?.phone);$('eoff').value=x?.off?'1':'';$('dEdit').showModal();
 }
 let ctx2=null;
 /* A write is kept on the phone first. Without internet it uploads later, when the app is open online. */
@@ -339,21 +367,24 @@ async function save(btn,err,job){
 }
 const why=e=>e?.code==='permission-denied'?'You do not have access to do this. Ask an admin.':e?.code==='resource-exhausted'?'The free daily limit is used up. Try again tomorrow.':'Not saved. Check the internet and try again.';
 $('fPay').onsubmit=async e=>{e.preventDefault();if($('bPay').disabled)return;const x=item(),h=ctx.t==='house',a=amount($('amt').value),by=me.name;
- if(!a){$('ePay').textContent='Enter the amount in whole rupees.';$('amt').focus();return}const c=h?'receipts':'spends';
+ if(!a){$('ePay').textContent='Enter the amount in whole rupees.';$('amt').focus();return}const pt=h?$('ph').value.trim():'',ph=pt&&goodPhone(pt);if(pt&&!ph){$('ePay').textContent='Check the WhatsApp number. It needs 10 digits.';$('ph').focus();return}const c=h?'receipts':'spends';
  if(!pend){const n=x.pays.reduce((m,r)=>Math.max(m,+String(r.no||'').split('-')[1]||0),0)+1;pend={ref:db.collection(c).doc(),no:x.id+'-'+n,at:Date.now()}}
  const r={amt:a,mode:$('mode').value,date:$('date').value||today(),by,at:pend.at,byEmail:me.email,void:false,...(h?{house:x.id,no:pend?.no}:{head:x.id,kind:$('kind').value})};
- if(!await save('bPay','ePay',()=>pend.ref.set({...r,created:stamp()})))return;
- const id=pend.ref.id;pend=null;D[c][id]??=r;draw();$('amt').value='';$('date').value='';$('fPay').hidden=true;$('pDone').hidden=false;const y=item();
+ if(!await save('bPay','ePay',()=>{const b=fs.batch();b.set(pend.ref,{...r,created:stamp()});if(ph&&ph!==phone(x.phone))setPhone(b,x.id,ph);return b.commit()}))return;
+ const id=pend.ref.id;pend=null;D[c][id]??=r;if(ph)D.phones[x.id]={phone:ph};draw();$('amt').value='';$('date').value='';$('fPay').hidden=true;$('pDone').hidden=false;const y=item();
  $('pDoneT').textContent=`${rs(a)} saved${h?'. Receipt '+r.no:''}${queued?'. Kept on this phone until the internet returns.':''}`;
- $('pDoneB').innerHTML=(h?`<a class="go" target="_blank" rel="noopener" href="${esc(wa(y,receipt(y,{...r,id})))}">Send receipt on WhatsApp</a><button id="cpR">Copy receipt</button>`:'')+'<button id="again">Enter another</button>';
- if(h)$('cpR').onclick=ev=>copy(receipt(y,{...r,id}),ev.target);$('again').onclick=()=>{$('fPay').hidden=false;$('pDone').hidden=true;$('amt').focus()};$('dPay').scrollTop=0;
+ const R1={...r,id},pic=h?picture(y,R1):null;pic?.catch(()=>{});
+ $('pDoneB').innerHTML=(h?`<a class="go" target="_blank" rel="noopener" href="${esc(wa(y,receipt(y,R1)))}">${ph?'Send receipt to '+esc(showPhone(ph)):'Send receipt on WhatsApp'}</a><button id="picR">Send picture receipt</button><button id="cpR">Copy receipt</button>`:'')+'<button id="again">Enter another</button>';
+ if(h){$('cpR').onclick=ev=>copy(receipt(y,R1),ev.target);$('picR').onclick=ev=>sharePic(y,R1,ev.target,pic)}
+ /* Open the chat by itself. If the browser blocks this, the button above does the same. */
+ if(ph)try{window.open(wa(y,receipt(y,R1)),'_blank','noopener')}catch{}$('again').onclick=()=>{$('fPay').hidden=false;$('pDone').hidden=true;$('amt').focus()};$('dPay').scrollTop=0;
 };
 $('fEdit').onsubmit=async e=>{e.preventDefault();if($('bSaveE').disabled)return;const{t,x}=ctx2,h=t==='house',name=$('ename').value.trim(),f=$('efix').value.trim(),fixed=f&&f!=='0'?amount(f):0;
  if(!name){$('eEdit').textContent='Enter the name.';return}if(f&&f!=='0'&&!fixed){$('eEdit').textContent='Enter the amount in whole rupees.';return}
- const ph=$('eph').value.trim();if(h&&ph&&!phone(ph)){$('eEdit').textContent='The mobile number needs 10 digits.';return}
+ const pt=$('eph').value.trim(),ph=pt&&goodPhone(pt);if(h&&pt&&!ph){$('eEdit').textContent='The mobile number needs 10 digits.';return}
  const s=x?.st||$('est').value,no=x?.no??Math.max(0,...(h?H.filter(q=>q.st===s):E).map(q=>num(q.no)))+1,id=x?.id||(h?s+no:'h'+no);
  const v=h?{st:s,no,name,fixed,phone:ph,off:!!$('eoff').value}:{no,name,fixed},c=h?'houses':'heads';
- if(await save('bSaveE','eEdit',()=>db.doc(c+'/'+id).set(v))){D[c][id]=v;$('dEdit').close();if(h&&!x){st=s;$('q').value=''}draw()}
+ if(await save('bSaveE','eEdit',()=>{const b=fs.batch();b.set(db.doc(c+'/'+id),v);if(h&&ph!==phone(x?.phone))setPhone(b,id,ph);return b.commit()})){D[c][id]=v;if(h)D.phones[id]={phone:ph};$('dEdit').close();if(h&&!x){st=s;$('q').value=''}draw()}
 };
 $('fInc').onsubmit=async e=>{e.preventDefault();if($('bInc').disabled)return;const a=amount($('iamt').value),by=me.name;if(!a){$('eInc').textContent='Enter the amount in whole rupees.';return}
  pend??={ref:db.collection('income').doc(),at:Date.now()};const v={what:$('iwhat').value,amt:a,note:$('inote').value.trim(),by,date:today(),at:pend.at,byEmail:me.email,void:false};
@@ -375,6 +406,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(d.house)sheet('house',d.house);else if(d.head)sheet('head',d.head);
  else if(d.amt){$('amt').value=d.amt}
  else if(d.void){const r=D[d.c][d.void];voiding={c:d.c,id:d.void};$('fVoid').reset();$('eVoid').textContent='';$('vTxt').textContent=`${rs(r.amt)}, ${r.no||r.kind||r.what}, entered by ${r.by}`;$('dVoid').showModal()}
+ else if(d.pic){const x=item(),q=x.pays.find(z=>z.id===d.pic);if(q)sharePic(x,q,b)}
  else if(d.csv){saveFile(`pongal-${YEAR}-${d.csv}.csv`,'\ufeff'+CSV[d.csv]().map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv')}
  else if(d.rm){if(b.dataset.sure){fs.doc('members/'+d.rm).delete().catch(x=>$('eMem').textContent=why(x))}else{b.dataset.sure=1;b.textContent='Tap again to remove'}}
 });
