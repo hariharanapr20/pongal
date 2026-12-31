@@ -348,10 +348,13 @@ function plot(el,rows,cols,names,lines){
 }
 const seg=L=>{const t=sum(L,x=>x[2]);return `<div class="seg" aria-hidden="true">${t?L.filter(x=>x[2]).map(([c,,v])=>`<i style="background:var(--${c});flex:${v}"></i>`).join(''):'<i style="background:var(--track);flex:1"></i>'}</div>`};
 const hbar=(n,v,txt,max,c,tr)=>`<div class="hb"><div class="top"><span style="overflow-wrap:anywhere">${esc(n)}</span><b style="white-space:nowrap">${txt}</b></div><div class="t" style="${tr?'background:var(--track)':''}"><i style="background:var(--${c});width:${max?Math.min(100,Math.max(0,v/max*100)):0}%${v?'':';min-width:0'}"></i></div></div>`;
+/* This phone has a committee member signed in. Until the register opens, never show the sign-in button to them. */
+let back=false;try{back=!!localStorage.getItem('pongal-in')}catch{}
+const keep=on=>{back=on;try{on?localStorage.setItem('pongal-in','1'):localStorage.removeItem('pongal-in')}catch{}};
 let drawn='';
 function dLive(){
  const p=me&&ready?summary():PUB;
- if(!me){const sg=location.hash==='#committee';for(const k in TABS)$('v-'+k).hidden=true;$('v-live').hidden=sg;$('v-sign').hidden=!sg;$('toSign').hidden=sg;document.body.classList.toggle('lv',!sg);scr();pill(pubLive)}
+ if(!me){const sg=location.hash==='#committee';for(const k in TABS)$('v-'+k).hidden=true;$('v-live').hidden=sg;$('v-sign').hidden=!sg||back;$('toSign').hidden=sg||back;document.body.classList.toggle('lv',!sg);scr();pill(pubLive)}
  $('dash').hidden=!p;$('lNone').hidden=!!p;
  if(!p){$('lAt').textContent='';$('gotof').textContent='Collection has not started';return}
  const pc=p.fix?p.got/p.fix*100:0;$('got').textContent=rs(p.got);$('gotof').textContent=`of ${rs(p.fix)} from houses, ${Math.round(pc)}%`;$('gotbar').style.width=Math.min(100,pc)+'%';
@@ -600,17 +603,18 @@ $('bImp').onclick=async()=>{const f=$('impF').files[0],er=$('eImp');er.textConte
 $('login').onclick=async()=>{$('eLog').textContent='';try{await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider().setCustomParameters({prompt:'select_account'}))}catch(e){$('eLog').textContent=/popup-closed|cancelled/.test(e.code)?'':/unauthorized-domain/.test(e.code)?'This website address is not allowed in Firebase yet. See step 5 of the setup guide.':/popup-blocked|operation-not-supported/.test(e.code)?'Sign in is blocked here. Open the link in Chrome or Safari.':/network-request-failed|internal-error/.test(e.code)?'Google sign in could not load. Turn off any ad blocker for this page, check the internet and try again. ('+e.code+')':'Sign in did not work. Try again. ('+(e.code||'unknown error')+')'}};
 const WAIT={};const waiting=()=>Object.values(WAIT).reduce((a,b)=>a+b,0);
 $('logout').onclick=async()=>{if(waiting()){$('eOut').textContent=waiting()+' entries are not uploaded yet. Connect to the internet first.';return}
- const home=location.href.split('#')[0];stop();me=null;history.replaceState(null,'',home);document.body.className='out';document.querySelectorAll('dialog[open]').forEach(d=>d.close());draw();scrollTo(0,0);try{await firebase.auth().signOut();await Promise.race([(async()=>{await fs.terminate();await fs.clearPersistence()})(),new Promise(r=>setTimeout(r,3000))])}catch{}location.replace(home)};
+ const home=location.href.split('#')[0];stop();me=null;keep(false);history.replaceState(null,'',home);document.body.className='out';document.querySelectorAll('dialog[open]').forEach(d=>d.close());draw();scrollTo(0,0);try{await firebase.auth().signOut();await Promise.race([(async()=>{await fs.terminate();await fs.clearPersistence()})(),new Promise(r=>setTimeout(r,3000))])}catch{}location.replace(home)};
 /* Access was removed: leave the committee pages */
 const gone=()=>{history.replaceState(null,'',location.href.split('#')[0]);location.reload()};
 let subs=[];const stop=()=>{subs.forEach(f=>f());subs=[]};
 async function enter(u){
  const email=(u.email||'').toLowerCase(),ref=fs.doc('members/'+email);let m;
- try{let x=await ref.get();if(!x.exists&&!x.metadata.fromCache){/* only the owner named in the database rules may do this */
+ try{/* open at once from the copy on this phone; the live listener below checks access again */
+  let x=back?await ref.get({source:'cache'}).catch(()=>null):null;if(!x?.exists)x=await ref.get();if(!x.exists&&!x.metadata.fromCache){/* only the owner named in the database rules may do this */
    try{await ref.set({name:(u.displayName||'Admin').slice(0,40),role:'admin'});x=await ref.get()}catch{}}m=x.exists&&x.data()}
  catch(e){say(e?.code==='permission-denied'?'':'Cannot reach the register. Check the internet and open the page again.');return}
- if(!m){$('eLog').textContent=email+' is not on the committee list. Ask the super admin to add it.';firebase.auth().signOut();return}
- me={email,...m};document.body.classList.remove('out');document.body.classList.toggle('admin',m.role==='admin');tab='collect';hash();draw();say('Opening the register…');
+ if(!m){keep(false);history.replaceState(null,'','#committee');dLive();say('');$('eLog').textContent=email+' is not on the committee list. Ask the super admin to add it.';firebase.auth().signOut();return}
+ keep(true);me={email,...m};document.body.classList.remove('out');document.body.classList.toggle('admin',m.role==='admin');tab='collect';hash();draw();say('Opening the register…');
  const slow=setTimeout(()=>say('The register is slow to open. Check your internet.'),10000),seen=new Set();
  const lost=()=>{clearTimeout(slow);say('The connection to the register stopped. Close the page and open it again.')};
  subs.push(ref.onSnapshot(x=>{if(x.exists){const n=x.data();if(n.role!==me.role||n.name!==me.name){me={email,...n};document.body.classList.toggle('admin',n.role==='admin');draw()}}else if(!x.metadata.fromCache)gone()},()=>gone()));
@@ -639,7 +643,7 @@ function boot(){
  const slow=setTimeout(()=>say('The live figures are slow to open. Check your internet.'),10000);
  fs.doc('public/'+YEAR).onSnapshot({includeMetadataChanges:true},x=>{clearTimeout(slow);pubLive=!x.metadata.fromCache;if(!me)say('');PUB=x.exists?x.data():null;if(PUB)lastPub=plain(PUB);if(!me)dLive();else pushPub()},()=>{clearTimeout(slow);if(!me)say('The live figures cannot be opened now. Try again later.')});
  fs.doc('site/team').onSnapshot(x=>{TEAM=x.data()?.list||[];dTeam()},()=>{});
- firebase.auth().onAuthStateChanged(u=>{if(u&&!me)enter(u);else if(!u)move()});
+ firebase.auth().onAuthStateChanged(u=>{if(u&&!me)enter(u);else if(!u){if(back){keep(false);dLive()}move()}});
 }
 boot();
 }</script></body></html>
