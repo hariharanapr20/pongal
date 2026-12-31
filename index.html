@@ -282,6 +282,7 @@ dialog>.top button{min-height:44px;border-radius:99px}dialog form{gap:10px;margi
 #quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:3px;margin:-3px!important}#quick button{flex:none;min-height:44px}
 #amt{min-height:54px}#fPay #bPay{position:sticky;bottom:-6px;min-height:52px;font-size:17px;box-shadow:0 8px 0 8px var(--bg);border-radius:14px;z-index:1}
 .ent{padding:8px 0}
+@media(max-width:400px){nav div{gap:2px}nav button{font-size:12px;padding-inline:0}}
 @media(min-width:640px){dialog{border-radius:22px}dialog>.top::before{display:none}}
 @media(prefers-reduced-motion:no-preference){dialog[open]{animation:up .22s cubic-bezier(.2,.8,.3,1)}@keyframes up{from{transform:translateY(28px);opacity:.4}}header .bar i{transition:width .5s}}
 </style>
@@ -299,8 +300,8 @@ const LA={g:'k',c:'k',q:'k',d:'t',b:'p',f:'p',j:'s',w:'v',z:'l'};
 const skel=s=>[...s.toLowerCase().replace(/ch|sh/g,'s').replace(/x/g,'ks')].map(c=>TA[c]??LA[c]??(/[a-z]/.test(c)&&!/[aeiouh]/.test(c)?c:/\s/.test(c)?' ':'')).join('').replace(/([a-z])\1+/g,'$1');
 const D={base:{},houses:{},phones:{},receipts:{},heads:{},spends:{},income:{}};
 let db=null,fs=null,me=null,PUB=null,M={},offline=true,lastPub='',synced=false,tab='live',sup=false,pubLive=false,st='P',pst='all',ctx=null,pend=null,voiding=null,H=[],E=[],ready=false;
-const TI={collect:'<path d="M4 11l8-7 8 7v9H4zM12 11v6M9 14h6"/>',pending:'<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/>',expenses:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',balance:'<path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4zM4 7l11-3v3M16 13.5h1"/>',more:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
-const TABS={collect:'Collect',pending:'Pending',expenses:'Expenses',balance:'Balance',more:'More'};
+const TI={live:'<path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14"/>',collect:'<path d="M4 11l8-7 8 7v9H4zM12 11v6M9 14h6"/>',pending:'<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/>',expenses:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',balance:'<path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4zM4 7l11-3v3M16 13.5h1"/>',more:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
+const TABS={live:'Live',collect:'Collect',pending:'Pending',expenses:'Expenses',balance:'Balance',more:'More'};
 const live=c=>Object.entries(D[c]).map(([id,d])=>({id,...d})).sort((a,b)=>num(a.at)-num(b.at));
 const sum=(a,f)=>a.reduce((t,x)=>t+num(f(x)),0);
 function build(){
@@ -320,7 +321,7 @@ function draw(){
  build();const t=tot(),pc=t.fix?t.got/t.fix*100:0;
  $('got').textContent=rs(t.got);$('gotof').textContent=ready?`of ${rs(t.fix)}, ${Math.round(pc)}%`:'Loading';$('gotbar').style.width=Math.min(100,pc)+'%';
  $('tabs').innerHTML=Object.entries(TABS).map(([k,n])=>`<button data-tab="${k}" ${k===tab?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${TI[k]}</svg><span>${n}</span></button>`).join('');
- for(const k of ['live',...Object.keys(TABS)])$('v-'+k).hidden=k!==tab;$('v-sign').hidden=true;$('toSign').hidden=true;document.body.classList.toggle('lv',tab==='live');scr();pill(navigator.onLine&&synced);
+ for(const k in TABS)$('v-'+k).hidden=k!==tab;$('v-sign').hidden=true;$('toSign').hidden=true;document.body.classList.toggle('lv',tab==='live');scr();pill(navigator.onLine&&synced);
  ({collect:dCollect,pending:dPend,expenses:dExp,balance:dBal,more:dMore,live:dLive})[tab]();if($('dPay').open)dSheet();
 }
 const LST=(k,a,b)=>{const p=b?a/b*100:0;return `<div style="padding:9px 0"><div class="top"><b>${esc(ST[k])}</b><span>${rs(a)} of ${rs(b)}, ${Math.round(p)}%</span></div><div class="bar"><i style="width:${Math.min(100,p)}%"></i></div></div>`};
@@ -576,7 +577,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
 $('q').oninput=dCollect;$('pf').onchange=dPend;$('addHouse').onclick=()=>edit('house');$('addHead').onclick=()=>edit('head');$('bEdit').onclick=()=>edit(ctx.t,item());
 $('addIncome').onclick=()=>{pend=null;$('fInc').reset();$('eInc').textContent='';$('dInc').showModal()};
 $('copyPend').onclick=e=>copy(`${tr('Pongal festival '+YEAR)}, ${tr(VIL)}\n${tr('Pending')}: ${tr(pst==='all'?'all streets':ST[pst]+' street')}\n\n`+pendList().map(h=>`${h.id} ${h.name}: ${rs(h.due)}`).join('\n')+`\n\n${tr('Total')}: ${rs(sum(pendList(),h=>h.due))}`,e.target);
-const hash=()=>{const k=location.hash.slice(1);if(!me){dLive();return}if((TABS[k]||k==='live')&&k!==tab){tab=k;draw()}};addEventListener('hashchange',hash);
+const hash=()=>{const k=location.hash.slice(1);if(!me){dLive();return}if(TABS[k]&&k!==tab){tab=k;draw()}};addEventListener('hashchange',hash);
 const say=t=>{$('note').textContent=t;$('note').classList.toggle('wait',/NOT UPLOADED/.test(t));$('note').hidden=!t},stamp=()=>firebase.firestore.FieldValue.serverTimestamp();
 const liveUrl=()=>location.href.split('#')[0]+'#live';
 $('cpLive').onclick=e=>copy(liveUrl(),e.target);$('seeLive').onclick=()=>{location.hash='live'};$('cpCom').onclick=e=>copy(location.href.split('#')[0]+'#committee',e.target);
