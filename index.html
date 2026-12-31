@@ -3,7 +3,7 @@
 <title>தைப்பொங்கல் மற்றும் தைப்பூசத் திருவிழா, ஆர். நயம்பாடி</title>
 <meta name="description" content="ஆர். நயம்பாடி திருவிழா நிகழ்ச்சி விவரம், நேரலை வரவு செலவு, UPI மூலம் பணம் செலுத்துதல்.">
 <meta property="og:title" content="தைப்பொங்கல் மற்றும் தைப்பூசத் திருவிழா 2027, ஆர். நயம்பாடி"><meta property="og:description" content="நிகழ்ச்சி விவரம், நேரலை வரவு செலவு, UPI மூலம் பணம் செலுத்த."><meta property="og:type" content="website"><meta property="og:url" content="https://nayampadi.web.app/"><meta property="og:image" content="https://nayampadi.web.app/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="theme-color" content="#f7b90f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#6d0f1c"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@700&family=Mukta+Malar:wght@400;600;700&family=Noto+Serif+Tamil:wght@800&display=swap">
 <style>
@@ -64,7 +64,7 @@ body.lv #lng{background:#ffe9b0;color:#3a0c10}#hero .cta{display:none}
 </style>
 <header><div class="in">
 <div class="hbar"><span id="pill" class="pill" role="status"><i></i><span id="pillT">Connecting</span></span><span class="hr"><button id="lng" aria-label="Language"></button><button id="toSign">Committee sign in</button></span></div>
-<h1 id="ttl">Pongal festival fund</h1><p id="vil"></p>
+<div class="ttl"><h1 id="ttl">Pongal festival fund</h1><p id="vil"></p></div>
 <div id="got">₹0</div><p id="gotof">Loading</p><div class="bar"><i id="gotbar" style="width:0"></i></div>
 <svg viewBox="0 -14 200 184" aria-hidden="true"><g stroke-linecap="round" fill="none"><path d="M28 168 48 12M166 168 146 12" stroke="#5b2140" stroke-width="10"/><path d="m31 142 8 1M36 108l8 1M40 74l8 1M44 40l8 1M159 142l-8 1M154 108l-8 1M150 74l-8 1M146 40l-8 1" stroke="#c98aa5" stroke-width="3"/><path d="M48 14C30 4 14 14 6 34M48 14C44-2 62-4 78 8M146 14c18-10 34 0 42 20M146 14c4-16-14-18-30-6" stroke="#3f7d35" stroke-width="7"/></g><path d="M62 78c-34 26-26 78 8 84h50c34-6 42-58 8-84z" fill="#b5482a"/><path d="M128 78c34 26 26 78-8 84h-18c30-14 38-56 14-84z" fill="#8d3019"/><path d="M58 66h74v13H58z" fill="#d06a3c"/><path d="M56 68c-2-18 12-24 20-16 6-16 30-16 36-1 12-6 24 4 20 17-4 12-12 4-16 12-5 11-13 3-17-3-7 9-17 3-21-3-8 8-20 6-22-6z" fill="#fffaf0"/><path d="M52 112q43 16 86 0" stroke="#f7d36a" stroke-width="5" fill="none"/><g fill="#fffaf0"><circle cx="75" cy="133" r="4"/><circle cx="95" cy="136" r="4"/><circle cx="115" cy="133" r="4"/></g></svg>
 </div></header>
@@ -132,46 +132,46 @@ table{width:100%;border-collapse:collapse}th,td{padding:8px 4px;text-align:end;b
 <p><a href="invite.jpg" target="_blank" rel="noopener" style="color:inherit;font-weight:600">See the invitation</a></p>
 <div id="hpBox" hidden><h2 class="sec">Questions?</h2><div class="card"><p>For any question about the collection or this page, contact:</p><div class="ppl" id="hp"></div></div></div>
 </section>
-<section id="v-sign" hidden><div class="card sign">
+<section id="v-sign" hidden><div class="card sign"><img src="hero.jpg" width="1200" height="617" alt="">
 <h2>Committee sign in</h2><p>For the people who collect the money. Only a Google account that the super admin has added can enter.</p>
 <p><button id="login" class="go">Sign in with Google</button></p><p class="err" id="eLog" role="alert"></p>
-<p><button id="toLive">Back to the live page</button></p></div>
+<p><button id="toLive">Go to the festival page</button></p></div>
 </section>
 <section id="v-collect" hidden>
-<label for="q">Find a house</label><input id="q" type="search" placeholder="Name in Tamil or English, or number" autocomplete="off">
-<div class="chips" id="streets"></div>
+<div class="find"><label for="q" class="sr">Find a house</label><input id="q" type="search" placeholder="Name in Tamil or English, or number" autocomplete="off"><button id="addHouse" class="adm">Add house</button></div>
+<div class="chips seg4" id="streets"></div>
 <div id="houses"></div>
-<p class="adm"><button id="addHouse">Add a house</button></p>
 </section>
 <section id="v-pending" hidden>
-<div class="top"><div><h2>Still to collect</h2><div class="big" id="pendAmt"></div><div class="soft" id="pendTxt"></div></div><button id="copyPend">Copy list</button></div>
-<div class="chips" id="pstreets"></div>
-<label for="pf">Show</label><select id="pf"><option value="all">All pending houses</option><option value="none">Paid nothing yet</option><option value="part">Part paid</option></select>
-<div id="pend"></div>
+<div class="top fig"><div><h2>Still to collect</h2><div class="big" id="pendAmt"></div><div class="soft" id="pendTxt"></div></div><button id="copyPend">Copy list</button></div>
+<div class="chips seg4" id="pstreets"></div>
+<label for="pf" class="sr">Show</label><select id="pf"><option value="all">All pending houses</option><option value="none">Paid nothing yet</option><option value="part">Part paid</option></select>
+<p class="soft hint">Tap a house to enter a payment.</p><div id="pend"></div>
 </section>
 <section id="v-expenses" hidden>
-<div class="top"><div><h2>Spent so far</h2><div class="big" id="spent"></div><div class="soft" id="spentTxt"></div></div><button id="addHead" class="adm">Add expense item</button></div>
+<div class="top fig"><div><h2>Spent so far</h2><div class="big" id="spent"></div><div class="soft" id="spentTxt"></div></div><button id="addHead" class="adm">Add expense item</button></div>
 <div id="heads"></div>
 </section>
 <section id="v-balance" hidden>
-<h2>Balance in hand</h2><div class="big" id="bal"></div><div id="balLines"></div>
-<p class="adm"><button id="addIncome" class="go">Add other money received</button></p>
+<div class="fig"><h2>Balance in hand</h2><div class="big" id="bal"></div><div id="balLines"></div></div>
+<p class="adm"><button id="addIncome" >Add other money received</button></p>
 <div id="incomes"></div>
-<h2>By street</h2><div id="byStreet"></div>
-<h2>Collected by</h2><p class="soft">What each person has received, to match when they hand over the money.</p><div id="byWho"></div>
+<h2>By street</h2><div class="box" id="byStreet"></div>
+<h2>Collected by</h2><p class="soft">What each person has received, to match when they hand over the money.</p><div class="box" id="byWho"></div>
 </section>
 <section id="v-more" hidden>
-<h2>Live page for the village</h2><p class="soft">Anyone with this link sees the totals, graphs and expense items, without signing in. It never shows what each house paid.</p>
-<div class="chips"><button id="cpLive">Copy live link</button><button id="seeLive">See live page</button><button id="cpCom">Copy committee sign-in link</button></div>
-<div class="sup"><h2 style="margin-top:30px">Committee access</h2><p class="soft">Only you, the super admin, can give or remove access. Admins can enter payments and expenses, remove entries and edit houses. Collectors can enter house payments and remove only their own.</p>
+<div class="acct"><p id="who"></p><button id="logout">Sign out</button></div><p class="err" id="eOut" role="alert"></p>
+<div class="sets">
+<details class="set" open><summary><span><b>Live page for the village</b><small>Copy or open the link</small></span></summary><div class="in2"><p class="soft">Anyone with this link sees the totals, graphs and expense items, without signing in. It never shows what each house paid.</p>
+<div class="chips"><button id="cpLive">Copy live link</button><button id="seeLive">See live page</button><button id="cpCom">Copy committee sign-in link</button></div></div></details>
+<details class="set sup"><summary><span><b>Committee access</b><small>Add or remove admins and collectors</small></span></summary><div class="in2"><p class="soft">Only you, the super admin, can give or remove access. Admins can enter payments and expenses, remove entries and edit houses. Collectors can enter house payments and remove only their own.</p>
 <div id="mem"></div>
-<form id="fMem" style="display:grid;gap:12px;margin-top:14px" autocomplete="off"><label>Google email<input id="mEmail" type="email" maxlength="120" required></label><label>Name shown on receipts<input id="mName" maxlength="40" required></label><label>Access<select id="mRole"><option value="admin">Admin</option><option value="collector">Collector</option></select></label><p class="err" id="eMem" role="alert"></p><button class="go" id="bMem">Give access</button></form></div>
-<div class="adm"><h2 style="margin-top:30px">Collectors on the live page</h2><p class="soft">Everyone on the internet can see this name, street and number. Ask each person first.</p><div id="tmE"></div>
-<form id="fTm" style="display:grid;gap:12px;margin-top:14px" autocomplete="off"><label>Name<input id="tName" maxlength="40" required></label><div class="two"><label>Contact number<input id="tPh" type="tel" maxlength="18" required placeholder="10-digit mobile"></label><label>Street<select id="tSt"></select></label></div><p class="err" id="eTm" role="alert"></p><button class="go" id="bTm">Show on the live page</button></form></div>
-<div class="sup"><h2 style="margin-top:30px">Name search on the live page</h2><p class="soft">Switch this on so that villagers can find their own name when they pay by UPI. Anyone can then look up a name, street and house number. It never shows amounts or phone numbers.</p><p id="fdS" style="font-weight:600"></p><p><button id="bFd"></button></p><p class="err" id="eFd" role="alert"></p></div>
-<div class="adm"><h2 style="margin-top:30px">House list</h2><p class="soft">Load the starting list once, before collection begins.</p><label>Starting list file<input id="impF" type="file" accept=".json,application/json"></label><p><button id="bImp">Load list</button></p><p class="err" id="eImp" role="alert"></p></div>
-<div style="margin-top:30px"><h2>Backup</h2><p class="soft">Download these every evening during collection. The first three open in Excel.</p><div class="chips"><button data-csv="houses">Houses</button><button data-csv="receipts">Payments</button><button data-csv="spends">Expenses</button><button id="nextY" class="adm">List for next year</button></div></div>
-<h2 style="margin-top:30px">Account</h2><p id="who"></p><p><button id="logout">Sign out</button></p><p class="err" id="eOut" role="alert"></p>
+<form id="fMem" style="display:grid;gap:12px;margin-top:14px" autocomplete="off"><label>Google email<input id="mEmail" type="email" maxlength="120" required></label><label>Name shown on receipts<input id="mName" maxlength="40" required></label><label>Access<select id="mRole"><option value="admin">Admin</option><option value="collector">Collector</option></select></label><p class="err" id="eMem" role="alert"></p><button class="go" id="bMem">Give access</button></form></div></details>
+<details class="set adm"><summary><span><b>Collectors on the live page</b><small>Names and numbers villagers can call</small></span></summary><div class="in2"><p class="soft">Everyone on the internet can see this name, street and number. Ask each person first.</p><div id="tmE"></div>
+<form id="fTm" style="display:grid;gap:12px;margin-top:14px" autocomplete="off"><label>Name<input id="tName" maxlength="40" required></label><div class="two"><label>Contact number<input id="tPh" type="tel" maxlength="18" required placeholder="10-digit mobile"></label><label>Street<select id="tSt"></select></label></div><p class="err" id="eTm" role="alert"></p><button class="go" id="bTm">Show on the live page</button></form></div></details>
+<details class="set sup"><summary><span><b>Name search on the live page</b><small>Let villagers find their own name</small></span></summary><div class="in2"><p class="soft">Switch this on so that villagers can find their own name when they pay by UPI. Anyone can then look up a name, street and house number. It never shows amounts or phone numbers.</p><p id="fdS" style="font-weight:600"></p><p><button id="bFd"></button></p><p class="err" id="eFd" role="alert"></p></div></details>
+<details class="set adm"><summary><span><b>House list</b><small>Load the starting list once</small></span></summary><div class="in2"><p class="soft">Load the starting list once, before collection begins.</p><label>Starting list file<input id="impF" type="file" accept=".json,application/json"></label><p><button id="bImp">Load list</button></p><p class="err" id="eImp" role="alert"></p></div></details>
+<details class="set"><summary><span><b>Backup</b><small>Download houses, payments and expenses</small></span></summary><div class="in2"><p class="soft">Download these every evening during collection. The first three open in Excel.</p><div class="chips"><button data-csv="houses">Houses</button><button data-csv="receipts">Payments</button><button data-csv="spends">Expenses</button><button id="nextY" class="adm">List for next year</button></div></div></details></div>
 </section>
 </main>
 <nav aria-label="Sections"><div id="tabs"></div></nav>
@@ -193,7 +193,7 @@ dialog form{display:grid;gap:12px;margin-top:14px}
 <form id="fPay" autocomplete="off">
 <div class="chips" id="quick" style="margin:0"></div>
 <label>Amount (₹)<input id="amt" inputmode="numeric" maxlength="9" required></label>
-<label id="lWa">WhatsApp number for the receipt<input id="ph" type="tel" inputmode="tel" maxlength="18" placeholder="10-digit mobile" aria-describedby="phH"></label><p class="soft" id="phH" style="margin:-8px 0 0;font-size:14px">After you save, WhatsApp opens with the receipt ready. You only press Send. Leave this empty if they have no WhatsApp.</p>
+<label id="lWa">WhatsApp number for the receipt<input id="ph" type="tel" inputmode="tel" maxlength="18" placeholder="10-digit mobile" aria-describedby="phH"></label><p class="soft" id="phH" style="margin:-6px 0 0;font-size:14px">WhatsApp opens with the receipt after you save. Leave empty if they have no WhatsApp.</p>
 <label id="lKind">Type<select id="kind"><option>Advance</option><option>Final settlement</option><option>Other expense</option></select></label>
 <div class="two"><label>Paid by<select id="mode"><option>Cash</option><option>UPI</option><option>Bank</option></select></label>
 <label>Date (blank = today)<input id="date" type="date"></label></div>
@@ -228,6 +228,63 @@ dialog form{display:grid;gap:12px;margin-top:14px}
 <div id="uPay" hidden><h2 style="font-size:20px;margin:14px 0 8px">1. Pay with any UPI app</h2><div class="upi" id="uBox"></div>
 <h2 style="font-size:20px;margin:20px 0 4px">2. Tell the committee</h2><p>After you pay, press this. WhatsApp opens with the message ready. Send it with the payment screenshot.</p><p><a class="go" id="uSend" target="_blank" rel="noopener" style="width:100%">I have paid, send message</a></p>
 <p class="soft">The committee checks the money first. It shows on the live page after they enter it.</p><p><button id="uBack">Change details</button></p></div></dialog>
+<style>
+/* Committee app: the poster's maroon, marigold and leaf green in a compact phone layout */
+:root{--mar:#6d0f1c;--gold:#ffc93c;--leaf:light-dark(#0b6321,#7fd694);--leafbg:light-dark(#e2f3e4,#173a21);--ambbg:light-dark(#ffeec2,#4a340c);--amb:light-dark(#7a4a00,#ffd98a);--page:light-dark(#f7efee,#170a0c)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body:not(.lv){background:var(--page);font-size:15px;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));--card:light-dark(#fff,#261417)}
+body:not(.lv) .in{max-width:720px;padding-inline:12px}
+body:not(.lv) header{background:var(--mar);color:#ffe9b0}
+body:not(.lv) header .in{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;padding-block:10px 12px}
+body:not(.lv) header .in>svg{display:none}
+body:not(.lv) .hbar{grid-column:2;grid-row:1;margin:0;justify-self:end}body:not(.lv) .hr{display:none}
+body:not(.lv) .ttl{grid-column:1;grid-row:1}.ttl p{font-size:13px;line-height:1.2;opacity:.85}body:not(.lv) .ttl h1{font-size:20px}
+body:not(.lv) .pill{font-size:13px;background:#ffffff1f;border-radius:99px;padding:4px 11px}body:not(.lv) .pill.on i{background:#5fe07a;border-color:#ffe9b0}
+body:not(.lv) #got{grid-column:1;font-size:32px;margin:6px 0 0;color:#fff}body:not(.lv) #gotof{grid-column:2;max-width:none;font-size:14px;align-self:end;padding-bottom:5px}
+/* The collection shown as a marigold garland that fills flower by flower */
+body:not(.lv) header .bar{grid-column:1/-1;width:100%;height:16px;margin-top:4px;border-radius:0;background:radial-gradient(circle,#ffffff2e 0 5px,#0000 5.6px) 0 50%/16px 16px repeat-x}
+body:not(.lv) header .bar i{border-radius:0;background:radial-gradient(circle,#d9480f 0 2px,#ffc93c 2.6px 6.4px,#0000 7px) 0 50%/16px 16px repeat-x}
+body.out:not(.lv) header :is(#got,#gotof,.bar){display:none}
+body:not(.lv) main{padding-block:12px}body:not(.lv) main h2{font-size:18px}body:not(.lv) section>h2:not(:first-child){margin:20px 0 6px}
+body:not(.lv) section>.soft{margin:0 0 8px;font-size:14px}.hint{margin:0 2px 6px!important}
+nav{background:var(--mar);border:0;box-shadow:0 -3px 14px #0004;padding:5px 6px calc(5px + env(safe-area-inset-bottom,0px))}nav div{max-width:720px;gap:4px}
+nav button{display:grid;justify-items:center;align-content:center;gap:1px;min-height:52px;border:0;border-radius:14px;background:none;color:#ffe9b0;font-size:13px;line-height:1.2}
+nav svg,.wa svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current=page]{background:var(--gold);color:#3a0c10}
+nav :focus-visible,header :focus-visible{outline-color:#fff}
+body:not(.lv) main button,body:not(.lv) main input,body:not(.lv) main select{min-height:44px;border-radius:12px}body:not(.lv) main input,body:not(.lv) main select{background:var(--card)}
+body:not(.lv) main button:not(.go,.row,[aria-pressed]){background:var(--card)}
+.find{display:flex;gap:8px}.find input{flex:1}.find button{flex:none}
+.seg4{display:flex;flex-wrap:nowrap;gap:4px;margin:8px 0;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.seg4:empty{display:none}.seg4 button{flex:1 1 auto;border:0;border-radius:10px!important;padding:4px 6px;background:none}.seg4 [aria-pressed=true]{background:var(--btn)}
+#houses,#pend,#heads,.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 12px;overflow:hidden}#houses:empty,#pend:empty,#heads:empty{display:none}#pf{margin-bottom:8px}
+.box{padding-block:4px}#heads{margin-top:10px}
+.row{grid-template-columns:42px minmax(0,1fr) auto;padding:7px 0;min-height:56px;border-radius:0!important;line-height:1.3}.row b{font-size:16.5px}.row small{font-size:13px}.row .r{font-size:16px}
+.row:last-child,.prow:last-child,.prow .row{border-bottom:0}
+.row .n{display:grid;place-items:center;height:34px;border-radius:10px;background:var(--track);color:var(--ink);font-size:13.5px}
+.row.full .n{background:var(--leafbg);color:var(--leaf)}.row.part .n{background:var(--ambbg);color:var(--amb)}.row.full .r small{color:var(--leaf);font-weight:600}.row.off{opacity:.6}
+.row:active{background:var(--field)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+.wa{display:grid;justify-items:center;align-content:center;min-height:46px;border-radius:12px;background:var(--leafbg);color:var(--leaf);text-decoration:none;font-size:12px;font-weight:600;line-height:1.15}.wa svg{width:20px;height:20px}
+.fig{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--gold);border-radius:16px;padding:10px 14px}.fig h2{font:600 14px/1.3 inherit;font-family:inherit!important;font-size:14px!important;color:var(--soft)}.fig .big{font-size:32px}.fig .soft{font-size:14px}.fig .line:last-child{border:0;padding-bottom:0}.fig .line{padding:6px 0}
+body:not(.lv) .bar{height:8px;margin-top:4px}.box .bar i{background:light-dark(#0b7a2a,#4fbf6b)}
+.acct{display:flex;align-items:center;gap:12px;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}.acct p{margin:0;overflow-wrap:anywhere;line-height:1.3}.acct b{font-size:17px}.acct small{display:block;color:var(--soft);font-size:13px}.acct button{flex:none}
+.sets{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.set+.set{border-top:1px solid var(--line)}.set summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 14px;list-style:none;line-height:1.3}.set summary::-webkit-details-marker{display:none}
+.set summary b{font-size:16px}.set summary small{display:block;color:var(--soft);font-weight:400;font-size:13px}.set summary::after{content:"";width:9px;height:9px;flex:none;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 5px 0}.set[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
+.set :focus-visible,.set summary:focus-visible{outline-offset:-3px}
+.in2{padding:0 14px 14px}.in2>.soft{margin:0 0 8px;font-size:14px}.in2 .chips{margin:0}.in2 label{font-size:14px}
+.sign{padding:0!important;overflow:hidden;max-width:420px!important}.sign img{display:block;width:100%;height:auto}.sign>:not(img){margin-inline:16px}.sign h2{margin-top:14px;font-size:22px!important}.sign>p:last-child{margin-bottom:16px}.sign button{width:100%}
+dialog{padding:0 14px 18px;border-radius:22px 22px 0 0}dialog>.top{position:sticky;top:0;z-index:2;background:var(--bg);margin-inline:-14px;padding:20px 14px 6px}
+dialog>.top::before{content:"";position:absolute;top:8px;left:50%;width:42px;height:4px;margin-left:-21px;border-radius:9px;background:var(--line)}dialog h2{font-size:21px}
+dialog>.top button{min-height:44px;border-radius:99px}dialog form{gap:10px;margin-top:10px}
+.sum{padding:8px 12px;margin-top:8px;font-size:14px;border-radius:14px}.sum b{font-size:18px;line-height:1.25}
+#quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:3px;margin:-3px!important}#quick button{flex:none;min-height:44px}
+#amt{min-height:54px}#fPay #bPay{position:sticky;bottom:-6px;min-height:52px;font-size:17px;box-shadow:0 8px 0 8px var(--bg);border-radius:14px;z-index:1}
+.ent{padding:8px 0}
+@media(min-width:640px){dialog{border-radius:22px}dialog>.top::before{display:none}}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:up .22s cubic-bezier(.2,.8,.3,1)}@keyframes up{from{transform:translateY(28px);opacity:.4}}header .bar i{transition:width .5s}}
+</style>
 <script src="lang.js"></script><script src="config.js"></script><script src="lib/qrcode.js"></script><script src="lib/firebase-app-compat.js"></script><script src="lib/firebase-auth-compat.js"></script><script src="lib/firebase-firestore-compat.js"></script>
 <script>{
 const C=window.PONGAL||{},$=i=>document.getElementById(i),YEAR=+C.year||2027,VIL=C.village||'',ST={P:'Periya',S:'South',N:'North',K:'Katraja'};
@@ -242,6 +299,7 @@ const LA={g:'k',c:'k',q:'k',d:'t',b:'p',f:'p',j:'s',w:'v',z:'l'};
 const skel=s=>[...s.toLowerCase().replace(/ch|sh/g,'s').replace(/x/g,'ks')].map(c=>TA[c]??LA[c]??(/[a-z]/.test(c)&&!/[aeiouh]/.test(c)?c:/\s/.test(c)?' ':'')).join('').replace(/([a-z])\1+/g,'$1');
 const D={base:{},houses:{},phones:{},receipts:{},heads:{},spends:{},income:{}};
 let db=null,fs=null,me=null,PUB=null,M={},offline=true,lastPub='',synced=false,tab='live',sup=false,pubLive=false,st='P',pst='all',ctx=null,pend=null,voiding=null,H=[],E=[],ready=false;
+const TI={collect:'<path d="M4 11l8-7 8 7v9H4zM12 11v6M9 14h6"/>',pending:'<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/>',expenses:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',balance:'<path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4zM4 7l11-3v3M16 13.5h1"/>',more:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
 const TABS={collect:'Collect',pending:'Pending',expenses:'Expenses',balance:'Balance',more:'More'};
 const live=c=>Object.entries(D[c]).map(([id,d])=>({id,...d})).sort((a,b)=>num(a.at)-num(b.at));
 const sum=(a,f)=>a.reduce((t,x)=>t+num(f(x)),0);
@@ -261,7 +319,7 @@ function draw(){
  if(!me){dLive();return}
  build();const t=tot(),pc=t.fix?t.got/t.fix*100:0;
  $('got').textContent=rs(t.got);$('gotof').textContent=ready?`of ${rs(t.fix)}, ${Math.round(pc)}%`:'Loading';$('gotbar').style.width=Math.min(100,pc)+'%';
- $('tabs').innerHTML=Object.entries(TABS).map(([k,n])=>`<button data-tab="${k}" ${k===tab?'aria-current="page"':''}>${n}</button>`).join('');
+ $('tabs').innerHTML=Object.entries(TABS).map(([k,n])=>`<button data-tab="${k}" ${k===tab?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${TI[k]}</svg><span>${n}</span></button>`).join('');
  for(const k of ['live',...Object.keys(TABS)])$('v-'+k).hidden=k!==tab;$('v-sign').hidden=true;$('toSign').hidden=true;document.body.classList.toggle('lv',tab==='live');scr();pill(navigator.onLine&&synced);
  ({collect:dCollect,pending:dPend,expenses:dExp,balance:dBal,more:dMore,live:dLive})[tab]();if($('dPay').open)dSheet();
 }
@@ -372,23 +430,23 @@ $('uBack').onclick=()=>{$('fUpi').hidden=false;$('uPay').hidden=true};
 /* Language */
 const lngBtn=()=>{$('lng').textContent=LANG.now==='ta'?'English':'தமிழ்';$('lng').lang=LANG.now==='ta'?'en':'ta'};
 $('lng').onclick=()=>{LANG.set(LANG.now==='ta'?'en':'ta');lngBtn();draw()};
-function dMore(){dTeam();dFind();
- $('who').textContent=`${me.name}, ${me.email} (${sup?'Super admin':me.role==='admin'?'Admin':'Collector'})`;
+function dMore(){dTeam();dFind();if(!ready)$('impF').closest('details').open=true;
+ $('who').innerHTML=`<b>${esc(me.name)}</b><small>${sup?'Super admin':me.role==='admin'?'Admin':'Collector'}, ${esc(me.email)}</small>`;
  $('mem').innerHTML=Object.entries(M).map(([e,m])=>`<div class="line"><span style="overflow-wrap:anywhere"><b>${esc(m.name)}</b> <small class="soft">${e===me.email?'Super admin':m.role==='admin'?'Admin':'Collector'}<br>${esc(e)}</small></span>${e===me.email?'<span class="soft">You</span>':`<button data-rm="${esc(e)}">Remove</button>`}</div>`).join('');
 }
 function dCollect(){
  const q=$('q').value.trim(),k=skel(q).trim();chips('streets',q?'':st);
  const L=H.filter(h=>q?(/^[psnk]?\s*-?\d+$/i.test(q)?(h.id.toLowerCase()===q.toLowerCase().replace(/[\s-]/g,'')||String(h.no)===q):String(h.name).toLowerCase().includes(q.toLowerCase())||(k&&h.k.split(' ').concat(h.k).some(w=>w.startsWith(k)))):h.st===st);
- $('houses').innerHTML=L.map(h=>`<button class="row" data-house="${esc(h.id)}"><span class="n">${esc(h.id)}</span><span><b>${esc(h.name)}</b><small>${q?ST[h.st]+' street. ':''}${h.off?'Not collecting this year':h.fixed?'Fixed '+rs(h.fixed):'Amount not fixed'}</small></span><span class="r">${h.paid?rs(h.paid):''}<small class="${h.due?'red':''}">${h.off?'':h.due?rs(h.due)+' due':h.paid?'Paid':''}</small></span></button>`).join('')||(ready?'<p class="soft">No house matches. Try fewer letters, or the house number.</p>':'');
+ $('houses').innerHTML=L.map(h=>`<button class="row ${h.off?'off':!h.due&&h.paid?'full':h.paid?'part':''}" data-house="${esc(h.id)}"><span class="n">${esc(h.id)}</span><span><b>${esc(h.name)}</b><small>${q?ST[h.st]+' street. ':''}${h.off?'Not collecting this year':h.fixed?'Fixed '+rs(h.fixed):'Amount not fixed'}</small></span><span class="r">${h.paid?rs(h.paid):''}<small class="${h.due?'red':''}">${h.off?'':h.due?rs(h.due)+' due':h.paid?'Paid':''}</small></span></button>`).join('')||(ready?'<p class="soft">No house matches. Try fewer letters, or the house number.</p>':'');
 }
 const pendList=()=>H.filter(h=>h.due>0&&(pst==='all'||h.st===pst)&&($('pf').value==='all'||($('pf').value==='none')===(h.paid===0)));
 function dPend(){
  chips('pstreets',pst,1);const L=pendList();$('pendAmt').textContent=rs(sum(L,h=>h.due));$('pendTxt').textContent=L.length+(L.length===1?' house':' houses');
- $('pend').innerHTML=L.map(h=>`<div class="row"><span class="n">${esc(h.id)}</span><span><b>${esc(h.name)}</b><small>${ST[h.st]} street. Paid ${rs(h.paid)} of ${rs(h.fixed)}</small></span><span class="r red">${rs(h.due)}</span><span></span><span class="chips" style="grid-column:2/4;margin:0"><button data-house="${esc(h.id)}">Enter payment</button><a class="go" target="_blank" rel="noopener" href="${esc(wa(h,remind(h)))}">Remind on WhatsApp</a></span></div>`).join('')||'<p class="soft">Nothing pending here.</p>';
+ $('pend').innerHTML=L.map(h=>`<div class="prow"><button class="row ${h.paid?'part':''}" data-house="${esc(h.id)}"><span class="n">${esc(h.id)}</span><span><b>${esc(h.name)}</b><small>${pst==='all'?ST[h.st]+' street, paid ':'Paid '}${rs(h.paid)}</small></span><span class="r red">${rs(h.due)}</span></button><a class="wa" target="_blank" rel="noopener" aria-label="Remind ${esc(h.name)} on WhatsApp" href="${esc(wa(h,remind(h)))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z"/><path d="M9 9c0 3.5 2.5 6 6 6l1-1.8-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg><span>Remind</span></a></div>`).join('')||'<p class="soft">Nothing pending here.</p>';
 }
 function dExp(){
  const t=tot();$('spent').textContent=rs(t.out);$('spentTxt').textContent='2026 total was '+rs(sum(E,x=>x.last));
- $('heads').innerHTML=E.map(x=>`<button class="row" data-head="${esc(x.id)}"><span class="n">${esc(x.no??'')}</span><span><b>${esc(x.name)}</b><small>${x.last?'2026: '+rs(x.last):'No 2026 amount'}${x.fixed?'. Agreed '+rs(x.fixed):''}</small></span><span class="r">${x.paid?rs(x.paid):''}<small class="red">${x.fixed>x.paid?rs(x.fixed-x.paid)+' to pay':''}</small></span></button>`).join('');
+ $('heads').innerHTML=E.map(x=>`<button class="row ${x.paid&&x.paid>=x.fixed?'full':x.paid?'part':''}" data-head="${esc(x.id)}"><span class="n">${esc(x.no??'')}</span><span><b>${esc(x.name)}</b><small>${x.last?'2026: '+rs(x.last):'No 2026 amount'}${x.fixed?'. Agreed '+rs(x.fixed):''}</small></span><span class="r">${x.paid?rs(x.paid):''}<small class="red">${x.fixed>x.paid?rs(x.fixed-x.paid)+' to pay':''}</small></span></button>`).join('');
 }
 function dBal(){
  const t=tot();$('bal').textContent=rs(t.got+t.inc-t.out);
@@ -532,10 +590,12 @@ $('bImp').onclick=async()=>{const f=$('impF').files[0],er=$('eImp');er.textConte
  let o;try{o=JSON.parse(await f.text())}catch{er.textContent='This is not a list file.';return}
  const ok=['P','S','N','K','heads'].every(k=>Array.isArray(o[k]?.items)&&o[k].items.every(x=>Number.isInteger(x.no)&&typeof x.name==='string'));if(!ok){er.textContent='This is not a list file.';return}
  if(await save('bImp','eImp',()=>{const w=fs.batch();for(const k of ['P','S','N','K','heads'])w.set(fs.doc(`y/${YEAR}/base/${k}`),{items:o[k].items});return w.commit()})){tab='collect';draw()}};
-$('login').onclick=async()=>{$('eLog').textContent='';try{await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){$('eLog').textContent=/popup-closed|cancelled/.test(e.code)?'':/unauthorized-domain/.test(e.code)?'This website address is not allowed in Firebase yet. See step 5 of the setup guide.':/popup-blocked|operation-not-supported/.test(e.code)?'Sign in is blocked here. Open the link in Chrome or Safari.':/network-request-failed|internal-error/.test(e.code)?'Google sign in could not load. Turn off any ad blocker for this page, check the internet and try again. ('+e.code+')':'Sign in did not work. Try again. ('+(e.code||'unknown error')+')'}};
+$('login').onclick=async()=>{$('eLog').textContent='';try{await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider().setCustomParameters({prompt:'select_account'}))}catch(e){$('eLog').textContent=/popup-closed|cancelled/.test(e.code)?'':/unauthorized-domain/.test(e.code)?'This website address is not allowed in Firebase yet. See step 5 of the setup guide.':/popup-blocked|operation-not-supported/.test(e.code)?'Sign in is blocked here. Open the link in Chrome or Safari.':/network-request-failed|internal-error/.test(e.code)?'Google sign in could not load. Turn off any ad blocker for this page, check the internet and try again. ('+e.code+')':'Sign in did not work. Try again. ('+(e.code||'unknown error')+')'}};
 const WAIT={};const waiting=()=>Object.values(WAIT).reduce((a,b)=>a+b,0);
 $('logout').onclick=async()=>{if(waiting()){$('eOut').textContent=waiting()+' entries are not uploaded yet. Connect to the internet first.';return}
- stop();me=null;await firebase.auth().signOut();try{await fs.terminate();await fs.clearPersistence()}catch{}location.hash='';location.reload()};
+ const home=location.href.split('#')[0];stop();me=null;history.replaceState(null,'',home);document.body.className='out';document.querySelectorAll('dialog[open]').forEach(d=>d.close());draw();scrollTo(0,0);try{await firebase.auth().signOut();await Promise.race([(async()=>{await fs.terminate();await fs.clearPersistence()})(),new Promise(r=>setTimeout(r,3000))])}catch{}location.replace(home)};
+/* Access was removed: leave the committee pages */
+const gone=()=>{history.replaceState(null,'',location.href.split('#')[0]);location.reload()};
 let subs=[];const stop=()=>{subs.forEach(f=>f());subs=[]};
 async function enter(u){
  const email=(u.email||'').toLowerCase(),ref=fs.doc('members/'+email);let m;
@@ -546,7 +606,7 @@ async function enter(u){
  me={email,...m};document.body.classList.remove('out');document.body.classList.toggle('admin',m.role==='admin');tab='collect';hash();draw();say('Opening the register…');
  const slow=setTimeout(()=>say('The register is slow to open. Check your internet.'),10000),seen=new Set();
  const lost=()=>{clearTimeout(slow);say('The connection to the register stopped. Close the page and open it again.')};
- subs.push(ref.onSnapshot(x=>{if(x.exists){const n=x.data();if(n.role!==me.role||n.name!==me.name){me={email,...n};document.body.classList.toggle('admin',n.role==='admin');draw()}}else if(!x.metadata.fromCache)location.reload()},()=>location.reload()));
+ subs.push(ref.onSnapshot(x=>{if(x.exists){const n=x.data();if(n.role!==me.role||n.name!==me.name){me={email,...n};document.body.classList.toggle('admin',n.role==='admin');draw()}}else if(!x.metadata.fromCache)gone()},()=>gone()));
  if(m.role==='admin')subs.push(fs.collection('members').onSnapshot({includeMetadataChanges:true},q=>{/* the database rules let only the super admin read this list */
   if(q.metadata.fromCache&&!sup)return;sup=true;document.body.classList.add('super');M={};q.forEach(x=>M[x.id]=x.data());if(tab==='more')dMore()},()=>{}));
  if(m.role==='admin')subs.push(fs.doc('site/find').onSnapshot(x=>{SF=x.data()||{on:false,sig:''};if(tab==='more')dFind()},()=>{}));
