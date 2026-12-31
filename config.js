@@ -3,6 +3,7 @@
 window.PONGAL = {
   year: 2027,
   village: "R. Nayampadi",
+  moved: { from: "hariharanapr20.github.io", to: "https://nayampadi.web.app/" },
   firebase: {
     apiKey: "AIzaSyBiezdrvX9bRsjPRBpquFvm_GicZSfQI4w",
     authDomain: "nayambadi-pongal-2027.firebaseapp.com",

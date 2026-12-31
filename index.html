@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Pongal festival fund</title>
 <meta name="description" content="Live collection and expenses of the village Pongal festival fund.">
-<meta property="og:title" content="Pongal festival, live collection"><meta property="og:description" content="See the festival collection and expenses live."><meta property="og:type" content="website"><meta property="og:url" content="https://hariharanapr20.github.io/pongal/"><meta property="og:image" content="https://hariharanapr20.github.io/pongal/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:title" content="Pongal festival, live collection"><meta property="og:description" content="See the festival collection and expenses live."><meta property="og:type" content="website"><meta property="og:url" content="https://nayampadi.web.app/"><meta property="og:image" content="https://nayampadi.web.app/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="theme-color" content="#f7b90f"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@700&family=Mukta+Malar:wght@400;600;700&display=swap">
@@ -450,10 +450,12 @@ async function enter(u){
  const fresh={};
  for(const c of Object.keys(D))subs.push(db.collection(c).onSnapshot({includeMetadataChanges:true},q=>{
   D[c]={};WAIT[c]=0;q.forEach(x=>{D[c][x.id]=x.data();if(x.metadata.hasPendingWrites)WAIT[c]++;if(doneMsg&&c===doneMsg.c&&x.id===doneMsg.id)upMsg(x.metadata.hasPendingWrites)});seen.add(c);fresh[c]=!q.metadata.fromCache&&!q.metadata.hasPendingWrites;
-  ready=!!D.base.P;synced=Object.keys(D).every(k=>fresh[k]);draw();
+  ready=!!D.base.P;synced=Object.keys(D).every(k=>fresh[k]);draw();if(synced)move();
   if(seen.size===Object.keys(D).length){clearTimeout(slow);const n=waiting();say(n?`${n} ${n===1?'entry is':'entries are'} NOT UPLOADED yet. Close other tabs of this site and keep this one open with the internet on.`:ready?'':me.role==='admin'?'No house list yet. Go to More and load the starting list.':'The house list is not loaded yet. Ask an admin.');pushPub()}
  },lost));
 }
+/* The site has a new address. Leave the old one only when nothing is waiting to upload, because waiting entries stay with the old address. */
+const move=()=>{const m=C.moved;if(m&&location.hostname===m.from&&navigator.onLine&&!waiting()&&!document.querySelector('dialog[open]'))location.replace(m.to+location.hash)};
 function boot(){
  $('ttl').textContent='Pongal festival '+YEAR;$('vil').textContent=VIL;document.title='Pongal festival '+YEAR;document.body.classList.add('out');draw();
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -463,7 +465,7 @@ function boot(){
  db={collection:c=>fs.collection(`y/${YEAR}/${c}`),doc:p=>fs.doc(`y/${YEAR}/${p}`)};
  const slow=setTimeout(()=>say('The live figures are slow to open. Check your internet.'),10000);
  fs.doc('public/'+YEAR).onSnapshot({includeMetadataChanges:true},x=>{clearTimeout(slow);pubLive=!x.metadata.fromCache;if(!me)say('');PUB=x.exists?x.data():null;if(PUB)lastPub=plain(PUB);if(!me)dLive();else pushPub()},()=>{clearTimeout(slow);if(!me)say('The live figures cannot be opened now. Try again later.')});
- firebase.auth().onAuthStateChanged(u=>{if(u&&!me)enter(u)});
+ firebase.auth().onAuthStateChanged(u=>{if(u&&!me)enter(u);else if(!u)move()});
 }
 boot();
 }</script></body></html>
