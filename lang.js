@@ -1,6 +1,8 @@
-/* Tamil and English. The page is written in English; this file changes what is shown. Tamil is the first choice. */
+/* Tamil and English. The page is written in English; this file changes what is shown. Tamil is the first choice.
+   Committee screens are always in English. Receipts and reminders made there are always in Tamil, because villagers read them. */
 {
 let lang='ta';try{lang=localStorage.getItem('pongal-lang')||'ta'}catch{}
+let work=location.hash==='#committee';const ui=()=>work?'en':lang,now=()=>work?'ta':lang,on=n=>ui()==='ta'&&!(n.nodeType===1?n:n.parentElement)?.closest('nav');
 const X={
 'Live':'நேரலை','Connecting':'இணைக்கிறது','No internet':'இணையம் இல்லை','Loading':'ஏற்றுகிறது','Committee sign in':'குழு உள்நுழைவு','Opening the register…':'பதிவேடு திறக்கிறது…',
 'R. Nayampadi':'ஆர். நயம்பாடி','Periya':'பெரிய','South':'தெற்கு','North':'வடக்கு','Katraja':'கட்ராஜா','All':'அனைத்தும்','All streets':'அனைத்து தெருக்கள்','all streets':'அனைத்து தெருக்கள்',
@@ -38,15 +40,15 @@ R('Send receipt to (.+)',a=>`${a}-க்கு ரசீது அனுப்�
 R('(.+) \\((Super admin|Admin|Collector)\\)',(a,b)=>`${a} (${X[b]})`),R('(\\S+@\\S+) is not on the committee list.+',a=>`${a} குழுப் பட்டியலில் இல்லை. தலைமை நிர்வாகியிடம் சேர்க்கச் சொல்லுங்கள்.`),R('Google sign in could not load\\..+\\((.+)\\)',a=>`Google உள்நுழைவு ஏற்றவில்லை. விளம்பரத் தடுப்பானை நிறுத்தி, இணையத்தைச் சரிபார்த்து முயலுங்கள். (${a})`),R('Sign in did not work\\. Try again\\. \\((.+)\\)',a=>`உள்நுழைய முடியவில்லை. மீண்டும் முயலுங்கள். (${a})`),R('(\\d+) entries are not uploaded yet\\. Connect to the internet first\\.',a=>`${a} பதிவுகள் பதிவேறவில்லை. முதலில் இணையத்தில் இணையுங்கள்.`),R('An entry made earlier was refused and removed: (.+)',a=>`முன்பு செய்த பதிவு மறுக்கப்பட்டு நீக்கப்பட்டது: ${tr(a)}`)
 ];
 const BACK={};for(const k in X)BACK[X[k]]??=k;
-function tr(s){if(lang!=='ta')return s;const t=String(s),k=t.trim().replace(/\s+/g,' ');if(!k)return s;let v=Object.hasOwn(X,k)?X[k]:null;if(v==null&&/[A-Za-z]/.test(k))for(const[re,f]of P){const m=k.match(re);if(m){v=f(...m.slice(1));break}}return v==null?s:t.match(/^\s*/)[0]+v+t.match(/\s*$/)[0]}
+function tr(s){if(now()!=='ta')return s;const t=String(s),k=t.trim().replace(/\s+/g,' ');if(!k)return s;let v=Object.hasOwn(X,k)?X[k]:null;if(v==null&&/[A-Za-z]/.test(k))for(const[re,f]of P){const m=k.match(re);if(m){v=f(...m.slice(1));break}}return v==null?s:t.match(/^\s*/)[0]+v+t.match(/\s*$/)[0]}
 /* Every text on the page passes here once, before it is painted. Names and typed text are not in the lists, so they stay as they are. */
 const seen=new WeakMap(),AT=['placeholder','aria-label'];
-const text=n=>{const o=seen.get(n);let en;if(o&&(n.data===o.ta||n.data===o.en))en=o.en;else{en=n.data;const k=en.trim();if(/[஀-௿]/.test(k)&&BACK[k])en=BACK[k]}const ta=lang==='ta'?tr(en):o?.ta??en,w=lang==='ta'?ta:en;seen.set(n,{en,ta});if(n.data!==w)n.data=w};
-const attr=e=>{for(const a of AT){const v=e.getAttribute(a);if(v==null)continue;const k='en_'+a;if(e[k]==null||(v!==e[k]&&v!==e[k+'t']))e[k]=v;const w=e[k+'t']=tr(e[k]);if(v!==w)e.setAttribute(a,w)}};
+const text=n=>{const o=seen.get(n);let en;if(o&&(n.data===o.ta||n.data===o.en))en=o.en;else{en=n.data;const k=en.trim();if(/[஀-௿]/.test(k)&&BACK[k])en=BACK[k]}const T=on(n),ta=T?tr(en):o?.ta??en,w=T?ta:en;seen.set(n,{en,ta});if(n.data!==w)n.data=w};
+const attr=e=>{for(const a of AT){const v=e.getAttribute(a);if(v==null)continue;const k='en_'+a;if(e[k]==null||(v!==e[k]&&v!==e[k+'t']))e[k]=v;const w=e[k+'t']=on(e)?tr(e[k]):e[k];if(v!==w)e.setAttribute(a,w)}};
 const walk=r=>{if(r.nodeType===3){if(!/^(SCRIPT|STYLE)$/.test(r.parentNode?.nodeName))text(r);return}if(r.nodeType!==1||/^(SCRIPT|STYLE)$/.test(r.nodeName))return;attr(r);for(const c of r.childNodes)walk(c)};
 document.querySelectorAll('option:not([value])').forEach(o=>o.setAttribute('value',o.text));
 const ob=new MutationObserver(L=>{for(const m of L){if(m.type==='characterData')walk(m.target);else m.addedNodes.forEach(walk)}});
-const go=()=>{document.documentElement.lang=lang;walk(document.body)};
+const go=()=>{document.documentElement.lang=ui();walk(document.body)};
 ob.observe(document.body,{subtree:true,childList:true,characterData:true});go();document.documentElement.classList.remove('wait');
-window.LANG={get now(){return lang},tr,set(l){lang=l;try{localStorage.setItem('pongal-lang',l)}catch{}go()}};
+window.LANG={get now(){return now()},get ui(){return ui()},tr,work(v){if(v!==work){work=v;go()}},set(l){lang=l;try{localStorage.setItem('pongal-lang',l)}catch{}go()}};
 }

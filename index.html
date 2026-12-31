@@ -50,7 +50,7 @@ body.lv header{background:#6d0f1c;color:#ffe9b0}body.lv header .in{padding-block
 .tn h1.en{font-family:"Baloo Thambi 2",sans-serif;font-weight:700;font-size:clamp(22px,6vw,40px);line-height:1.2;-webkit-text-stroke:0}
 .plq{display:inline-block;margin:14px 0 0;padding:.42em 1em .38em;border-radius:14px;border:2px solid #d9a93a;outline:4px solid #7d0c14;background:linear-gradient(#8d0d14,#5c0509);color:#fff000;font:400 clamp(20px,5.7vw,36px)/1.3 Kadampari,"Baloo Thambi 2",sans-serif}.plq.en{font-family:"Baloo Thambi 2",sans-serif;font-weight:700;color:#ffe14d}
 .cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}.cta button,.cta a{flex:0 1 auto;min-height:50px;font-size:17px;padding-inline:20px;border-radius:99px;background:#fff;color:#3a0c10;border:1.5px solid #d9a93a;display:inline-flex;align-items:center;justify-content:center;font-weight:600;text-decoration:none}.cta svg,#pnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;flex:none}.cta button{gap:8px}
-#pnav{display:none}body.lv.out #pnav{position:fixed;inset:auto 0 0;z-index:6;display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px));background:#6d0f1c;box-shadow:0 -3px 14px #0004}#pnav button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:56px;padding:4px 2px;border:0;border-radius:12px;background:none;color:#ffe9b0;font-size:13px;line-height:1.2}#pnav .go{background:#ffd34d;color:#3a0c10}
+body:not(.lv) #lng{display:none}#pnav{display:none}body.lv.out #pnav{position:fixed;inset:auto 0 0;z-index:6;display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px));background:#6d0f1c;box-shadow:0 -3px 14px #0004}#pnav button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:56px;padding:4px 2px;border:0;border-radius:12px;background:none;color:#ffe9b0;font-size:13px;line-height:1.2}#pnav .go{background:#ffd34d;color:#3a0c10}
 body.lv #lng{background:#ffe9b0;color:#3a0c10}#hero .cta{display:none}
 #ev,#acc,#hpBox{scroll-margin-top:10px}.evs{padding:0 12px 16px}
 @media(min-width:900px){body.lv.out #pnav{display:none}body.lv.out{padding-bottom:24px}#hero .cta{display:flex;margin-top:16px}#hero .w{max-width:1320px!important;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:center;column-gap:20px;padding:12px 16px 0}#hero img{border-radius:14px}#hero .evs{grid-column:1/-1;padding:14px 0 16px}#hero .tn{padding:0}#hero .tn h1{font-size:clamp(26px,2.9vw,40px)}#hero .tn h1.en{font-size:clamp(22px,2.3vw,31px)}#hero .plq{font-size:clamp(20px,2.1vw,29px);margin-top:10px}#hero .pl{margin-top:0}}
@@ -262,13 +262,13 @@ function draw(){
  build();const t=tot(),pc=t.fix?t.got/t.fix*100:0;
  $('got').textContent=rs(t.got);$('gotof').textContent=ready?`of ${rs(t.fix)}, ${Math.round(pc)}%`:'Loading';$('gotbar').style.width=Math.min(100,pc)+'%';
  $('tabs').innerHTML=Object.entries(TABS).map(([k,n])=>`<button data-tab="${k}" ${k===tab?'aria-current="page"':''}>${n}</button>`).join('');
- for(const k of ['live',...Object.keys(TABS)])$('v-'+k).hidden=k!==tab;$('v-sign').hidden=true;$('toSign').hidden=true;document.body.classList.toggle('lv',tab==='live');pill(navigator.onLine&&synced);
+ for(const k of ['live',...Object.keys(TABS)])$('v-'+k).hidden=k!==tab;$('v-sign').hidden=true;$('toSign').hidden=true;document.body.classList.toggle('lv',tab==='live');scr();pill(navigator.onLine&&synced);
  ({collect:dCollect,pending:dPend,expenses:dExp,balance:dBal,more:dMore,live:dLive})[tab]();if($('dPay').open)dSheet();
 }
 const LST=(k,a,b)=>{const p=b?a/b*100:0;return `<div style="padding:9px 0"><div class="top"><b>${esc(ST[k])}</b><span>${rs(a)} of ${rs(b)}, ${Math.round(p)}%</span></div><div class="bar"><i style="width:${Math.min(100,p)}%"></i></div></div>`};
 /* Live page */
 const pill=on=>{const w=me?waiting():0;if(w){$('pill').classList.remove('on');$('pillT').textContent=w+' not uploaded';return}$('pill').classList.toggle('on',!!on);$('pillT').textContent=on?'Live':navigator.onLine?'Connecting':'No internet'};
-const LC=()=>LANG.now==='ta'?'ta-IN':'en-IN',tr=s=>LANG.tr(s),dm=d=>new Date(d+'T00:00').toLocaleDateString(LC(),{day:'numeric',month:'short'}),next=(d,n)=>{const x=new Date(d+'T00:00');x.setDate(x.getDate()+n);return iso(x)};
+const scr=()=>{LANG.work(!document.body.classList.contains('lv'));document.title=LANG.ui==='ta'?tr('Pongal festival '+YEAR)+', '+tr(VIL):'Pongal festival '+YEAR+', '+VIL},LC=()=>LANG.ui==='ta'?'ta-IN':'en-IN',tr=s=>LANG.tr(s),dm=d=>new Date(d+'T00:00').toLocaleDateString(LC(),{day:'numeric',month:'short'}),next=(d,n)=>{const x=new Date(d+'T00:00');x.setDate(x.getDate()+n);return iso(x)};
 const key=(c,n,v)=>`<span><i style="background:var(--${c})"></i>${n} ${v==null?'':`<b>${v}</b>`}</span>`;
 function ticks(m){const e=10**Math.floor(Math.log10(m/3||1)),s=[1,2,2.5,5,10].map(x=>x*e).find(x=>m/x<=4)||m,o=[];for(let v=0;;v+=s){o.push(v);if(v>=m)return o}}
 /* One plot for lines or columns. rows: [{d, v:[…]}], cols: colour of each series */
@@ -291,11 +291,11 @@ const hbar=(n,v,txt,max,c,tr)=>`<div class="hb"><div class="top"><span style="ov
 let drawn='';
 function dLive(){
  const p=me&&ready?summary():PUB;
- if(!me){const sg=location.hash==='#committee';for(const k in TABS)$('v-'+k).hidden=true;$('v-live').hidden=sg;$('v-sign').hidden=!sg;$('toSign').hidden=sg;document.body.classList.toggle('lv',!sg);pill(pubLive)}
+ if(!me){const sg=location.hash==='#committee';for(const k in TABS)$('v-'+k).hidden=true;$('v-live').hidden=sg;$('v-sign').hidden=!sg;$('toSign').hidden=sg;document.body.classList.toggle('lv',!sg);scr();pill(pubLive)}
  $('dash').hidden=!p;$('lNone').hidden=!!p;
  if(!p){$('lAt').textContent='';$('gotof').textContent='Collection has not started';return}
  const pc=p.fix?p.got/p.fix*100:0;$('got').textContent=rs(p.got);$('gotof').textContent=`of ${rs(p.fix)} from houses, ${Math.round(pc)}%`;$('gotbar').style.width=Math.min(100,pc)+'%';
- $('lAt').textContent=p.at?'Updated '+new Date(num(p.at)).toLocaleString(LC(),{dateStyle:'medium',timeStyle:'short',...(LANG.now==='ta'?{hourCycle:'h23'}:{})}):'';
+ $('lAt').textContent=p.at?'Updated '+new Date(num(p.at)).toLocaleString(LC(),{dateStyle:'medium',timeStyle:'short',...(LANG.ui==='ta'?{hourCycle:'h23'}:{})}):'';
  if($('v-live').hidden)return;const sig=plain(p)+$('cTime').clientWidth+LANG.now;if(sig===drawn)return;drawn=sig;
  const rec=num(p.got)+num(p.inc),hs=p.hs||{},f=num(hs.f),h=num(hs.p),n=num(hs.n),all=f+h+n,md=p.md||{};
  $('lGot').textContent=rs(p.got);$('lOf').textContent=$('gotof').textContent;$('lBar').style.width=Math.min(100,pc)+'%';$('lOut').textContent=rs(p.out);
@@ -371,7 +371,7 @@ $('fUpi').onsubmit=async e=>{e.preventDefault();const er=(t,i)=>{$('eUpi').textC
 $('uBack').onclick=()=>{$('fUpi').hidden=false;$('uPay').hidden=true};
 /* Language */
 const lngBtn=()=>{$('lng').textContent=LANG.now==='ta'?'English':'தமிழ்';$('lng').lang=LANG.now==='ta'?'en':'ta'};
-$('lng').onclick=()=>{LANG.set(LANG.now==='ta'?'en':'ta');lngBtn();document.title=tr('Pongal festival '+YEAR)+', '+tr(VIL);draw()};
+$('lng').onclick=()=>{LANG.set(LANG.now==='ta'?'en':'ta');lngBtn();draw()};
 function dMore(){dTeam();dFind();
  $('who').textContent=`${me.name}, ${me.email} (${sup?'Super admin':me.role==='admin'?'Admin':'Collector'})`;
  $('mem').innerHTML=Object.entries(M).map(([e,m])=>`<div class="line"><span style="overflow-wrap:anywhere"><b>${esc(m.name)}</b> <small class="soft">${e===me.email?'Super admin':m.role==='admin'?'Admin':'Collector'}<br>${esc(e)}</small></span>${e===me.email?'<span class="soft">You</span>':`<button data-rm="${esc(e)}">Remove</button>`}</div>`).join('');
@@ -560,7 +560,7 @@ async function enter(u){
 /* The site has a new address. Leave the old one only when nothing is waiting to upload, because waiting entries stay with the old address. */
 const move=()=>{const m=C.moved;if(m&&location.hostname===m.from&&navigator.onLine&&!waiting()&&!document.querySelector('dialog[open]'))location.replace(m.to+location.hash)};
 function boot(){
- $('ttl').textContent='Pongal festival '+YEAR;$('vil').textContent=VIL;document.title=tr('Pongal festival '+YEAR)+', '+tr(VIL);lngBtn();dTeam();document.body.classList.add('out');draw();
+ $('ttl').textContent='Pongal festival '+YEAR;$('vil').textContent=VIL;lngBtn();dTeam();document.body.classList.add('out');draw();
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
  if(!C.firebase?.apiKey||!window.firebase){say('Setup is not finished: fill in config.js with your Firebase details.');$('login').disabled=true;return}
  firebase.initializeApp(C.firebase);fs=firebase.firestore();let lp='';try{lp=localStorage.getItem('pongal-lp')}catch{}
