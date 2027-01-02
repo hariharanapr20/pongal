@@ -200,6 +200,9 @@ body.lv #hero .cta{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-
 .ppb:has(>div:not([hidden])~div:not([hidden])) #hpBox{margin-top:-6px}
 @media(max-width:340px){.svs button{grid-column:span 3!important}.svs button:last-child{grid-column:span 6!important}.ah{flex-wrap:wrap}}
 @media(min-width:900px){.lp2{display:grid;gap:12px}.lt{display:none}.lps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px;align-items:start}#v-live .tiles b{font-size:25px}.ppb{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.svs button,.svs button:nth-child(n+4){font-size:15px}.svs small{font-size:13px}body.lv main{max-width:1180px}}
+
+.xt{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}.xt table{font-size:14.5px;font-variant-numeric:tabular-nums}.xt th{background:#7d0f1c;color:#ffe9b0;font-size:13px;line-height:1.2;padding:9px 7px;border:0}.xt td{padding:0 7px;white-space:nowrap}.xt td:first-child{padding:0;white-space:normal;width:44%}.xt tbody tr{cursor:pointer}.xt tbody tr:nth-child(even){background:var(--field)}.xt td button{display:block;width:100%;min-height:52px;padding:7px 4px 7px 9px;border:0;border-inline-start:4px solid transparent;border-radius:0!important;background:none!important;box-shadow:none;text-align:start;line-height:1.25;font-size:14.5px;overflow-wrap:break-word}.xt td button small{display:block;color:var(--soft)}.xt .part button{border-color:#f0a800}.xt .full button{border-color:#1d8a4a}.xt .dn{color:var(--leaf)}.xt tfoot td{padding:11px 7px;border-top:2px solid var(--sun);border-bottom:0;font-weight:700}.xt tfoot td:first-child{padding-inline-start:13px}
+#tlEx th button{white-space:normal;padding-inline:5px;font-size:12.5px}#tlEx td{padding-inline:5px;font-size:13.5px}#tlEx td:first-child{overflow-wrap:break-word;padding-inline-start:8px}#tlEx th:first-child button{padding-inline-start:8px}#tlEx+.tl{display:block;margin-top:6px}@media(max-width:375px){#tlEx th button{font-size:10.5px;padding-inline:3px}#tlEx td{font-size:11.5px;padding-inline:3px}#tlEx td:first-child{padding-inline-start:5px}#tlEx th:first-child button{padding-inline-start:5px}.xt table,.xt td button{font-size:13px}.xt th,.xt td,.xt tfoot td{padding-inline:4px;font-size:12px}.xt td button{padding-inline:5px 2px}}
 </style>
 <section id="rgBox" aria-labelledby="rgT"><div class="rgh"><div><h2 id="rgT">Thaipusam registration</h2><p id="rgP">Friday, 22 January 2027. Please register. Our team will contact you.</p></div><button id="rgGo" data-go="reg">Register</button></div>
 <div class="rgb"><div class="svs" id="svs"></div><div id="rgM"></div><div id="rgL" hidden></div></div></section>
@@ -215,7 +218,7 @@ body.lv #hero .cta{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-
 <div class="hd nx"><h2>Collection by street</h2><small>Collected, out of the fixed amount</small></div><div id="cSt" class="gv"></div><div class="tv" id="tcSt"></div>
 <div class="hd nx"><h2>Houses</h2><small>How many houses have paid</small></div><div id="cHs" class="gv"></div><div class="tv" id="tcHs"></div>
 <div class="hd nx"><h2>How people paid</h2><small>House payments only</small></div><div id="cMd" class="gv"></div><div class="tv" id="tcMd"></div></div>
-<div class="card lp"><div class="hd"><b class="big" id="lOut"></b><small>Expenses, biggest first</small></div><div class="hd"><h2>Where the money went</h2></div><div id="lEx" class="gv"></div><div class="tv" id="tlEx"></div></div>
+<div class="card lp"><div class="hd"><b class="big" id="lOut"></b><small>Expenses, biggest first</small></div><div class="hd"><h2>Where the money went</h2></div><div id="lEx" class="gv"></div><div class="tv" id="tlEx"></div><small class="tl soft">An item with no agreed amount has no balance.</small></div>
 </div></div>
 <div class="ppb"><div id="tmBox" hidden><h2 class="sec">Collection committee</h2><div class="card"><p>Give your money only to these people, or pay by UPI. Ask for a receipt.</p><div class="ppl" id="tm"></div></div></div>
 <div id="hpBox" hidden><h2 class="sec">Questions?</h2><div class="card"><p>For any question about the collection or this page, contact:</p><div class="ppl" id="hp"></div></div></div></div>
@@ -486,7 +489,7 @@ function dLive(){
  tbl('tcSt',['Street','Target','Collected','%'],S.map(([n,a,b])=>[[n,n],m$(b),m$(a),pct(a,b)]),['Total',rs(sb),rs(sa),pct(sa,sb)[1]]);
  tbl('tcHs',['Houses','Number','%'],HS.map(([,n,v])=>[[n,n],[v,v],pct(v,all)]),['Total',all,all?'100%':'0%']);
  tbl('tcMd',['Type','Amount','%'],MD.map(([,n,v])=>[[n,n],m$(v),pct(v,mt)]),['Total',rs(mt),mt?'100%':'0%']);
- tbl('tlEx',['Item','Amount','%'],X.map(x=>[[x.n,x.n],m$(num(x.a)),pct(num(x.a),num(p.out))]),['Total',rs(p.out),num(p.out)?'100%':'0%']);
+ {const g=x=>num(x.g),b=x=>Math.max(0,g(x)-num(x.a)),A=X.filter(g);tbl('tlEx',['Item','Agreed','Advance / paid','Balance due'],X.map(x=>[[x.n,x.n],g(x)?m$(g(x)):[0,'–'],m$(num(x.a)),g(x)?m$(b(x)):[-1,'–']]),['Total',A.length?rs(sum(A,g)):'–',rs(p.out),A.length?rs(sum(A,b)):'–'])}
 }
 /* Tables of the live page. A cell is [value to sort by, text to show]. A tap on a heading sorts; a second tap turns the order around. */
 const TBL={},m$=v=>[v,rs(v)];
@@ -527,7 +530,7 @@ function summary(){
  for(const h of H)for(const r of h.pays){add(r,'c');if(!r.void&&r.mode in md)md[r.mode]+=num(r.amt)}
  live('income').forEach(r=>add(r,'c'));for(const x of E)for(const r of x.pays)add(r,'e');
  const f=on.filter(h=>h.paid&&!h.due).length,p=on.filter(h=>h.paid&&h.due).length;
- return {got:t.got,fix:t.fix,inc:t.inc,out:t.out,st,ex:E.filter(x=>x.paid).map(x=>({n:String(x.name),a:x.paid})),day:Object.keys(dd).sort().map(d=>({d,...dd[d]})),hs:{f,p,n:on.length-f-p},md};
+ return {got:t.got,fix:t.fix,inc:t.inc,out:t.out,st,ex:E.filter(x=>x.paid).map(x=>({n:String(x.name),a:x.paid,...(x.fixed?{g:x.fixed}:{})})),day:Object.keys(dd).sort().map(d=>({d,...dd[d]})),hs:{f,p,n:on.length-f-p},md};
 }
 /* The phone that made the entry updates the public page at once. The others wait and write only if that did not happen: every write is sent to all visitors and counts towards the free daily limit. */
 let pubT=0,own=false;function pushPub(){if(!me||!ready||!synced||(pubT&&!own))return;clearTimeout(pubT);pubT=setTimeout(()=>{pubT=0;if(!me||!synced)return;own=false;const p=summary(),j=plain(p);if(j===lastPub)return;lastPub=j;fs.doc('public/'+YEAR).set({...p,at:Date.now()}).catch(()=>{lastPub=''})},own?1200:20000+Math.random()*20000)}
@@ -609,6 +612,7 @@ let rOwn=0;function pushReg(){clearTimeout(rgT);rgT=setTimeout(()=>{if(!me||!rgK
 function subReg(){return db.collection('reg').onSnapshot({includeMetadataChanges:true},q=>{RG={};q.forEach(x=>RG[x.id]=x.data({serverTimestamps:'estimate'}));dRegA();if(q.metadata.fromCache||q.metadata.hasPendingWrites)return;
  const R=regs(),was=rgK;rgK=new Set(R.map(r=>r.id));const N=was?R.filter(r=>!was.has(r.id)):R.filter(r=>r.st!=='ok');
  if(!was){if(N.length)toast(`${N.length} new ${N.length===1?'registration':'registrations'}`,['Open More, then Thaipusam registrations'])}else if(N.length>3)toast(`${N.length} new registrations`,[N.map(r=>r.name).join(', ')]);else for(const r of N)toast(`New registration: ${r.name}`,[ws(r.what).map(sv).join(', '),showPhone(r.phone)]);pushReg()},()=>{})}
+$('heads').onclick=e=>{if(!e.target.closest('button'))e.target.closest('tbody tr')?.querySelector('button').click()};
 $('rgBar').onclick=()=>{tab='more';rgA='new';history.replaceState(null,'','#more');draw();$('rgSet').open=true;$('rgSet').scrollIntoView()};
 $('rgSw').onclick=async()=>{const b=$('rgSw');b.disabled=true;$('eRg').textContent='';try{await fs.doc('site/reg').set({on:SR?.on===false,list:SR?.list||[]})}catch(x){$('eRg').textContent=why(x)}b.disabled=false};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,ref=i=>db.doc('reg/'+i),bad=x=>$('eRg').textContent=why(x);
@@ -637,7 +641,8 @@ function dPend(){
 }
 function dExp(){
  const t=tot();$('spent').textContent=rs(t.out);$('spentTxt').textContent='2026 total was '+rs(sum(E,x=>x.last));
- $('heads').innerHTML=E.map(x=>`<button class="row ${x.paid&&x.paid>=x.fixed?'full':x.paid?'part':''}" data-head="${esc(x.id)}"><span class="n">${esc(x.no??'')}</span><span><b>${esc(x.name)}</b><small>${x.last?'2026: '+rs(x.last):'No 2026 amount'}${x.fixed?'. Agreed '+rs(x.fixed):''}</small></span><span class="r">${x.paid?rs(x.paid):''}<small class="red">${x.fixed>x.paid?rs(x.fixed-x.paid)+' to pay':''}</small></span></button>`).join('');
+ const left=x=>Math.max(0,x.fixed-x.paid),ag=E.filter(x=>x.fixed);
+ $('heads').innerHTML=`<div class="xt"><table><thead><tr><th scope="col">Item</th><th scope="col">Agreed</th><th scope="col">Advance / paid</th><th scope="col">Balance</th></tr></thead><tbody>${E.map(x=>`<tr class="${x.fixed&&!left(x)?'full':x.paid?'part':''}"><td><button data-head="${esc(x.id)}"><b>${esc(x.no??'')}. ${esc(x.name)}</b><small>${x.last?'2026: '+rs(x.last):'No 2026 amount'}</small></button></td><td>${x.fixed?rs(x.fixed):'<small class="soft">Not set</small>'}</td><td>${x.paid?rs(x.paid):'–'}</td><td>${!x.fixed?'–':left(x)?`<b class="red">${rs(left(x))}</b>`:x.paid>x.fixed?`<small class="red">Extra ${rs(x.paid-x.fixed)}</small>`:'<b class="dn">Paid</b>'}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td>${rs(sum(ag,x=>x.fixed))}</td><td>${rs(t.out)}</td><td>${rs(sum(ag,left))}</td></tr></tfoot></table></div><p class="soft">Tap a row to add a payment or to set the agreed amount. Balance is the agreed amount minus everything paid. An item with no agreed amount has no balance.</p>`;
 }
 function dBal(){
  const t=tot();$('bal').textContent=rs(t.got+t.inc-t.out);
