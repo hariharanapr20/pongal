@@ -427,7 +427,8 @@ function summary(){
  const f=on.filter(h=>h.paid&&!h.due).length,p=on.filter(h=>h.paid&&h.due).length;
  return {got:t.got,fix:t.fix,inc:t.inc,out:t.out,st,ex:E.filter(x=>x.paid).map(x=>({n:String(x.name),a:x.paid})),day:Object.keys(dd).sort().map(d=>({d,...dd[d]})),hs:{f,p,n:on.length-f-p},md};
 }
-let pubT;function pushPub(){clearTimeout(pubT);if(!me||!ready||!synced)return;pubT=setTimeout(()=>{if(!me||!synced)return;const p=summary(),j=plain(p);if(j===lastPub)return;lastPub=j;fs.doc('public/'+YEAR).set({...p,at:Date.now()}).catch(()=>{lastPub=''})},1200)}
+/* The phone that made the entry updates the public page at once. The others wait and write only if that did not happen: every write is sent to all visitors and counts towards the free daily limit. */
+let pubT=0,own=false;function pushPub(){if(!me||!ready||!synced||(pubT&&!own))return;clearTimeout(pubT);pubT=setTimeout(()=>{pubT=0;if(!me||!synced)return;own=false;const p=summary(),j=plain(p);if(j===lastPub)return;lastPub=j;fs.doc('public/'+YEAR).set({...p,at:Date.now()}).catch(()=>{lastPub=''})},own?1200:20000+Math.random()*20000)}
 const plain=p=>JSON.stringify({got:p.got,fix:p.fix,inc:p.inc,out:p.out,st:Object.fromEntries(Object.keys(ST).map(k=>[k,{a:p.st?.[k]?.a,b:p.st?.[k]?.b}])),ex:(p.ex||[]).map(x=>({n:x.n,a:x.a})),day:(p.day||[]).map(x=>({d:x.d,c:x.c,e:x.e})),hs:{f:p.hs?.f,p:p.hs?.p,n:p.hs?.n},md:{Cash:p.md?.Cash,UPI:p.md?.UPI,Bank:p.md?.Bank}});
 /* UPI: the QR and the link carry the UPI ID, name, amount and a short note */
 const U=C.upi||{},HP=C.help||{},upiUrl=(a,n)=>`upi://pay?pa=${U.id}&pn=${encodeURIComponent(U.name)}${a?`&am=${a}.00`:''}&cu=INR&tn=${encodeURIComponent(n)}`;
@@ -449,7 +450,7 @@ const words=s=>skel(s).split(' ').filter(w=>w.length>1),one=s=>words(s).length?'
 function index(){const o={};for(const h of H)if(!h.off)for(const k of new Set(keys(h.name)))(o[k]??=[]).push({i:h.id,n:String(h.name),s:h.st,o:h.no});return o}
 const sigOf=o=>{let x=5381;for(const c of JSON.stringify(o))x=(x*33^c.codePointAt(0))>>>0;return String(x)};
 async function syncFind(on){if(fBusy||!ready||!synced)return;const o=on?index():{},sig=on?sigOf(o):'';if(SF&&SF.on===on&&SF.sig===sig)return;fBusy=true;
- try{const old=await fs.collection('find').get(),b=fs.batch();if(on&&!SF?.on)await fs.doc('site/find').set({on:true,sig:''});old.forEach(x=>{if(!o[x.id])b.delete(x.ref)});for(const k in o)b.set(fs.doc('find/'+k),{h:o[k]});b.set(fs.doc('site/find'),{on,sig});await b.commit()}finally{fBusy=false}}
+ try{const old=await fs.collection('find').get(),b=fs.batch();if(on&&!SF?.on)await fs.doc('site/find').set({on:true,sig:''});const sg=a=>JSON.stringify((a||[]).map(z=>[z.i,z.n,z.s,z.o])),was={};old.forEach(x=>{was[x.id]=sg(x.data().h);if(!o[x.id])b.delete(x.ref)});for(const k in o)if(was[k]!==sg(o[k]))b.set(fs.doc('find/'+k),{h:o[k]});b.set(fs.doc('site/find'),{on,sig});await b.commit()}finally{fBusy=false}}
 const dFind=()=>{$('fdS').textContent=SF?.on?'Name search is on.':'Name search is off.';$('bFd').textContent=SF?.on?'Switch off name search':'Switch on name search'};
 $('bFd').onclick=async()=>{const b=$('bFd');$('eFd').textContent='';if(!ready){$('eFd').textContent='Load the house list first.';return}b.disabled=true;try{await syncFind(!SF?.on)}catch(e){$('eFd').textContent=why(e)}b.disabled=false};
 /* A visitor pays by UPI. Nothing is written to the database: the committee gets a message and enters the payment after checking. */
@@ -576,9 +577,10 @@ const why=e=>e?.code==='permission-denied'?'You do not have access to do this. A
 $('fPay').onsubmit=async e=>{e.preventDefault();if($('bPay').disabled)return;const x=item(),h=ctx.t==='house',a=amount($('amt').value),by=me.name;
  if(!a){$('ePay').textContent='Enter the amount in whole rupees.';$('amt').focus();return}const pt=h?$('ph').value.trim():'',ph=pt&&goodPhone(pt);if(pt&&!ph){$('ePay').textContent='Check the WhatsApp number. It needs 10 digits.';$('ph').focus();return}const c=h?'receipts':'spends';
  if(!pend){const n=x.pays.reduce((m,r)=>Math.max(m,+String(r.no||'').split('-')[1]||0),0)+1;pend={ref:db.collection(c).doc(),no:x.id+'-'+n,at:Date.now()}}
- const r={amt:a,mode:$('mode').value,date:$('date').value||today(),by,at:pend.at,byEmail:me.email,void:false,...(h?{house:x.id,no:pend?.no}:{head:x.id,kind:$('kind').value})};
- if(!await save('bPay','ePay',()=>{const b=fs.batch();b.set(pend.ref,{...r,created:stamp()});if(ph&&ph!==phone(x.phone))setPhone(b,x.id,ph);return b.commit()}))return;
- const id=pend.ref.id;pend=null;D[c][id]??=r;if(ph)D.phones[x.id]={phone:ph};draw();$('amt').value='';$('date').value='';$('fPay').hidden=true;$('pDone').hidden=false;const y=item();
+ const P=pend,cx=ctx,r={amt:a,mode:$('mode').value,date:$('date').value||today(),by,at:P.at,byEmail:me.email,void:false,...(h?{house:x.id,no:P.no}:{head:x.id,kind:$('kind').value})};
+ if(!await save('bPay','ePay',()=>{const b=fs.batch();b.set(P.ref,{...r,created:stamp()});if(ph&&ph!==phone(x.phone))setPhone(b,x.id,ph);return b.commit()})){if(ctx!==cx||!$('dPay').open)toast(`NOT saved: ${rs(a)}`,[x.name,'Open the house and enter it again.']);return}
+ const id=P.ref.id;if(pend===P)pend=null;D[c][id]??=r;if(ph)D.phones[x.id]={phone:ph};if(ctx!==cx||!$('dPay').open){draw();toast(`${queued?'Kept on this phone':'Saved'}: ${rs(a)}`,[x.name,h?'Receipt '+r.no:'Expense']);return}
+ draw();$('amt').value='';$('date').value='';$('fPay').hidden=true;$('pDone').hidden=false;const y=item();
  doneMsg={c,id,t:`${rs(a)}${h?'. Receipt '+r.no:''}`};upMsg(queued);
  const R1={...r,id},pic=h?picture(y,R1):null;pic?.catch(()=>{});
  $('pDoneB').innerHTML=(h?`<a class="go" target="_blank" rel="noopener" href="${esc(wa(y,receipt(y,R1)))}">${ph?'Send receipt to '+esc(showPhone(ph)):'Send receipt on WhatsApp'}</a><button id="picR">Send picture receipt</button><button id="cpR">Copy receipt</button>`:'')+`<button id="again">Enter another</button><button data-void="${esc(id)}" data-c="${c}">Wrong entry? Remove it</button>`;
@@ -586,16 +588,18 @@ $('fPay').onsubmit=async e=>{e.preventDefault();if($('bPay').disabled)return;con
  /* Open the chat by itself. If the browser blocks this, the button above does the same. */
  if(ph)try{window.open(wa(y,receipt(y,R1)),'_blank','noopener')}catch{}$('again').onclick=()=>{$('fPay').hidden=false;$('pDone').hidden=true;$('amt').focus()};$('dPay').scrollTop=0;payQr();
 };
+async function addNew(ref,put){const b=$('bSaveE'),e=$('eEdit'),o=b.textContent;b.disabled=true;b.textContent='Saving…';e.textContent='';try{await fs.runTransaction(async T=>{if((await T.get(ref)).exists)throw{code:'taken'};put(T)});return true}catch(x){e.textContent=x?.code==='taken'?'Someone added one with this number just now. Press Save again.':why(x);return false}finally{b.disabled=false;b.textContent=o}}
 $('fEdit').onsubmit=async e=>{e.preventDefault();if($('bSaveE').disabled)return;const{t,x}=ctx2,h=t==='house',name=$('ename').value.trim(),f=$('efix').value.trim(),fixed=f&&f!=='0'?amount(f):0;
  if(!name){$('eEdit').textContent='Enter the name.';return}if(f&&f!=='0'&&!fixed){$('eEdit').textContent='Enter the amount in whole rupees.';return}
  const pt=$('eph').value.trim(),ph=pt&&goodPhone(pt);if(h&&pt&&!ph){$('eEdit').textContent='The mobile number needs 10 digits.';return}
  const s=x?.st||$('est').value,no=x?.no??Math.max(0,...(h?H.filter(q=>q.st===s):E).map(q=>num(q.no)))+1,id=x?.id||(h?s+no:'h'+no);
  const v=h?{st:s,no,name,fixed,phone:ph,off:!!$('eoff').value}:{no,name,fixed},c=h?'houses':'heads';
- if(await save('bSaveE','eEdit',()=>{const b=fs.batch();b.set(db.doc(c+'/'+id),v);if(h&&ph!==phone(x?.phone))setPhone(b,id,ph);return b.commit()})){D[c][id]=v;if(h)D.phones[id]={phone:ph};$('dEdit').close();if(h&&!x){st=s;$('q').value=''}draw()}
+ if(!x&&!navigator.onLine){$('eEdit').textContent='Adding needs the internet. Connect and try again.';return}
+ if(x?await save('bSaveE','eEdit',()=>{const b=fs.batch();b.set(db.doc(c+'/'+id),v);if(h&&ph!==phone(x?.phone))setPhone(b,id,ph);return b.commit()}):await addNew(db.doc(c+'/'+id),b=>{b.set(db.doc(c+'/'+id),v);if(h&&ph)setPhone(b,id,ph)})){D[c][id]=v;if(h)D.phones[id]={phone:ph};$('dEdit').close();if(h&&!x){st=s;$('q').value=''}draw()}
 };
 $('fInc').onsubmit=async e=>{e.preventDefault();if($('bInc').disabled)return;const a=amount($('iamt').value),by=me.name;if(!a){$('eInc').textContent='Enter the amount in whole rupees.';return}
- pend??={ref:db.collection('income').doc(),at:Date.now()};const v={what:$('iwhat').value,amt:a,note:$('inote').value.trim(),by,date:today(),at:pend.at,byEmail:me.email,void:false};
- if(await save('bInc','eInc',()=>pend.ref.set({...v,created:stamp()}))){D.income[pend.ref.id]??=v;pend=null;$('dInc').close();draw()}
+ pend??={ref:db.collection('income').doc(),at:Date.now()};const P=pend,v={what:$('iwhat').value,amt:a,note:$('inote').value.trim(),by,date:today(),at:P.at,byEmail:me.email,void:false};
+ if(await save('bInc','eInc',()=>P.ref.set({...v,created:stamp()}))){D.income[P.ref.id]??=v;if(pend===P){pend=null;$('dInc').close()}draw()}
 };
 $('fVoid').onsubmit=async e=>{e.preventDefault();if($('bVoid').disabled)return;const why=$('why').value.trim();if(!why)return;const{c,id}=voiding;
  if(await save('bVoid','eVoid',()=>db.doc(c+'/'+id).update({void:true,why,voidBy:me.email}))){D[c][id]={...D[c][id],void:true,why};$('dVoid').close();$('pDone').hidden=true;$('fPay').hidden=false;draw()}
@@ -646,11 +650,14 @@ $('bImp').onclick=async()=>{const f=$('impF').files[0],er=$('eImp');er.textConte
  const ok=['P','S','N','K','heads'].every(k=>Array.isArray(o[k]?.items)&&o[k].items.every(x=>Number.isInteger(x.no)&&typeof x.name==='string'));if(!ok){er.textContent='This is not a list file.';return}
  if(await save('bImp','eImp',()=>{const w=fs.batch();for(const k of ['P','S','N','K','heads'])w.set(fs.doc(`y/${YEAR}/base/${k}`),{items:o[k].items});return w.commit()})){tab='collect';draw()}};
 $('login').onclick=async()=>{$('eLog').textContent='';try{await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider().setCustomParameters({prompt:'select_account'}))}catch(e){$('eLog').textContent=/popup-closed|cancelled/.test(e.code)?'':/unauthorized-domain/.test(e.code)?'This website address is not allowed in Firebase yet. See step 5 of the setup guide.':/popup-blocked|operation-not-supported/.test(e.code)?'Sign in is blocked here. Open the link in Chrome or Safari.':/network-request-failed|internal-error/.test(e.code)?'Google sign in could not load. Turn off any ad blocker for this page, check the internet and try again. ('+e.code+')':'Sign in did not work. Try again. ('+(e.code||'unknown error')+')'}};
+/* Entries that are still only on this phone, in words */
+const PW={},LBL={receipts:r=>`${rs(r.amt)}, ${r.no}, ${H.find(h=>h.id===r.house)?.name||''}`,spends:r=>`${rs(r.amt)}, expense`,income:r=>`${rs(r.amt)}, ${r.what}`};
 const WAIT={};const waiting=()=>Object.values(WAIT).reduce((a,b)=>a+b,0);
 $('logout').onclick=async()=>{if(waiting()){$('eOut').textContent=waiting()+' entries are not uploaded yet. Connect to the internet first.';return}
  const home=location.href.split('#')[0];stop();me=null;known=null;keep(false);history.replaceState(null,'',home);document.body.className='out';document.querySelectorAll('dialog[open]').forEach(d=>d.close());draw();scrollTo(0,0);try{await firebase.auth().signOut();await Promise.race([(async()=>{await fs.terminate();await fs.clearPersistence()})(),new Promise(r=>setTimeout(r,3000))])}catch{}location.replace(home)};
 /* Access was removed: leave the committee pages */
-const gone=()=>{history.replaceState(null,'',location.href.split('#')[0]);location.reload()};
+const gone=()=>setTimeout(()=>{const L=Object.values(PW);if(L.length)alert('Your access was removed. These entries were NOT saved. Write them down and give them to an admin:\n\n'+L.join('\n'));history.replaceState(null,'',location.href.split('#')[0]);location.reload()},L0());
+const L0=()=>waiting()||Object.keys(PW).length?300:1500;
 let subs=[];const stop=()=>{subs.forEach(f=>f());subs=[]};
 async function enter(u){
  const email=(u.email||'').toLowerCase(),ref=fs.doc('members/'+email);let m;
@@ -660,16 +667,17 @@ async function enter(u){
  catch(e){say(e?.code==='permission-denied'?'':'Cannot reach the register. Check the internet and open the page again.');return}
  if(!m){keep(false);history.replaceState(null,'','#committee');dLive();say('');$('eLog').textContent=email+' is not on the committee list. Ask the super admin to add it.';firebase.auth().signOut();return}
  keep(true);me={email,...m};document.body.classList.remove('out');document.body.classList.toggle('admin',m.role==='admin');tab='collect';hash();draw();say('Opening the register…');
+ setTimeout(()=>{new Image().src='receipt-top.jpg';fetch('report.js').catch(()=>{})},4000);
  const slow=setTimeout(()=>say('The register is slow to open. Check your internet.'),10000),seen=new Set();
  const lost=()=>{clearTimeout(slow);say('The connection to the register stopped. Close the page and open it again.')};
  subs.push(ref.onSnapshot(x=>{if(x.exists){const n=x.data();if(n.role!==me.role||n.name!==me.name){me={email,...n};document.body.classList.toggle('admin',n.role==='admin');draw()}}else if(!x.metadata.fromCache)gone()},()=>gone()));
  if(m.role==='admin')subs.push(fs.collection('members').onSnapshot({includeMetadataChanges:true},q=>{/* the database rules let only the super admin read this list */
   if(q.metadata.fromCache&&!sup)return;sup=true;document.body.classList.add('super');M={};q.forEach(x=>M[x.id]=x.data());if(tab==='more')dMore()},()=>{}));
  if(m.role==='admin')subs.push(fs.doc('site/find').onSnapshot(x=>{SF=x.data()||{on:false,sig:''};if(tab==='more')dFind()},()=>{}));
- const fresh={};
+ const fresh={};let rcv=false;
  for(const c of Object.keys(D))subs.push(db.collection(c).onSnapshot({includeMetadataChanges:true},q=>{
-  D[c]={};WAIT[c]=0;q.forEach(x=>{D[c][x.id]=x.data();if(x.metadata.hasPendingWrites)WAIT[c]++;if(doneMsg&&c===doneMsg.c&&x.id===doneMsg.id)upMsg(x.metadata.hasPendingWrites)});seen.add(c);fresh[c]=!q.metadata.fromCache&&!q.metadata.hasPendingWrites;
-  ready=!!D.base.P;synced=Object.keys(D).every(k=>fresh[k]);draw();if(c==='receipts'&&!q.metadata.fromCache&&D.base.P)news();if(synced){move();if(me.role==='admin'&&SF?.on)syncFind(true).catch(()=>{})}
+  D[c]={};WAIT[c]=0;q.forEach(x=>{D[c][x.id]=x.data();if(x.metadata.hasPendingWrites){WAIT[c]++;own=true;if(LBL[c])PW[x.id]=LBL[c](x.data())}else delete PW[x.id];if(doneMsg&&c===doneMsg.c&&x.id===doneMsg.id)upMsg(x.metadata.hasPendingWrites)});seen.add(c);fresh[c]=!q.metadata.fromCache&&!q.metadata.hasPendingWrites;
+  ready=!!D.base.P;synced=Object.keys(D).every(k=>fresh[k]);draw();if(c==='receipts'&&!q.metadata.fromCache)rcv=true;if(rcv&&D.base.P&&(c==='receipts'||!known)&&fresh.receipts!==undefined)news();if(synced){move();if(me.role==='admin'&&SF?.on)syncFind(true).catch(()=>{})}
   if(seen.size===Object.keys(D).length){clearTimeout(slow);const n=waiting();say(n?`${n} ${n===1?'entry is':'entries are'} NOT UPLOADED yet. Close other tabs of this site and keep this one open with the internet on.`:ready?'':me.role==='admin'?'No house list yet. Go to More and load the starting list.':'The house list is not loaded yet. Ask an admin.');pushPub()}
  },lost));
 }
@@ -679,7 +687,7 @@ const move=()=>{const m=C.moved;if(m&&location.hostname===m.from&&navigator.onLi
 const DY=[...$('prog').children];let dn=0;
 function day(n){DY[dn].classList.toggle('gone',n!==dn);dn=n;DY.forEach((x,i)=>{x.classList.toggle('on',i===n);if(i===n)x.classList.remove('gone')});[...$('days').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))}
 function days(){
- const n0=new Date(today()+'T00:00');DY.forEach(x=>{const k=Math.round((new Date(x.dataset.d+'T00:00')-n0)/864e5),m=document.createElement('em');m.textContent=k>1?k+' days to go':k===1?'Tomorrow':k===0?'Today':'Finished';x.querySelector('h3 b').before(m)});
+ const left=()=>DY.forEach(x=>{const k=Math.round((new Date(x.dataset.d+'T00:00')-new Date(today()+'T00:00'))/864e5);let m=x.querySelector('em');if(!m){m=document.createElement('em');x.querySelector('h3 b').before(m)}const s=k>1?k+' days to go':k===1?'Tomorrow':k===0?'Today':'Finished';if(m.dataset.s!==s){m.dataset.s=s;m.textContent=s}});left();document.addEventListener('visibilitychange',()=>{if(!document.hidden)left()});
  $('days').innerHTML=DY.map((x,i)=>`<button data-day="${i}"><b>${+x.dataset.d.slice(8)}</b><span class="ta">ஜன. 2027</span><span class="en">Jan 2027</span></button>`).join('');$('prog').classList.add('car');day(Math.max(0,DY.findIndex(x=>x.dataset.d>=today())));
  $('days').addEventListener('animationend',e=>{if(e.animationName==='fill')day((dn+1)%DY.length)});
  let x0=null;$('prog').addEventListener('pointerdown',e=>{x0=e.clientX;$('days').classList.add('hold')});$('prog').addEventListener('touchend',e=>{const v=e.changedTouches[0].clientX-x0;if(x0!==null&&Math.abs(v)>45)day((dn+(v<0?1:DY.length-1))%DY.length);x0=null},{passive:true});
@@ -687,6 +695,8 @@ function days(){
  document.querySelector('.ptl').innerHTML=Array.from({length:12},(_,i)=>`<i style="left:${(i*8.3+Math.random()*6).toFixed(1)}%;--x:${Math.round(Math.random()*80-40)}px;scale:${(.7+Math.random()*.7).toFixed(2)};animation-duration:${(7+Math.random()*6).toFixed(1)}s;animation-delay:-${(Math.random()*12).toFixed(1)}s"></i>`).join('');
  const still=on=>{document.body.parentNode.classList.toggle('still',on);$('mo').setAttribute('aria-label',on?'Start the movement':'Stop the movement');if(!on)$('days').classList.remove('hold')};$('mo').hidden=calm();
  let s='';try{s=localStorage.getItem('pongal-still')||''}catch{}still(!!s);$('mo').onclick=()=>{const on=!document.documentElement.classList.contains('still');still(on);try{localStorage.setItem('pongal-still',on?'1':'')}catch{}}}
+/* If the page is online but has not been live for about 15 seconds, start the connection again. Waiting entries are kept. */
+let wasLive=false,down=0,busy=false;setInterval(async()=>{if(!fs||!wasLive||!navigator.onLine||document.hidden||(pubLive&&(!me||synced))){down=0;return}if(busy||++down<3)return;down=0;busy=true;try{await fs.disableNetwork();await fs.enableNetwork()}catch{}busy=false},5000);
 function boot(){
  days();dAl();
  $('ttl').textContent='Pongal festival '+YEAR;$('vil').textContent=VIL;lngBtn();dTeam();document.body.classList.add('out');draw();
@@ -695,11 +705,11 @@ function boot(){
  firebase.initializeApp(C.firebase);fs=firebase.firestore();let lp='';try{lp=localStorage.getItem('pongal-lp')}catch{}
  /* Some office networks stop the normal live connection. After 9 seconds without an answer, use the simpler one from then on. */
  if(lp)fs.settings({experimentalForceLongPolling:true,experimentalAutoDetectLongPolling:false,merge:true});
- else setTimeout(()=>{if(pubLive||!navigator.onLine||document.querySelector('dialog[open]'))return;try{localStorage.setItem('pongal-lp','1')}catch{return}location.reload()},9000);
+ else setTimeout(()=>{if(pubLive||wasLive||!navigator.onLine||document.querySelector('dialog[open]'))return;try{localStorage.setItem('pongal-lp','1')}catch{return}location.reload()},9000);
  fs.enablePersistence({synchronizeTabs:true}).catch(()=>{offline=false});
  db={collection:c=>fs.collection(`y/${YEAR}/${c}`),doc:p=>fs.doc(`y/${YEAR}/${p}`)};
  const slow=setTimeout(()=>say('The live figures are slow to open. Check your internet.'),10000);
- fs.doc('public/'+YEAR).onSnapshot({includeMetadataChanges:true},x=>{clearTimeout(slow);pubLive=!x.metadata.fromCache;if(!me)say('');PUB=x.exists?x.data():null;if(PUB)lastPub=plain(PUB);if(!me)dLive();if(pubLive&&PUB)pubNews(PUB);else pushPub()},()=>{clearTimeout(slow);if(!me)say('The live figures cannot be opened now. Try again later.')});
+ fs.doc('public/'+YEAR).onSnapshot({includeMetadataChanges:true},x=>{clearTimeout(slow);pubLive=!x.metadata.fromCache;if(pubLive)wasLive=true;if(!me)say('');PUB=x.exists?x.data():null;if(PUB)lastPub=plain(PUB);if(!me)dLive();else pushPub();if(pubLive&&PUB)pubNews(PUB)},()=>{clearTimeout(slow);if(!me)say('The live figures cannot be opened now. Try again later.')});
  fs.doc('site/team').onSnapshot(x=>{TEAM=x.data()?.list||[];dTeam()},()=>{});
  firebase.auth().onAuthStateChanged(u=>{if(u&&!me)enter(u);else if(!u){if(back){keep(false);dLive()}move()}});
 }
