@@ -107,7 +107,7 @@ function opening(again){const el=document.documentElement,ss=k=>{try{return agai
 opening();
 </script>
 <header><div class="in">
-<div class="hbar"><button id="logo" aria-label="Play the opening"><img src="logo.webp" width="48" height="48" alt=""></button><span id="pill" class="pill" role="status"><i></i><span id="pillT">Connecting</span></span><span class="hr"><button id="lng" aria-label="Language"></button><button id="toSign">Committee sign in</button></span></div>
+<div class="hbar"><button id="logo" aria-label="Play the opening"><img src="logo.webp" width="48" height="48" alt=""></button><span id="pill" class="pill" role="status"><i></i><span id="pillT">Connecting</span></span><span class="hr"><button id="bell" hidden aria-label="Updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><i id="bellN" hidden></i></button><button id="lng" aria-label="Language"></button><button id="toSign">Committee sign in</button></span></div>
 <div class="ttl"><h1 id="ttl">Pongal festival fund</h1><p id="vil"></p></div>
 <div id="got">₹0</div><p id="gotof">Loading</p><div class="bar"><i id="gotbar" style="width:0"></i></div>
 <svg viewBox="0 -14 200 184" aria-hidden="true"><g stroke-linecap="round" fill="none"><path d="M28 168 48 12M166 168 146 12" stroke="#5b2140" stroke-width="10"/><path d="m31 142 8 1M36 108l8 1M40 74l8 1M44 40l8 1M159 142l-8 1M154 108l-8 1M150 74l-8 1M146 40l-8 1" stroke="#c98aa5" stroke-width="3"/><path d="M48 14C30 4 14 14 6 34M48 14C44-2 62-4 78 8M146 14c18-10 34 0 42 20M146 14c4-16-14-18-30-6" stroke="#3f7d35" stroke-width="7"/></g><path d="M62 78c-34 26-26 78 8 84h50c34-6 42-58 8-84z" fill="#b5482a"/><path d="M128 78c34 26 26 78-8 84h-18c30-14 38-56 14-84z" fill="#8d3019"/><path d="M58 66h74v13H58z" fill="#d06a3c"/><path d="M56 68c-2-18 12-24 20-16 6-16 30-16 36-1 12-6 24 4 20 17-4 12-12 4-16 12-5 11-13 3-17-3-7 9-17 3-21-3-8 8-20 6-22-6z" fill="#fffaf0"/><path d="M52 112q43 16 86 0" stroke="#f7d36a" stroke-width="5" fill="none"/><g fill="#fffaf0"><circle cx="75" cy="133" r="4"/><circle cx="95" cy="136" r="4"/><circle cx="115" cy="133" r="4"/></g></svg>
@@ -320,11 +320,11 @@ dialog form{display:grid;gap:12px;margin-top:14px}
 <div class="done" id="pDone" hidden><p id="pDoneT"></p><div class="chips" id="pDoneB"></div></div>
 <form id="fPay" autocomplete="off">
 <div class="chips" id="quick" style="margin:0"></div>
-<label>Amount (₹)<input id="amt" inputmode="numeric" maxlength="9" required></label>
-<label id="lWa">WhatsApp number for the receipt<input id="ph" type="tel" inputmode="tel" maxlength="18" placeholder="10-digit mobile" aria-describedby="phH"></label><p class="soft" id="phH" style="margin:-6px 0 0;font-size:14px">WhatsApp opens with the receipt after you save. Leave empty if they have no WhatsApp.</p>
+<style>.rq{color:var(--red);font-style:normal;font-weight:700}#lWa .rq{margin-inline-start:0}#fPay [aria-invalid=true]{border:2px solid var(--red)}#fPay.opt .rq{display:none}</style><p class="soft" style="margin:0;font-size:14px"><i class="rq">*</i> must be filled</p><label><span>Amount (₹) <i class="rq">*</i></span><input id="amt" inputmode="numeric" maxlength="9" aria-required="true"></label>
+<label id="lWa"><span>WhatsApp number for the receipt <i class="rq">*</i></span><input id="ph" aria-required="true" type="tel" inputmode="tel" maxlength="18" placeholder="10-digit mobile" aria-describedby="phH"></label><p class="soft" id="phH" style="margin:-6px 0 0;font-size:14px">WhatsApp opens with the receipt after you save. If the house has no WhatsApp, enter a family member's number.</p>
 <label id="lKind">Type<select id="kind"><option>Advance</option><option>Final settlement</option><option>Other expense</option></select></label>
-<div class="two"><label>Paid by<select id="mode"><option>Cash</option><option>UPI</option><option>Bank</option></select></label>
-<label>Date (blank = today)<input id="date" type="date"></label></div>
+<div class="two"><label><span>Paid by <i class="rq">*</i></span><select id="mode" aria-required="true"><option value="">Choose</option><option>Cash</option><option>UPI</option><option>Bank</option></select></label>
+<label><span>Date <i class="rq">*</i></span><input id="date" type="date" aria-required="true"></label></div>
 <div class="upi" id="pQr" hidden></div>
 <p class="err" id="ePay" role="alert"></p><button class="go" id="bPay">Save</button></form>
 <h2 style="margin-top:22px;font-size:20px" id="pHist">Payments</h2><div id="pList"></div>
@@ -343,6 +343,11 @@ dialog form{display:grid;gap:12px;margin-top:14px}
 <label>Amount (₹)<input id="iamt" inputmode="numeric" maxlength="9" required></label>
 <label>Note (optional)<input id="inote" maxlength="80"></label>
 <p class="err" id="eInc" role="alert"></p><button class="go" id="bInc">Save</button></form></dialog>
+<style>/* Updates of the day, for the committee only */
+#bell{position:relative;flex:none;width:46px;min-height:44px;padding:0;display:grid;place-items:center;background:#ffffff14;color:#ffe9b0;border:1px solid #ffe9b066}#bell[hidden]{display:none}#bell svg{position:static;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 10%}#bellN{position:absolute;top:-5px;right:-5px;min-width:21px;height:21px;padding:0 5px;border-radius:11px;background:#ffd34d;color:#3a0c10;border:2px solid #6d0f1c;font:700 12.5px/17px Arial,sans-serif;text-align:center}#bellN[hidden]{display:none}#bell.ring svg{animation:ring 1.1s ease 2}@keyframes ring{0%,to{transform:rotate(0)}15%{transform:rotate(18deg)}35%{transform:rotate(-15deg)}55%{transform:rotate(10deg)}75%{transform:rotate(-6deg)}}.still #bell svg{animation:none}
+#nwT{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 4px}#nwT span{background:var(--field);border-radius:12px;padding:7px 9px;font-size:13px;line-height:1.3}#nwT b{display:block;font-size:18px;overflow-wrap:anywhere}
+.nu{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;padding:9px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:inherit;text-align:start;font-weight:400;line-height:1.35}.nu>svg{width:36px;height:36px;padding:7px;border-radius:50%;background:var(--leafbg);color:var(--leaf);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.nu.e>svg{background:var(--ambbg);color:var(--amb)}.nu.g>svg{background:#7d0f1c;color:#ffe9b0}.nu b{display:block;font-size:16px;overflow-wrap:anywhere}.nu small{display:block;font-size:13.5px;color:var(--soft);overflow-wrap:anywhere}.nu time{font-size:13px;color:var(--soft);text-align:end;white-space:nowrap}.nu time em{display:block;width:fit-content;margin:2px 0 0 auto;font-style:normal;font-weight:700;font-size:12px;padding:0 7px;border-radius:9px;background:#a8142c;color:#fff}.nu.v b{text-decoration:line-through;color:var(--soft)}</style>
+<dialog id="dNews" aria-labelledby="nwH"><div class="top"><h2 id="nwH">Updates</h2><button data-close>Close</button></div><div class="chips" id="nwD" role="group" aria-label="Day"><button data-nd="0" aria-pressed="true">Today</button><button data-nd="1" aria-pressed="false">Yesterday</button></div><div id="nwT"></div><div id="nwL"></div></dialog>
 <dialog id="dRep" aria-labelledby="rpT"><div class="top"><h2 id="rpT">Daily report</h2><button data-close>Close</button></div>
 <label>Date<input type="date" id="rpD"></label><p class="err" id="eRp" role="alert"></p><img id="rpI" alt="" hidden style="display:block;width:min(100%,440px);height:auto;margin:10px auto;border:1px solid var(--line);border-radius:12px"><button class="go" id="bRps" disabled style="width:100%;position:sticky;bottom:0">Send to the WhatsApp group</button></dialog>
 <dialog id="dVoid" aria-labelledby="vT"><div class="top"><h2 id="vT">Remove this entry?</h2><button data-close>Close</button></div>
@@ -460,8 +465,8 @@ function build(){
 const tot=()=>({got:sum(H,h=>h.paid),fix:sum(H.filter(h=>!h.off),h=>h.fixed),inc:sum(live('income').filter(x=>!x.void),x=>x.amt),out:sum(E,x=>x.paid)});
 const chips=(el,cur,all)=>$(el).innerHTML=(all?[['all','All']]:[]).concat(Object.entries(ST)).map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===cur}">${n}</button>`).join('');
 function draw(){
- if(!me){dLive();return}
- build();if(ready){dRepBar();dTop()}const t=tot(),pc=t.fix?t.got/t.fix*100:0;
+ if(!me){dBell();dLive();return}
+ build();dBell();if(ready){dRepBar();dTop()}const t=tot(),pc=t.fix?t.got/t.fix*100:0;
  $('got').textContent=rs(t.got);$('gotof').textContent=ready?`of ${rs(t.fix)}, ${Math.round(pc)}%`:'Loading';$('gotbar').style.width=Math.min(100,pc)+'%';
  $('tabs').innerHTML=Object.entries(TABS).map(([k,n])=>`<button data-tab="${k}" ${k===tab?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${TI[k]}</svg><span>${n}</span></button>`).join('');
  for(const k in TABS)$('v-'+k).hidden=k!==tab;$('v-sign').hidden=true;$('toSign').hidden=true;document.body.classList.toggle('lv',tab==='live');scr();pill(navigator.onLine&&synced);
@@ -582,6 +587,23 @@ let known=null;function news(){const R=live('receipts'),was=known;known=new Map(
  const N=R.filter(r=>!was.has(r.id)&&ot(r)&&!r.void),V=R.filter(r=>r.void&&was.get(r.id)===false&&r.voidBy!==me.email);
  if(N.length>3)toast(`${N.length} new payments, ${rs(sum(N,r=>r.amt))}`,[[...new Set(N.map(r=>r.by))].join(', ')]);else for(const r of N)toast(`${rs(r.amt)} collected by ${r.by}`,h(r));if(N.length&&tab==='live')flash();
  for(const r of V.slice(0,2))toast(`${rs(r.amt)} entry removed`,[...h(r),r.why])}
+/* The bell: everything entered today and yesterday, by the time of entry. The number counts what others entered since this phone last opened the list. */
+const NI={p:'<path d="M12 4v16M5 13l7 7 7-7"/>',e:'<path d="M12 20V4M5 11l7-7 7 7"/>',g:'<path d="M7 3h7l5 5v13H7zM14 3v5h5M10 14l2 2 4-4"/>'};let nwDay=0,nwFrom=null,nwWas=0;
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return iso(d)},nwSeen=()=>{let v=null;try{v=localStorage.getItem('pongal-bell')}catch{}return num(v)};
+function ups(){const ms=r=>num(r.created?.toMillis?.())||num(r.at),day=r=>isDay.test(r.date)&&r.date!==iso(ms(r))?`. Dated ${dmy(r.date)}`:'',mk=(r,k,a,b,o)=>({t:ms(r),k,a,b:b+day(r)+(r.void?`. Removed: ${r.why||''}`:''),v:!!r.void,mine:r.byEmail===me.email,amt:num(r.amt),o}),
+ L=[...live('receipts').map(r=>{const h=H.find(x=>x.id===r.house);return mk(r,'p',`${rs(r.amt)} from ${h?.name||r.no}`,`${h?ST[h.st]+' street, house '+h.no+'. ':''}${r.mode}, collected by ${r.by}`,h?`data-house="${esc(h.id)}"`:'')}),
+ ...live('income').map(r=>mk(r,'p',`${rs(r.amt)} other income`,`${r.what}${r.note?', '+r.note:''}. Entered by ${r.by}`,'')),
+ ...live('spends').map(r=>{const x=E.find(q=>q.id===r.head);return mk(r,'e',`${rs(r.amt)} paid for ${x?.name||'an expense'}`,`${r.kind}, ${r.mode}, paid by ${r.by}`,x?`data-head="${esc(x.id)}"`:'')}),
+ ...(me.role==='admin'?regs().map(r=>({t:at(r),k:'g',a:`${r.name} registered`,b:`${ws(r.what).map(sv).join(', ')}. ${r.st==='ok'?'Confirmed':'Waiting for your check'}`,v:false,mine:false,amt:0,o:'data-rg="1"'})):[])];
+ return L.filter(x=>x.t&&iso(x.t)>=ago(1)).sort((a,b)=>b.t-a.t)}
+function dBell(){const b=$('bell');if(!me||!ready){b.hidden=true;return}b.hidden=false;const L=ups(),open=$('dNews').open,s=nwSeen(),N=L.filter(x=>!x.mine&&!x.v&&x.t>s).length;
+ $('bellN').hidden=!N||open;$('bellN').textContent=N>99?'99+':N;b.setAttribute('aria-label',N?`Updates, ${N} new`:'Updates');if(N>nwWas&&!open){b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring')}nwWas=N;if(!open)return;
+ const d=ago(nwDay),V=L.filter(x=>iso(x.t)===d),sm=(c)=>rs(sum(live(c).filter(r=>!r.void&&iso(num(r.created?.toMillis?.())||num(r.at))===d),r=>r.amt));
+ document.querySelectorAll('#nwD button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.nd===nwDay));$('nwT').innerHTML=[['Houses gave',sm('receipts')],['Other income',sm('income')],['Spent',sm('spends')]].map(([a,b])=>`<span>${a}<b>${b}</b></span>`).join('');
+ const h=V.map(x=>`<button class="nu ${x.k} ${x.v?'v':''}" ${x.o||'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true">${NI[x.k]}</svg><span><b>${esc(x.a)}</b><small>${esc(x.b)}</small></span><time>${new Date(x.t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})}${!x.mine&&!x.v&&x.t>nwFrom?'<em>New</em>':''}</time></button>`).join('')||`<p class="soft">Nothing was entered ${nwDay?'yesterday':'today'}.</p>`;if($('nwL').dataset.h!==h){$('nwL').innerHTML=h;$('nwL').dataset.h=h}
+ const top=Math.max(s,...L.map(x=>x.t));if(top>s)try{localStorage.setItem('pongal-bell',top)}catch{}}
+$('bell').onclick=()=>{nwDay=0;nwFrom=nwSeen();$('dNews').showModal();$('dNews').scrollTop=0;dBell()};$('dNews').addEventListener('close',()=>{nwWas=0;dBell()});
+$('dNews').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.nd){nwDay=+b.dataset.nd;dBell()}else if(b?.dataset.rg){$('dNews').close();$('rgBar').onclick()}});
 /* Totals only. A wrong year typed in a date falls back to the day of entry. */
 const isDay=/^\d{4}-\d{2}-\d{2}$/,dayOf=r=>isDay.test(r.date)&&r.date>=YEAR-1+'-07-01'&&r.date<=YEAR+'-06-30'&&!isNaN(new Date(r.date+'T00:00'))?r.date:iso(num(r.at)||Date.now());
 function summary(){
@@ -664,7 +686,7 @@ $('fReg').onsubmit=async e=>{e.preventDefault();if(rBusy)return;const er=(t,i)=>
  clearTimeout(late);rBusy=false;b.disabled=false;b.textContent='Register'};
 /* Admins */
 const regs=()=>Object.entries(RG).map(([id,r])=>({id,...r})).sort((a,b)=>at(b)-at(a));
-function dRegA(){if(me?.role!=='admin')return;const R=regs(),N=R.filter(r=>r.st!=='ok').length;$('rgN').hidden=$('rgBar').hidden=!N;$('rgN').textContent=N;$('rgBar').textContent=`${N} new ${N===1?'registration':'registrations'} for Thaipusam. Tap to see.`;
+function dRegA(){if(me?.role!=='admin')return;dBell();const R=regs(),N=R.filter(r=>r.st!=='ok').length;$('rgN').hidden=$('rgBar').hidden=!N;$('rgN').textContent=N;$('rgBar').textContent=`${N} new ${N===1?'registration':'registrations'} for Thaipusam. Tap to see.`;
  $('rgF').innerHTML=[['new',`New (${N})`],['ok',`Confirmed (${R.length-N})`]].map(([k,n])=>`<button data-ra="${k}" aria-pressed="${rgA===k}">${n}</button>`).join('');$('rgSw').textContent=SR?.on===false?'Open registration':'Stop registration';
  $('rgA').innerHTML=R.filter(r=>(r.st==='ok')===(rgA==='ok')).map(r=>{const W=ws(r.what).map(k=>tr(sv(k))).join(', ');return `<div class="rgc ${r.st==='ok'?'':'nw'}"><b style="font-size:18px">${esc(r.name)}</b><p><b>${ws(r.what).map(sv).join(', ')}</b></p><p translate="no">${esc(showPhone(r.phone))}<br>${esc(r.addr)}</p>${r.note?`<p>Message: ${esc(r.note)}</p>`:''}<small class="soft">${new Date(at(r)).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</small><div class="chips"><a href="tel:+${phone(r.phone)}">Call</a><a target="_blank" rel="noopener" href="${esc(wam(r.phone,`வணக்கம் ${r.name}. தைப்பூசத் திருவிழா ${YEAR}-க்கான உங்கள் பதிவு கிடைத்தது: ${W}. விவரங்களை உங்களுடன் பேசி உறுதி செய்கிறோம்.\n\n${tr(VIL)}`))}">WhatsApp</a>${r.st==='ok'?`<button data-rs="new" data-id="${esc(r.id)}">Hide name</button>`:`<button class="go" data-rs="ok" data-id="${esc(r.id)}">Confirm</button>`}<button data-rd="${esc(r.id)}">${rSure===r.id?'Tap again to delete':'Delete'}</button></div></div>`}).join('')||`<p class="soft">${rgA==='ok'?'Nobody is confirmed yet.':'No new registrations.'}</p>`}
 const pubReg=()=>regs().filter(r=>r.st==='ok').reverse().slice(-1000).map(r=>({i:r.id,n:String(r.name),w:ws(r.what)})),rsig=L=>JSON.stringify((L||[]).map(x=>[x.i,x.n,x.w]));
@@ -808,9 +830,13 @@ function dSheet(){
 /* Say plainly whether the entry has reached the database or is only on this phone */
 let doneMsg=null;const upMsg=w=>{if(!doneMsg)return;$('pDoneT').textContent=(w?'NOT UPLOADED YET: ':'Saved in the database: ')+doneMsg.t+(w?'. It is only on this phone. Keep this page open with the internet on.':'');$('pDone').classList.toggle('wait',w)};
 const payBtn=()=>{$('bPay').textContent=ctx.t==='house'&&goodPhone($('ph').value)?'Save and open WhatsApp':'Save'};$('ph').oninput=payBtn;
+/* Each new entry starts with today's date. For a house nobody has chosen "Paid by" yet, so it is never Cash by mistake. */
+const fresh=()=>{const h=ctx.t==='house';$('date').value=today();$('mode').value=h?'':'Cash';$('fPay').classList.toggle('opt',!h);bad([])};
+const bad=L=>['amt','ph','mode','date'].forEach(i=>L.includes(i)?$(i).setAttribute('aria-invalid','true'):$(i).removeAttribute('aria-invalid'));
+['amt','ph','mode','date'].forEach(i=>$(i).addEventListener(i==='mode'||i==='date'?'change':'input',()=>{if($(i).getAttribute('aria-invalid')){$(i).removeAttribute('aria-invalid');$('ePay').textContent=''}}));
 function sheet(t,id){
  ctx={t,id};pend=null;const h=t==='house';$('fPay').reset();$('ePay').textContent='';$('pDone').hidden=true;$('fPay').hidden=t==='head'&&me.role!=='admin';
- $('lKind').hidden=h;$('lWa').hidden=$('phH').hidden=!h;$('ph').value=h?showPhone(item()?.phone):'';payBtn();payQr();$('pHist').textContent=h?'Payments received':'Payments made';dSheet();$('dPay').showModal();$('dPay').scrollTop=0;
+ $('lKind').hidden=h;$('lWa').hidden=$('phH').hidden=!h;$('ph').value=h?showPhone(item()?.phone):'';fresh();payBtn();payQr();$('pHist').textContent=h?'Payments received':'Payments made';dSheet();$('dPay').showModal();$('dPay').scrollTop=0;
 }
 function edit(t,x){
  const h=t==='house';ctx2={t,x};$('eT').textContent=x?'Edit details':h?'Add a house':'Add expense item';$('fEdit').reset();$('eEdit').textContent='';
@@ -831,12 +857,13 @@ async function save(btn,err,job){
 }
 const why=e=>e?.code==='permission-denied'?'You do not have access to do this. Ask an admin.':e?.code==='resource-exhausted'?'The free daily limit is used up. Try again tomorrow.':'Not saved. Check the internet and try again.';
 $('fPay').onsubmit=async e=>{e.preventDefault();if($('bPay').disabled)return;const x=item(),h=ctx.t==='house',a=amount($('amt').value),by=me.name;
- if(!a){$('ePay').textContent='Enter the amount in whole rupees.';$('amt').focus();return}const pt=h?$('ph').value.trim():'',ph=pt&&goodPhone(pt);if(pt&&!ph){$('ePay').textContent='Check the WhatsApp number. It needs 10 digits.';$('ph').focus();return}const c=h?'receipts':'spends';
+ const pt=h?$('ph').value.trim():'',ph=pt&&goodPhone(pt),mode=$('mode').value,date=$('date').value,miss=[['amt','Amount',!a],['ph','WhatsApp number',h&&!ph],['mode','Paid by',!mode],['date','Date',!date]].filter(x=>x[2]);
+ if(miss.length){bad(miss.map(x=>x[0]));$('ePay').textContent='NOT saved. Fill this first: '+miss.map(x=>x[1]).join(', ')+'.'+(h&&pt&&!ph?' The WhatsApp number needs 10 digits.':'')+(!a&&$('amt').value.trim()?' The amount must be in whole rupees.':'');$(miss[0][0]).focus();return}const c=h?'receipts':'spends';
  if(!pend){const n=x.pays.reduce((m,r)=>Math.max(m,+String(r.no||'').split('-')[1]||0),0)+1;pend={ref:db.collection(c).doc(),no:x.id+'-'+n,at:Date.now()}}
- const P=pend,cx=ctx,r={amt:a,mode:$('mode').value,date:$('date').value||today(),by,at:P.at,byEmail:me.email,void:false,...(h?{house:x.id,no:P.no}:{head:x.id,kind:$('kind').value})};
+ const P=pend,cx=ctx,r={amt:a,mode,date,by,at:P.at,byEmail:me.email,void:false,...(h?{house:x.id,no:P.no}:{head:x.id,kind:$('kind').value})};
  if(!await save('bPay','ePay',()=>{const b=fs.batch();b.set(P.ref,{...r,created:stamp()});if(ph&&ph!==phone(x.phone))setPhone(b,x.id,ph);return b.commit()})){if(ctx!==cx||!$('dPay').open)toast(`NOT saved: ${rs(a)}`,[x.name,'Open the house and enter it again.']);return}
  const id=P.ref.id;if(pend===P)pend=null;D[c][id]??=r;if(ph)D.phones[x.id]={phone:ph};if(ctx!==cx||!$('dPay').open){draw();toast(`${queued?'Kept on this phone':'Saved'}: ${rs(a)}`,[x.name,h?'Receipt '+r.no:'Expense']);return}
- draw();$('amt').value='';$('date').value='';$('fPay').hidden=true;$('pDone').hidden=false;const y=item();
+ draw();$('amt').value='';fresh();$('fPay').hidden=true;$('pDone').hidden=false;const y=item();
  doneMsg={c,id,t:`${rs(a)}${h?'. Receipt '+r.no:''}`};upMsg(queued);
  const R1={...r,id},pic=h?picture(y,R1):null;pic?.catch(()=>{});
  $('pDoneB').innerHTML=(h?`<a class="go" target="_blank" rel="noopener" href="${esc(wa(y,receipt(y,R1)))}">${ph?'Send receipt to '+esc(showPhone(ph)):'Send receipt on WhatsApp'}</a><button id="picR">Send picture receipt</button><button id="cpR">Copy receipt</button>`:'')+`<button id="again">Enter another</button><button data-void="${esc(id)}" data-c="${c}">Wrong entry? Remove it</button>`;
@@ -909,7 +936,7 @@ $('bImp').onclick=async()=>{const f=$('impF').files[0],er=$('eImp');er.textConte
 $('login').onclick=async()=>{$('eLog').textContent='';try{await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider().setCustomParameters({prompt:'select_account'}))}catch(e){$('eLog').textContent=/popup-closed|cancelled/.test(e.code)?'':/unauthorized-domain/.test(e.code)?'This website address is not allowed in Firebase yet. See step 5 of the setup guide.':/popup-blocked|operation-not-supported/.test(e.code)?'Sign in is blocked here. Open the link in Chrome or Safari.':/network-request-failed|internal-error/.test(e.code)?'Google sign in could not load. Turn off any ad blocker for this page, check the internet and try again. ('+e.code+')':'Sign in did not work. Try again. ('+(e.code||'unknown error')+')'}};
 /* Entries that are still only on this phone, in words */
 const PW={},LBL={receipts:r=>`${rs(r.amt)}, ${r.no}, ${H.find(h=>h.id===r.house)?.name||''}`,spends:r=>`${rs(r.amt)}, expense`,income:r=>`${rs(r.amt)}, ${r.what}`};
-const WAIT={};const waiting=()=>Object.values(WAIT).reduce((a,b)=>a+b,0);
+const WAIT={};/* A payment and the phone number saved with it count as one entry. A number waiting alone still counts. */const waiting=()=>Object.entries(WAIT).reduce((n,[k,v])=>k==='phones'?n:n+v,0)||WAIT.phones||0;
 $('logout').onclick=async()=>{if(waiting()){$('eOut').textContent=waiting()+' entries are not uploaded yet. Connect to the internet first.';return}
  const home=location.href.split('#')[0];stop();me=null;known=null;keep(false);history.replaceState(null,'',home);document.body.className='out';document.querySelectorAll('dialog[open]').forEach(d=>d.close());draw();scrollTo(0,0);try{await firebase.auth().signOut();await Promise.race([(async()=>{await fs.terminate();await fs.clearPersistence()})(),new Promise(r=>setTimeout(r,3000))])}catch{}location.replace(home)};
 /* Access was removed: leave the committee pages */
