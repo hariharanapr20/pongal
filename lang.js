@@ -52,10 +52,10 @@ function tr(s){if(now()!=='ta')return s;const t=String(s),k=t.trim().replace(/\s
 const seen=new WeakMap(),AT=['placeholder','aria-label'];
 const text=n=>{const o=seen.get(n);let en;if(o&&(n.data===o.ta||n.data===o.en))en=o.en;else{en=n.data;const k=en.trim();if(/[஀-௿]/.test(k)&&BACK[k])en=BACK[k]}const T=on(n),ta=T?tr(en):o?.ta??en,w=T?ta:en;seen.set(n,{en,ta});if(n.data!==w)n.data=w};
 const attr=e=>{for(const a of AT){const v=e.getAttribute(a);if(v==null)continue;const k='en_'+a;if(e[k]==null||(v!==e[k]&&v!==e[k+'t']))e[k]=v;const w=e[k+'t']=on(e)?tr(e[k]):e[k];if(v!==w)e.setAttribute(a,w)}};
-const walk=r=>{if(r.nodeType===3){if(!/^(SCRIPT|STYLE)$/.test(r.parentNode?.nodeName))text(r);return}if(r.nodeType!==1||/^(SCRIPT|STYLE)$/.test(r.nodeName))return;attr(r);for(const c of r.childNodes)walk(c)};
+const walk=r=>{if((r.nodeType===1?r:r.parentElement)?.closest('#run'))return;/* the honour strip always shows both languages */if(r.nodeType===3){if(!/^(SCRIPT|STYLE)$/.test(r.parentNode?.nodeName))text(r);return}if(r.nodeType!==1||/^(SCRIPT|STYLE)$/.test(r.nodeName))return;attr(r);for(const c of r.childNodes)walk(c)};
 document.querySelectorAll('option:not([value])').forEach(o=>o.setAttribute('value',o.text));
 const ob=new MutationObserver(L=>{for(const m of L){if(m.type==='characterData')walk(m.target);else m.addedNodes.forEach(walk)}});
 const go=()=>{document.documentElement.lang=ui();walk(document.body)};
 ob.observe(document.body,{subtree:true,childList:true,characterData:true});go();document.documentElement.classList.remove('wait');
-window.LANG={get now(){return now()},get ui(){return ui()},tr,work(v){if(v!==work){work=v;go()}},set(l){lang=l;try{localStorage.setItem('pongal-lang',l)}catch{}go()}};
+window.LANG={get now(){return now()},get ui(){return ui()},tr,ta:k=>X[k]||k,work(v){if(v!==work){work=v;go()}},set(l){lang=l;try{localStorage.setItem('pongal-lang',l)}catch{}go()}};
 }
