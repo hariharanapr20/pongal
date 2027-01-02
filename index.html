@@ -173,6 +173,10 @@ table{width:100%;border-collapse:collapse}th,td{padding:8px 4px;text-align:end;b
 </style>
 <style>
 /* Compact live page */
+.vw{display:flex;width:max-content;margin:0 0 8px auto;gap:3px;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.vw button{display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px;border:0;border-radius:9px;background:none;font-size:14px;font-weight:700}.vw svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.vw [aria-pressed=true]{background:#ffd34d;color:#3a0c10}
+#dash.tab .gv,#dash:not(.tab) .tv{display:none!important}
+.tv{margin-top:8px;max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:10px}.tv table{font-size:14px;font-variant-numeric:tabular-nums}.tv th,.tv td{padding:6px 9px;white-space:nowrap}.tv td:first-child{white-space:normal;overflow-wrap:anywhere}.tv th{position:sticky;top:0;padding:0;background:#7d0f1c;color:#ffe9b0;border:0}.tv th button{width:100%;min-height:44px;padding:4px 9px;border:0;border-radius:0;background:none;color:inherit;font-size:13px;font-weight:700;text-align:inherit;line-height:1.2}.tv th button::after{content:"";display:inline-block;margin-inline-start:5px;border:4px solid transparent;vertical-align:middle;opacity:.45;border-top-color:currentColor;translate:0 2px}.tv th[aria-sort] button::after{opacity:1}.tv th[aria-sort=ascending] button::after{border-top-color:transparent;border-bottom-color:currentColor;translate:0 -2px}
+.tv tbody tr:nth-child(even){background:var(--field)}.tv tfoot td{position:sticky;bottom:0;background:var(--card);border-top:2px solid var(--sun);border-bottom:0;font-weight:700}@media(max-width:375px){.tv table{font-size:12.5px}.tv th,.tv td{padding-inline:6px}.tv th button{padding-inline:6px;font-size:12px}}@media(max-width:340px){.tv th,.tv td,.tv th button{padding-inline:4px}.tv table{font-size:12px}.tv th button{font-size:11.5px}.tv th:not([aria-sort]) button::after{display:none}}@media(min-width:900px){.vw{margin-top:10px}}
 #v-live{display:grid;gap:14px}#v-live>*{margin:0;min-width:0}#v-live .sec{margin:0 0 8px!important;font-size:clamp(20px,5.4vw,26px);padding-bottom:3px;border-bottom-width:2px}
 .ah{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--sun);margin-bottom:-6px!important}#v-live .ah .sec{border:0;margin:0!important;flex:none}.ah{align-items:center}.ah p{line-height:1.3;text-wrap:balance}.ah p{margin:0;font-size:12.5px;text-align:end}
 #v-live .tiles{gap:8px}#v-live .tiles>span{padding:7px 12px;font-size:13.5px;line-height:1.3}#v-live .tiles b{font-size:21px;line-height:1.15}#v-live .tiles small{display:block;font-size:12px;line-height:1.3}
@@ -202,15 +206,16 @@ body.lv #hero .cta{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-
 <div class="ah"><h2 class="sec" id="acc">Live accounts</h2><p class="soft" id="lAt"></p></div>
 <p id="lNone" class="soft" hidden>The figures and graphs will appear here when the committee starts the collection.</p>
 <div id="dash"><div class="tiles" id="lTrio"></div>
-<div class="lt" id="lT" role="group" aria-label="Sections"><button data-lt="0" aria-pressed="true">Graph</button><button data-lt="1" aria-pressed="false">Day by day</button><button data-lt="2" aria-pressed="false">Collection</button><button data-lt="3" aria-pressed="false">Expenses</button></div>
+<div class="lt" id="lT" role="group" aria-label="Sections"><button data-lt="0" aria-pressed="true">Total</button><button data-lt="1" aria-pressed="false">Day by day</button><button data-lt="2" aria-pressed="false">Collection</button><button data-lt="3" aria-pressed="false">Expenses</button></div>
+<div class="vw" id="vW" role="group" aria-label="Show"><button data-vw="" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>Graph</span></button><button data-vw="tab" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M4 14.5h16M10 10v9"/></svg><span>Table</span></button></div>
 <div class="lps">
-<div class="lp2"><div class="card lp on"><div class="hd"><h2>Money received and spent</h2><small>Running total, day by day</small></div><div class="key" id="kTime"></div><div class="plot" id="cTime"></div><details><summary>Show these figures as a table</summary><div id="tTime"></div></details></div>
-<div class="card lp"><div class="hd"><h2>Received each day</h2><small id="dayT"></small></div><div class="plot" id="cDay"></div></div></div>
+<div class="lp2"><div class="card lp on"><div class="hd"><h2>Money received and spent</h2><small>Running total, day by day</small></div><div class="gv"><div class="key" id="kTime"></div><div class="plot" id="cTime"></div></div><div class="tv" id="tTime"></div></div>
+<div class="card lp"><div class="hd"><h2>Received each day</h2><small id="dayT"></small></div><div class="plot gv" id="cDay"></div><div class="tv" id="tDay"></div></div></div>
 <div class="card lp"><div class="hd"><b class="big" id="lGot"></b><small id="lOf"></small></div><div class="bar"><i id="lBar"></i></div>
-<div class="hd nx"><h2>Collection by street</h2><small>Collected, out of the fixed amount</small></div><div id="cSt"></div>
-<div class="hd nx"><h2>Houses</h2><small>How many houses have paid</small></div><div id="cHs"></div>
-<div class="hd nx"><h2>How people paid</h2><small>House payments only</small></div><div id="cMd"></div></div>
-<div class="card lp"><div class="hd"><b class="big" id="lOut"></b><small>Expenses, biggest first</small></div><div class="hd"><h2>Where the money went</h2></div><div id="lEx"></div></div>
+<div class="hd nx"><h2>Collection by street</h2><small>Collected, out of the fixed amount</small></div><div id="cSt" class="gv"></div><div class="tv" id="tcSt"></div>
+<div class="hd nx"><h2>Houses</h2><small>How many houses have paid</small></div><div id="cHs" class="gv"></div><div class="tv" id="tcHs"></div>
+<div class="hd nx"><h2>How people paid</h2><small>House payments only</small></div><div id="cMd" class="gv"></div><div class="tv" id="tcMd"></div></div>
+<div class="card lp"><div class="hd"><b class="big" id="lOut"></b><small>Expenses, biggest first</small></div><div class="hd"><h2>Where the money went</h2></div><div id="lEx" class="gv"></div><div class="tv" id="tlEx"></div></div>
 </div></div>
 <div class="ppb"><div id="tmBox" hidden><h2 class="sec">Collection committee</h2><div class="card"><p>Give your money only to these people, or pay by UPI. Ask for a receipt.</p><div class="ppl" id="tm"></div></div></div>
 <div id="hpBox" hidden><h2 class="sec">Questions?</h2><div class="card"><p>For any question about the collection or this page, contact:</p><div class="ppl" id="hp"></div></div></div></div>
@@ -469,15 +474,28 @@ function dLive(){
  const D0=(p.day||[]).filter(x=>isDay.test(x.d));
  $('kTime').innerHTML=key('in','Received',rs(rec))+key('outc','Spent',rs(p.out));
  if(D0.length){let c=0,e=0;const run=[{d:next(D0[0].d,-1),v:[0,0]},...D0.map(x=>({d:x.d,v:[c+=num(x.c),e+=num(x.e)]}))];plot($('cTime'),run,['in','outc'],['Received','Spent'],true);
-  $('tTime').innerHTML=`<table><thead><tr><th>Day</th><th>Received</th><th>Spent</th></tr></thead><tbody>${D0.map(x=>`<tr><td>${dm(x.d)}</td><td>${rs(x.c)}</td><td>${rs(x.e)}</td></tr>`).join('')}</tbody></table>`;
+  {let a=0,b=0;tbl('tTime',['Day','Received','Spent','In hand'],D0.map(x=>[[x.d,dm(x.d)],m$(a+=num(x.c)),m$(b+=num(x.e)),m$(a-b)]),null,[0,-1])}tbl('tDay',['Day','Received','Spent'],D0.map(x=>[[x.d,dm(x.d)],m$(num(x.c)),m$(num(x.e))]),['Total',rs(rec),rs(p.out)],[0,-1]);
   const end=D0[D0.length-1].d,by=Object.fromEntries(D0.map(x=>[x.d,num(x.c)])),span=Math.max(7,Math.min(14,Math.round((new Date(end)-new Date(D0[0].d))/864e5)+1));
   $('dayT').textContent=`${span} days up to ${dm(end)}`;plot($('cDay'),Array.from({length:span},(_,i)=>{const d=next(end,i-span+1);return {d,v:[by[d]||0]}}),['in'],['Received'],false)}
- else{$('cTime').innerHTML=$('cDay').innerHTML='<p class="soft">The graph starts with the first entry.</p>';$('tTime').innerHTML=$('dayT').textContent=''}
+ else{$('cTime').innerHTML=$('cDay').innerHTML='<p class="soft">The graph starts with the first entry.</p>';$('dayT').textContent='';for(const i of ['tTime','tDay'])$(i).innerHTML='<p class="soft" style="padding:0 10px">The table starts with the first entry.</p>'}
  const HS=[['in','Fully paid',f],['in2','Part paid',h],['track','Not paid yet',n]];$('cHs').innerHTML=seg(HS)+`<div class="key">${HS.map(x=>key(...x)).join('')}</div>`;
  $('cSt').innerHTML=Object.keys(ST).map(k=>{const a=num(p.st?.[k]?.a),b=num(p.st?.[k]?.b);return hbar(ST[k],a,`${rs(a)} of ${rs(b)}`,b,'in',1)}).join('');
  const MD=[['m1','Cash',num(md.Cash)],['m2','UPI',num(md.UPI)],['m3','Bank',num(md.Bank)]];$('cMd').innerHTML=seg(MD)+`<div class="key">${MD.map(([c,a,v])=>key(c,a,rs(v))).join('')}</div>`;
  const X=[...(p.ex||[])].sort((a,b)=>num(b.a)-num(a.a));$('lEx').innerHTML=X.map(x=>hbar(x.n,num(x.a),rs(x.a),num(X[0].a),'outc')).join('')||'<p class="soft">No expenses entered yet.</p>';
+ const pct=(a,b)=>[b?a/b:0,(b?Math.round(a/b*100):0)+'%'],S=Object.keys(ST).map(k=>[ST[k],num(p.st?.[k]?.a),num(p.st?.[k]?.b)]),sb=sum(S,x=>x[2]),sa=sum(S,x=>x[1]),mt=sum(MD,x=>x[2]);
+ tbl('tcSt',['Street','Target','Collected','%'],S.map(([n,a,b])=>[[n,n],m$(b),m$(a),pct(a,b)]),['Total',rs(sb),rs(sa),pct(sa,sb)[1]]);
+ tbl('tcHs',['Houses','Number','%'],HS.map(([,n,v])=>[[n,n],[v,v],pct(v,all)]),['Total',all,all?'100%':'0%']);
+ tbl('tcMd',['Type','Amount','%'],MD.map(([,n,v])=>[[n,n],m$(v),pct(v,mt)]),['Total',rs(mt),mt?'100%':'0%']);
+ tbl('tlEx',['Item','Amount','%'],X.map(x=>[[x.n,x.n],m$(num(x.a)),pct(num(x.a),num(p.out))]),['Total',rs(p.out),num(p.out)?'100%':'0%']);
 }
+/* Tables of the live page. A cell is [value to sort by, text to show]. A tap on a heading sorts; a second tap turns the order around. */
+const TBL={},m$=v=>[v,rs(v)];
+function tbl(id,head,rows,foot,sort){const o=TBL[id];TBL[id]={head,rows,foot,sort:o?.sort||sort};dTbl(id)}
+function dTbl(id){const {head,rows,foot,sort}=TBL[id],R=sort?[...rows].sort((a,b)=>{const x=a[sort[0]][0],y=b[sort[0]][0];return (typeof x==='number'?x-y:String(x).localeCompare(String(y),'ta'))*sort[1]}):rows,box=$(id),y=box.scrollTop;
+ box.innerHTML=`<table><thead><tr>${head.map((h,i)=>`<th scope="col"${sort?.[0]===i?` aria-sort="${sort[1]>0?'ascending':'descending'}"`:''}><button data-so="${i}">${h}</button></th>`).join('')}</tr></thead><tbody>${R.map(r=>`<tr>${r.map(c=>`<td>${esc(c[1])}</td>`).join('')}</tr>`).join('')}</tbody>${foot?`<tfoot><tr>${foot.map(c=>`<td>${esc(c)}</td>`).join('')}</tr></tfoot>`:''}</table>`;box.scrollTop=y}
+const view=v=>{$('dash').classList.toggle('tab',v==='tab');document.querySelectorAll('#vW button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.vw===v));try{localStorage.setItem('pongal-view',v)}catch{}drawn='';dLive()};
+try{if(localStorage.getItem('pongal-view')==='tab'){$('dash').classList.add('tab');document.querySelectorAll('#vW button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.vw==='tab'))}}catch{}
+document.addEventListener('click',e=>{const b=e.target.closest('#vW button,.tv th button');if(!b)return;if('vw' in b.dataset)return view(b.dataset.vw);const id=b.closest('.tv').id,i=+b.dataset.so,T=TBL[id],s=T.sort;T.sort=[i,s?.[0]===i?-s[1]:i?-1:1];dTbl(id);$(id).querySelector(`[data-so="${i}"]`).focus()});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!$('v-live').hidden)dLive()},150)});
 for(const k of ['online','offline'])addEventListener(k,()=>{if(!navigator.onLine)pubLive=false;draw()});
 /* Messages about new money. The page must be open or in the background: a closed app cannot be reached without a paid server. */
@@ -559,7 +577,8 @@ $('fUpi').onsubmit=async e=>{e.preventDefault();const er=(t,i)=>{$('eUpi').textC
 $('uBack').onclick=()=>{$('fUpi').hidden=false;$('uPay').hidden=true};
 /* Thaipusam registration. Visitors send one record that only admins can read. An admin confirms it, and then the name (never the number or address) is copied to site/reg for the live page. */
 const SV={kavadi:['Kavadi','<path d="M3 15C4 7 8 4 12 4s8 3 9 11M3 15h18M5 15v4M19 15v4M12 4V2M8 15c0-4 1.5-6 4-6s4 2 4 6"/><circle cx="12" cy="6.6" r=".7"/>'],ther:['Thiru Ther (temple car)','<path d="M12 2v2M8 8l4-4 4 4zM7 8h10v3H7zM6 11h12v5H6zM10 16v-3h4v3M4 16h16"/><circle cx="8" cy="19" r="2"/><circle cx="16" cy="19" r="2"/>'],alagu:['Alagu kuthuthal','<path d="M3 12h13M16 12c1-2 3-3 5-3-1 1-1 5 0 6-2 0-4-1-5-3zM6 9v6M3 12l2-1.5M3 12l2 1.5M10 10v4"/>'],vel:['108 Vel','<path d="M12 2c3 3.5 4.5 5.5 4.5 7.5S14.5 13 12 14c-2.5-1-4.5-2.5-4.5-4.5S9 5.5 12 2zM12 14v8M9.5 16h5M12 6v4"/>'],abi:['Abhishekam','<path d="M5 4h11l-1.5 3c2 1 2.5 2.5 2.5 4H4c0-1.5.5-3 2.5-4zM17 9l4 1M12 14v2M8 14v4M16 14v3M6 21h13"/>']},sv=k=>SV[k]?.[0]||'';
-let SR=null,RG={},rgK=null,rgF='all',rgA='new',rgFull=false,rBusy=false,rgT;
+/* rSure: the person whose Delete was tapped once. Kept here, not on the button, because the list may redraw between the two taps. */
+let rSure='',rST;let SR=null,RG={},rgK=null,rgF='all',rgA='new',rgFull=false,rBusy=false,rgT;
 const mine=()=>{try{return JSON.parse(localStorage.getItem('pongal-reg')||'[]').filter(x=>x&&x.i&&Array.isArray(x.w))}catch{return []}},ws=w=>(w||[]).filter(k=>SV[k]),at=r=>num(r.created?.toMillis?.())||Date.now();
 $('svs').innerHTML=Object.entries(SV).map(([k,[n,p]])=>`<button data-sv="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg><span>${n}</span><small data-sc="${k}"></small></button>`).join('');
 $('rW').insertAdjacentHTML('beforeend',Object.entries(SV).map(([k,[n]])=>`<label><input type="checkbox" value="${k}"><span>${n}</span></label>`).join(''));
@@ -583,7 +602,7 @@ $('fReg').onsubmit=async e=>{e.preventDefault();if(rBusy)return;const er=(t,i)=>
 const regs=()=>Object.entries(RG).map(([id,r])=>({id,...r})).sort((a,b)=>at(b)-at(a));
 function dRegA(){if(me?.role!=='admin')return;const R=regs(),N=R.filter(r=>r.st!=='ok').length;$('rgN').hidden=$('rgBar').hidden=!N;$('rgN').textContent=N;$('rgBar').textContent=`${N} new ${N===1?'registration':'registrations'} for Thaipusam. Tap to see.`;
  $('rgF').innerHTML=[['new',`New (${N})`],['ok',`Confirmed (${R.length-N})`]].map(([k,n])=>`<button data-ra="${k}" aria-pressed="${rgA===k}">${n}</button>`).join('');$('rgSw').textContent=SR?.on===false?'Open registration':'Stop registration';
- $('rgA').innerHTML=R.filter(r=>(r.st==='ok')===(rgA==='ok')).map(r=>{const W=ws(r.what).map(k=>tr(sv(k))).join(', ');return `<div class="rgc ${r.st==='ok'?'':'nw'}"><b style="font-size:18px">${esc(r.name)}</b><p><b>${ws(r.what).map(sv).join(', ')}</b></p><p translate="no">${esc(showPhone(r.phone))}<br>${esc(r.addr)}</p>${r.note?`<p>Message: ${esc(r.note)}</p>`:''}<small class="soft">${new Date(at(r)).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</small><div class="chips"><a href="tel:+${phone(r.phone)}">Call</a><a target="_blank" rel="noopener" href="${esc(wam(r.phone,`வணக்கம் ${r.name}. தைப்பூசத் திருவிழா ${YEAR}-க்கான உங்கள் பதிவு கிடைத்தது: ${W}. விவரங்களை உங்களுடன் பேசி உறுதி செய்கிறோம்.\n\n${tr(VIL)}`))}">WhatsApp</a>${r.st==='ok'?`<button data-rs="new" data-id="${esc(r.id)}">Hide name</button>`:`<button class="go" data-rs="ok" data-id="${esc(r.id)}">Confirm</button>`}<button data-rd="${esc(r.id)}">Delete</button></div></div>`}).join('')||`<p class="soft">${rgA==='ok'?'Nobody is confirmed yet.':'No new registrations.'}</p>`}
+ $('rgA').innerHTML=R.filter(r=>(r.st==='ok')===(rgA==='ok')).map(r=>{const W=ws(r.what).map(k=>tr(sv(k))).join(', ');return `<div class="rgc ${r.st==='ok'?'':'nw'}"><b style="font-size:18px">${esc(r.name)}</b><p><b>${ws(r.what).map(sv).join(', ')}</b></p><p translate="no">${esc(showPhone(r.phone))}<br>${esc(r.addr)}</p>${r.note?`<p>Message: ${esc(r.note)}</p>`:''}<small class="soft">${new Date(at(r)).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</small><div class="chips"><a href="tel:+${phone(r.phone)}">Call</a><a target="_blank" rel="noopener" href="${esc(wam(r.phone,`வணக்கம் ${r.name}. தைப்பூசத் திருவிழா ${YEAR}-க்கான உங்கள் பதிவு கிடைத்தது: ${W}. விவரங்களை உங்களுடன் பேசி உறுதி செய்கிறோம்.\n\n${tr(VIL)}`))}">WhatsApp</a>${r.st==='ok'?`<button data-rs="new" data-id="${esc(r.id)}">Hide name</button>`:`<button class="go" data-rs="ok" data-id="${esc(r.id)}">Confirm</button>`}<button data-rd="${esc(r.id)}">${rSure===r.id?'Tap again to delete':'Delete'}</button></div></div>`}).join('')||`<p class="soft">${rgA==='ok'?'Nobody is confirmed yet.':'No new registrations.'}</p>`}
 const pubReg=()=>regs().filter(r=>r.st==='ok').reverse().slice(-1000).map(r=>({i:r.id,n:String(r.name),w:ws(r.what)})),rsig=L=>JSON.stringify((L||[]).map(x=>[x.i,x.n,x.w]));
 /* The admin who pressed the button updates the live page at once. Another admin's phone does it only if that did not happen. */
 let rOwn=0;function pushReg(){clearTimeout(rgT);rgT=setTimeout(()=>{if(!me||!rgK||!SR)return;const L=pubReg();if(rsig(L)!==rsig(SR.list))fs.doc('site/reg').set({on:SR.on!==false,list:L}).catch(()=>{})},Date.now()-rOwn<12000?400:15000+Math.random()*15000)}
@@ -593,9 +612,9 @@ function subReg(){return db.collection('reg').onSnapshot({includeMetadataChanges
 $('rgBar').onclick=()=>{tab='more';rgA='new';history.replaceState(null,'','#more');draw();$('rgSet').open=true;$('rgSet').scrollIntoView()};
 $('rgSw').onclick=async()=>{const b=$('rgSw');b.disabled=true;$('eRg').textContent='';try{await fs.doc('site/reg').set({on:SR?.on===false,list:SR?.list||[]})}catch(x){$('eRg').textContent=why(x)}b.disabled=false};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,ref=i=>db.doc('reg/'+i),bad=x=>$('eRg').textContent=why(x);
- if(d.sv)regOpen(d.sv);else if(d.lt){document.querySelectorAll('#lT button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.lp').forEach((x,i)=>x.classList.toggle('on',i===+d.lt));dLive()}else if(d.rf){rgF=d.rf;rgFull=false;dReg()}else if(b.id==='rgAll'){rgFull=true;dReg()}else if(d.ra){rgA=d.ra;dRegA()}
+ if(d.sv)regOpen(d.sv);else if(d.lt){document.querySelectorAll('#lT button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.lp').forEach((x,i)=>x.classList.toggle('on',i===+d.lt));drawn='';dLive()}else if(d.rf){rgF=d.rf;rgFull=false;dReg()}else if(b.id==='rgAll'){rgFull=true;dReg()}else if(d.ra){rgA=d.ra;dRegA()}
  else if(d.rs){$('eRg').textContent='';rOwn=Date.now();ref(d.id).update({st:d.rs,doneBy:me.email}).catch(bad)}
- else if(d.rd){if(b.dataset.sure){rOwn=Date.now();ref(d.rd).delete().catch(bad)}else{b.dataset.sure=1;b.textContent='Tap again to delete'}}});
+ else if(d.rd){clearTimeout(rST);if(rSure===d.rd){rSure='';rOwn=Date.now();ref(d.rd).delete().catch(bad)}else{rSure=d.rd;rST=setTimeout(()=>{rSure='';dRegA()},8000);dRegA()}}});
 /* Language */
 const lngBtn=()=>{$('lng').textContent=LANG.now==='ta'?'English':'தமிழ்';$('lng').lang=LANG.now==='ta'?'en':'ta'};
 $('lng').onclick=()=>{LANG.set(LANG.now==='ta'?'en':'ta');lngBtn();draw();dReg()};
