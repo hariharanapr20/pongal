@@ -284,7 +284,7 @@ body.lv #hero .cta{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-
 <div class="sets">
 <details class="set adm" id="rgSet"><summary><span><b>Thaipusam registrations <em id="rgN" class="nb" hidden></em></b><small>Call people, then confirm to show the name</small></span></summary><div class="in2"><p class="soft">Call each person first. When you press Confirm, the name shows on the live page. The mobile number and address never show there.</p><div class="chips" id="rgF"></div><div id="rgA"></div>
 <div class="chips" style="margin-top:12px"><button data-csv="reg">Download list</button><button id="rgSw"></button></div><p class="err" id="eRg" role="alert"></p></div></details>
-<details class="set" open><summary><span><b>Live page for the village</b><small>Copy or open the link</small></span></summary><div class="in2"><p class="soft">Anyone with this link sees the totals, graphs and expense items, without signing in. It never shows what each house paid.</p>
+<details class="set" open><summary><span><b>Live page for the village</b><small>Copy or open the link</small></span></summary><div class="in2"><p class="soft">Anyone with this link sees the totals, graphs and expense items, without signing in. What a house paid is shown only in the top givers strip and in the name search, and you can switch off both below.</p>
 <div class="chips"><button id="cpLive">Copy live link</button><button id="seeLive">See live page</button><button id="cpCom">Copy committee sign-in link</button></div></div></details>
 <details class="set" id="mySet"><summary><span><b>My entries</b><small>Check or remove a payment you entered by mistake</small></span></summary><div class="in2"><p class="soft">The payments you entered, newest first. A removed entry stays in the list, crossed out, and no longer counts.</p><div id="myE"></div></div></details>
 <details class="set"><summary><span><b>Payment alerts</b><small>Know when another collector enters money</small></span></summary><div class="in2"><p class="soft">While this app is open, a message always comes at the top.</p><div class="al" data-al></div></div></details>
@@ -296,7 +296,7 @@ body.lv #hero .cta{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-
 <details class="set adm"><summary><span><b>Collectors on the live page</b><small>Names and numbers villagers can call</small></span></summary><div class="in2"><p class="soft">Everyone on the internet can see this name, street and number. Ask each person first.</p><div id="tmE"></div>
 <form id="fTm" style="display:grid;gap:12px;margin-top:14px" autocomplete="off"><label>Name<input id="tName" maxlength="40" required></label><div class="two"><label>Contact number<input id="tPh" type="tel" maxlength="18" required placeholder="10-digit mobile"></label><label>Street<select id="tSt"></select></label></div><p class="err" id="eTm" role="alert"></p><button class="go" id="bTm">Show on the live page</button></form></div></details>
 <details class="set adm"><summary><span><b>Top givers on the live page</b><small>The moving strip at the top</small></span></summary><div class="in2"><p class="soft">The strip shows the name, street and total amount of the five houses that gave the most. It never shows a phone number. Hide them if somebody does not want their name there. Streets and Thaipusam names stay.</p><p id="tpS" style="font-weight:600"></p><p><button id="bTp"></button></p><p class="err" id="eTp" role="alert"></p><div id="enN"></div></div></details>
-<details class="set sup"><summary><span><b>Name search on the live page</b><small>Let villagers find their own name</small></span></summary><div class="in2"><p class="soft">Switch this on so that villagers can find their own name when they pay by UPI. Anyone can then look up a name, street and house number. It never shows amounts or phone numbers.</p><p id="fdS" style="font-weight:600"></p><p><button id="bFd"></button></p><p class="err" id="eFd" role="alert"></p></div></details>
+<details class="set sup"><summary><span><b>Name search on the live page</b><small>Let villagers find their own name</small></span></summary><div class="in2"><p class="soft">Switch this on so that villagers can find their own name when they pay by UPI. Anyone can then look up a name, street and house number. After a name is tapped, it also shows the fixed amount, paid amount and balance of that house. It never shows phone numbers.</p><p id="fdS" style="font-weight:600"></p><p><button id="bFd"></button></p><p id="faS" style="font-weight:600"></p><p><button id="bFa"></button></p><p class="err" id="eFd" role="alert"></p></div></details>
 <details class="set adm"><summary><span><b>House list</b><small>Load the starting list once</small></span></summary><div class="in2"><p class="soft">Load the starting list once, before collection begins.</p><label>Starting list file<input id="impF" type="file" accept=".json,application/json"></label><p><button id="bImp">Load list</button></p><p class="err" id="eImp" role="alert"></p></div></details>
 <details class="set"><summary><span><b>Backup</b><small>Download houses, payments and expenses</small></span></summary><div class="in2"><p class="soft">Download these every evening during collection. The first three open in Excel.</p><div class="chips"><button data-csv="houses">Houses</button><button data-csv="receipts">Payments</button><button data-csv="spends">Expenses</button><button id="nextY" class="adm">List for next year</button></div></div></details></div>
 </section>
@@ -314,9 +314,15 @@ dialog form{display:grid;gap:12px;margin-top:14px}
 #amt{font-size:26px;font-weight:700;min-height:58px}.ent{padding:10px 0;border-bottom:1px solid var(--line)}.ent .chips{margin:6px 0 0}.ent.v>div:first-child{text-decoration:line-through;color:var(--soft)}
 .err{color:var(--red);font-weight:600;margin:0}.err:empty{display:none}
 </style>
+<style>
+/* Contribution card: the same one for a visitor who tapped a name and for the committee's payment box */
+.cc{background:linear-gradient(120deg,#5c0811,#8a1322 55%,#6d0c18);color:#fff3cf;color-scheme:light;border:1px solid #d9a93a;border-radius:16px;padding:10px 14px 12px;margin-top:10px}.cc[hidden]{display:none}.cc h3{margin:0 0 6px;font-size:15px;line-height:1.3;color:#ffd34d}
+.cc dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}.cc dt{font-size:14px;line-height:1.3}.cc dd{margin:0;font-size:19px;line-height:1.3;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.cc .hi{font-size:24px;line-height:1.05;color:#ffd34d}
+.cc i{display:block;height:8px;margin-top:8px;border-radius:8px;background:#ffffff2e;overflow:hidden}.cc i b{display:block;height:100%;border-radius:8px;background:#ffc93c}.cc p{margin:6px 0 0;font-size:14px}
+</style>
 <dialog id="dPay" aria-labelledby="pName">
 <div class="top"><h2 id="pName"></h2><button data-close>Close</button></div>
-<div class="soft" id="pSub"></div><div class="sum" id="pSum"></div>
+<div class="soft" id="pSub"></div><div class="cc" id="pSum"></div>
 <div class="done" id="pDone" hidden><p id="pDoneT"></p><div class="chips" id="pDoneB"></div></div>
 <form id="fPay" autocomplete="off">
 <div class="chips" id="quick" style="margin:0"></div>
@@ -370,9 +376,10 @@ dialog form{display:grid;gap:12px;margin-top:14px}
 <dialog id="dUpi" aria-labelledby="uT"><div class="top"><h2 id="uT">Pongal temple donation by UPI</h2><button data-close>Close</button></div>
 <form id="fUpi" autocomplete="off"><label id="lUn">Your name<input id="uName" maxlength="60" required placeholder="Type your name in Tamil or English"></label>
 <div class="line" id="uSel" hidden><span><b id="uSelN" translate="no"></b><br><span class="soft" id="uSelH"></span></span><button type="button" id="uClr">Change</button></div>
+<div class="cc" id="uCard" role="status" translate="yes" hidden></div>
 <p class="soft" id="uHint" role="status" style="margin:-6px 0 0;font-size:15px" hidden></p><div class="fnd" id="uFound"></div>
 <label id="lUph" hidden>Your mobile number<input id="uPh" type="tel" inputmode="tel" maxlength="18" placeholder="10-digit mobile"></label>
-<div class="chips" style="margin:0"><button type="button" data-ua="500">₹500</button><button type="button" data-ua="1000">₹1,000</button><button type="button" data-ua="2000">₹2,000</button></div>
+<div class="chips" style="margin:0"><button type="button" id="uBal" hidden></button><button type="button" data-ua="500">₹500</button><button type="button" data-ua="1000">₹1,000</button><button type="button" data-ua="2000">₹2,000</button></div>
 <label>Amount (₹)<input id="uAmt" inputmode="numeric" maxlength="7" required></label><p class="err" id="eUpi" role="alert"></p><button class="go">Continue to pay</button></form>
 <div id="uPay" hidden><h2 style="font-size:20px;margin:14px 0 8px">1. Pay with any UPI app</h2><div class="upi" id="uBox"></div>
 <h2 style="font-size:20px;margin:20px 0 4px">2. Tell the committee</h2><p>After you pay, press this. WhatsApp opens with the message ready. Send it with the payment screenshot.</p><p><a class="go" id="uSend" target="_blank" rel="noopener" style="width:100%">I have paid, send message</a></p>
@@ -616,7 +623,7 @@ function summary(){
  return {got:t.got,fix:t.fix,inc:t.inc,out:t.out,st,ex:E.filter(x=>x.paid).map(x=>({n:String(x.name),a:x.paid,...(x.fixed?{g:x.fixed}:{})})),day:Object.keys(dd).sort().map(d=>({d,...dd[d]})),hs:{f,p,n:on.length-f-p,...(ag?{ag}:{})},md};
 }
 /* The phone that made the entry updates the public page at once. The others wait and write only if that did not happen: every write is sent to all visitors and counts towards the free daily limit. */
-let pubT=0,own=false;function pushPub(){pushTop(own);if(!me||!ready||!synced||(pubT&&!own))return;clearTimeout(pubT);pubT=setTimeout(()=>{pubT=0;if(!me||!synced)return;own=false;const p=summary(),j=plain(p);if(j===lastPub)return;lastPub=j;fs.doc('public/'+YEAR).set({...p,at:Date.now()}).catch(()=>{lastPub=''})},own?1200:20000+Math.random()*20000)}
+let pubT=0,own=false;function pushPub(){pushTop(own);pushPaid(own);if(!me||!ready||!synced||(pubT&&!own))return;clearTimeout(pubT);pubT=setTimeout(()=>{pubT=0;if(!me||!synced)return;own=false;const p=summary(),j=plain(p);if(j===lastPub)return;lastPub=j;fs.doc('public/'+YEAR).set({...p,at:Date.now()}).catch(()=>{lastPub=''})},own?1200:20000+Math.random()*20000)}
 /* Every field of summary() must be listed here. A field left out is neither sent nor drawn when only that field changes. */
 const plain=p=>JSON.stringify({got:p.got,fix:p.fix,inc:p.inc,out:p.out,st:Object.fromEntries(Object.keys(ST).map(k=>[k,{a:p.st?.[k]?.a,b:p.st?.[k]?.b}])),ex:(p.ex||[]).map(x=>({n:x.n,a:x.a,g:x.g||undefined})),day:(p.day||[]).map(x=>({d:x.d,c:x.c,e:x.e})),hs:{f:p.hs?.f,p:p.hs?.p,n:p.hs?.n,ag:p.hs?.ag||undefined},md:{Cash:p.md?.Cash,UPI:p.md?.UPI,Bank:p.md?.Bank}});
 /* UPI: the QR and the link carry the UPI ID, name, amount and a short note */
@@ -639,13 +646,22 @@ const words=s=>skel(s).split(' ').filter(w=>w.length>1),one=s=>words(s).length?'
 function index(){const o={};for(const h of H)if(!h.off)for(const k of new Set(keys(h.name)))(o[k]??=[]).push({i:h.id,n:String(h.name),s:h.st,o:h.no});return o}
 const sigOf=o=>{let x=5381;for(const c of JSON.stringify(o))x=(x*33^c.codePointAt(0))>>>0;return String(x)};
 async function syncFind(on){if(fBusy||!ready||!synced)return;const o=on?index():{},sig=on?sigOf(o):'';if(SF&&SF.on===on&&SF.sig===sig)return;fBusy=true;
- try{const old=await fs.collection('find').get(),b=fs.batch();if(on&&!SF?.on)await fs.doc('site/find').set({on:true,sig:''});const sg=a=>JSON.stringify((a||[]).map(z=>[z.i,z.n,z.s,z.o])),was={};old.forEach(x=>{was[x.id]=sg(x.data().h);if(!o[x.id])b.delete(x.ref)});for(const k in o)if(was[k]!==sg(o[k]))b.set(fs.doc('find/'+k),{h:o[k]});b.set(fs.doc('site/find'),{on,sig});await b.commit()}finally{fBusy=false}}
-const dFind=()=>{$('fdS').textContent=SF?.on?'Name search is on.':'Name search is off.';$('bFd').textContent=SF?.on?'Switch off name search':'Switch on name search'};
+ try{const old=await fs.collection('find').get(),b=fs.batch();if(on&&!SF?.on)await fs.doc('site/find').set({on:true,sig:''},{merge:true});const sg=a=>JSON.stringify((a||[]).map(z=>[z.i,z.n,z.s,z.o])),was={};old.forEach(x=>{was[x.id]=sg(x.data().h);if(!o[x.id])b.delete(x.ref)});for(const k in o)if(was[k]!==sg(o[k]))b.set(fs.doc('find/'+k),{h:o[k]});b.set(fs.doc('site/find'),{on,sig},{merge:true});await b.commit()}finally{fBusy=false}}
+/* y/<year>/paid holds two numbers for each house, fixed and paid, for the card after a visitor taps a name. Any committee phone keeps them in step. */
+let PD=null,pdU=null,pdT=0;const amtOn=()=>!!SF?.on&&SF.amt!==false;
+function paidDiff(){return H.filter(h=>!h.off).map(h=>[h.id,Math.round(num(h.fixed)),num(h.paid)]).filter(([i,f,p])=>!PD[i]||PD[i].f!==f||PD[i].p!==p)}
+function pushPaid(q){if(me&&amtOn()&&!pdU){pdU=db.collection('paid').onSnapshot({includeMetadataChanges:true},s=>{if(s.metadata.fromCache)return;PD={};s.forEach(x=>PD[x.id]=x.data());pushPaid()},()=>{pdU=null;PD=null});subs.push(()=>{pdU?.();pdU=null;PD=null})}
+ if(!me||!ready||!synced||!PD||!amtOn()||(pdT&&!q)||!paidDiff().length)return;clearTimeout(pdT);pdT=setTimeout(()=>{pdT=0;if(!me||!ready||!synced||!PD||!amtOn())return;const L=paidDiff();if(!L.length)return;const b=fs.batch();for(const[i,f,p]of L.slice(0,400))b.set(db.doc('paid/'+i),{f,p});b.commit().catch(()=>{})},q?1200:3000+Math.random()*9000)}
+const dFind=()=>{$('bFa').hidden=!SF?.on;$('faS').hidden=!SF?.on;$('faS').textContent=amtOn()?'Amounts are shown after a name is tapped.':'Amounts are hidden.';$('bFa').textContent=amtOn()?'Hide amounts':'Show amounts';$('fdS').textContent=SF?.on?'Name search is on.':'Name search is off.';$('bFd').textContent=SF?.on?'Switch off name search':'Switch on name search'};
+$('bFa').onclick=async()=>{const b=$('bFa');$('eFd').textContent='';b.disabled=true;try{await fs.doc('site/find').set({amt:!amtOn()},{merge:true})}catch(e){$('eFd').textContent=why(e)}b.disabled=false};
 $('bFd').onclick=async()=>{const b=$('bFd');$('eFd').textContent='';if(!ready){$('eFd').textContent='Load the house list first.';return}b.disabled=true;try{await syncFind(!SF?.on)}catch(e){$('eFd').textContent=why(e)}b.disabled=false};
 /* A visitor pays by UPI. Nothing is written to the database: the committee gets a message and enters the payment after checking. */
 let FO=null,FC={},fTm,PK=null,NEW=false;
 const uNew=on=>{NEW=on;$('lUph').hidden=!on;$('uPh').required=on},uHint=t=>{$('uHint').textContent=t;$('uHint').hidden=!t};
-function uPick(h){PK=h;$('eUpi').textContent='';$('uSel').hidden=!h;$('lUn').hidden=!!h;$('uName').required=!h;$('uFound').innerHTML='';uHint('');uNew(false);if(h){$('uSelN').textContent=h.n;$('uSelH').textContent=`${ST[h.s]} street, house ${h.o}`}}
+function uPick(h){PK=h;$('eUpi').textContent='';$('uSel').hidden=!h;$('lUn').hidden=!!h;$('uName').required=!h;$('uFound').innerHTML='';uHint('');uNew(false);if(h){$('uSelN').textContent=h.n;$('uSelH').textContent=`${ST[h.s]} street, house ${h.o}`}uGave(h)}
+/* The fixed and paid amount of the one house that was tapped. Without internet, or when the super admin hides amounts, the form works without the card. */
+async function uGave(h){const c=$('uCard'),b=$('uBal');c.hidden=b.hidden=true;c.innerHTML='';if(!h||!db)return;let v;try{v=(await db.doc('paid/'+h.i).get()).data()}catch{}if(PK!==h||!v)return;const f=num(v.f),p=num(v.p),l=f-p;
+ c.innerHTML=card('Your contribution '+YEAR,'Fixed',f,p)+(f&&l<=0?'<p>Fully paid. Thank you.</p>':'');c.hidden=false;if(f&&l>0){b.dataset.ua=l;b.textContent='Balance '+rs(l);b.hidden=false}}
 const GO={upi(){$('fUpi').reset();$('fUpi').hidden=false;$('uPay').hidden=true;$('eUpi').textContent='';uPick(null);$('dUpi').showModal();FC={};FO=fs?fs.doc('site/find').get().then(x=>!!x.data()?.on).catch(()=>false):null},acc:()=>jump('acc'),ev:()=>jump('ev'),help:()=>jump('hpBox')};
 const jump=i=>$(i).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 async function look(){const q=$('uName').value,w=words(q),k=keys(q)[0];if(PK)return;if(q.trim().length<2){$('uFound').innerHTML='';uHint('');uNew(false);return}
@@ -818,12 +834,13 @@ $('bRps').onclick=async()=>{if(!RP)return;const {f,q}=RP,b=$('bRps');if(navigato
 function dRepBar(){let s='';try{s=localStorage.getItem('pongal-rep')||''}catch{}const q=me?.role==='admin'&&ready&&new Date().getHours()>=18&&s!==today()?dayRep(today()):null,v=q?q.day+q.inc:0;$('repBar').hidden=!v;if(v)$('repBar').textContent=`Collected today: ${rs(q.day)}${q.inc?`, other income ${rs(q.inc)}`:''}. Tap to send the daily report to the group.`}
 setInterval(()=>{if(me)dRepBar()},300000);
 /* House and expense sheet */
+const card=(t,a,f,p)=>{const l=f-p;return`${t?`<h3>${t}</h3>`:''}<dl><div><dt>${a}</dt><dd>${f?rs(f):'Not set'}</dd></div><div><dt>Paid</dt><dd class="hi">${rs(p)}</dd></div><div>${f&&l<0?`<dt>Extra</dt><dd>${rs(-l)}</dd>`:`<dt>Balance due</dt><dd>${f?rs(l):'–'}</dd>`}</div></dl>${f?`<i aria-hidden="true"><b style="width:${Math.min(100,p/f*100)}%"></b></i>`:''}`};
 const item=()=>ctx&&(ctx.t==='house'?H:E).find(x=>x.id===ctx.id);
 const ent=(r,c,t)=>`<div class="ent ${r.void?'v':''}"><div>${esc(t)}</div><small class="soft">${esc(dmy(r.date))}, ${esc(r.by)}${r.void?'. Removed: '+esc(r.why):''}${num(r.was)&&r.was!==r.amt?'. First entered as '+rs(r.was):''}</small>${r.void?'':`<div class="chips">${sup?`<button data-fix="${esc(r.id)}" data-c="${c}">Edit amount</button>`:''}${c==='receipts'?`<a class="go" target="_blank" rel="noopener" href="${esc(wa(item(),receipt(item(),r)))}">Send receipt</a><button data-pic="${esc(r.id)}">Picture</button>`:''}${me.role==='admin'||(c==='receipts'&&r.byEmail===me.email)?`<button data-void="${esc(r.id)}" data-c="${c}">Remove entry</button>`:''}</div>`}</div>`;
 function dSheet(){
  const x=item();if(!x)return;const h=ctx.t==='house';
  $('pName').textContent=x.name;$('pSub').textContent=h?`${ST[x.st]} street, house ${x.no}`:'Expense';
- const left=x.fixed-x.paid;$('pSum').innerHTML=[[h?'Fixed':'Agreed',x.fixed?rs(x.fixed):'Not set'],['Paid',rs(x.paid)],left<0&&x.fixed?['Extra',rs(-left)]:['Balance due',x.fixed?rs(left):'–']].map(([a,b])=>`<span>${a}<b>${b}</b></span>`).join('');
+ const left=x.fixed-x.paid;$('pSum').innerHTML=card(h?'Contribution '+YEAR:'',h?'Fixed':'Agreed',x.fixed,x.paid);
  $('pSub').textContent+=x.last?`. ${h?'Gave':'Cost'} ${rs(x.last)} in 2026`:h&&x.fixed&&'last' in x?'. No payment in 2026':'';
  const Q=h?[...new Set([left,500,1000,1500,2000].filter(v=>v>0))].slice(0,5):left>0?[left]:[];$('quick').innerHTML=Q.map(v=>`<button type="button" data-amt="${v}">${rs(v)}</button>`).join('');
  $('pList').innerHTML=x.pays.map(r=>ent(r,h?'receipts':'spends',`${rs(r.amt)}, ${h?r.no+', ':r.kind+', '}${r.mode}`)).reverse().join('')||'<p class="soft">Nothing entered yet.</p>';
@@ -963,7 +980,7 @@ async function enter(u){
  subs.push(ref.onSnapshot(x=>{if(x.exists){const n=x.data();if(n.role!==me.role||n.name!==me.name){me={email,...n};document.body.classList.toggle('admin',n.role==='admin');draw()}}else if(!x.metadata.fromCache)gone()},()=>gone()));
  if(m.role==='admin')subs.push(fs.collection('members').onSnapshot({includeMetadataChanges:true},q=>{/* the database rules let only the super admin read this list */
   if(q.metadata.fromCache&&!sup)return;sup=true;document.body.classList.add('super');M={};q.forEach(x=>M[x.id]=x.data());if(tab==='more')dMore()},()=>{}));
- if(m.role==='admin')subs.push(fs.doc('site/find').onSnapshot(x=>{SF=x.data()||{on:false,sig:''};if(tab==='more')dFind()},()=>{}));
+ subs.push(fs.doc('site/find').onSnapshot(x=>{SF=x.data()||{on:false,sig:''};if(tab==='more')dFind();pushPaid()},()=>{}));
  if(m.role==='admin')subs.push(subReg());
  const fresh={};let rcv=false;
  for(const c of Object.keys(D))subs.push(db.collection(c).onSnapshot({includeMetadataChanges:true},q=>{
