@@ -36,7 +36,7 @@ const X={
 };
 const M='(−?₹[\\d,]+)',R=(s,f)=>[new RegExp('^'+s.replaceAll('₹₹',M)+'$'),f],st='(Periya|South|North|Katraja)';
 const P=[
-R('₹(\\d+) lakh',a=>`₹${a} லட்சம்`),R('(₹\\d+ lakh|₹[\\d,]+) reached!',a=>`${tr(a)} எட்டிவிட்டோம்!`),R('Next milestone: (.+)',a=>`அடுத்த மைல்கல்: ${tr(a)}`),R('Final target: (.+)',a=>`இறுதி இலக்கு: ${tr(a)}`),R('Target (.+) completed',a=>`இலக்கு ${tr(a)} நிறைவேறியது`),R('₹₹ to go',a=>`இன்னும் ${a}`),
+R('₹(\\d+) lakh',a=>`₹${a} லட்சம்`),R('(₹\\d+ lakh|₹[\\d,]+) reached!',a=>`${tr(a)} எட்டிவிட்டோம்!`),R('₹₹ to go',a=>`இன்னும் ${a}`),
 R('(\\d+) days to go',a=>`இன்னும் ${a} நாட்கள்`),R('(\\d+) registered',a=>`${a} பேர்`),R('₹₹ received',a=>`${a} வரவு`),R('₹₹ collected by (.+)',(a,b)=>`${a} வசூலித்தவர் ${b}`),R('₹₹ entry removed',a=>`${a} பதிவு நீக்கப்பட்டது`),R('(\\d+) new payments?, ₹₹',(a,b)=>`${a} புதிய ${a==='1'?'வரவு':'வரவுகள்'}, ${b}`),R(st+' street: ₹₹',(a,b)=>`${X[a]} தெரு: ${b}`),
 R('Pongal festival (\\d+)',a=>`பொங்கல் திருவிழா ${a}`),
 R('of ₹₹, (\\d+)%',(a,b)=>`${a}-ல், ${b}%`),R('of ₹₹ from houses, (\\d+)%',(a,b)=>`வீட்டு வசூல் இலக்கு ${a}, ${b}%`),R('₹₹ of ₹₹',(a,b)=>`${b}-ல் ${a}`),R('₹₹ of ₹₹, (\\d+)%',(a,b,c)=>`${b}-ல் ${a}, ${c}%`),R('of (\\d+) houses',a=>`மொத்தம் ${a} வீடுகளில்`),R('(\\d+) expense items?',a=>`${a} செலவு வகைகள்`),R('Houses ₹₹, other ₹₹',(a,b)=>`வீடுகள் ${a}, பிற ${b}`),R('Updated (.+)',a=>`புதுப்பித்தது: ${a}`),R('(\\d+) days up to (.+)',(a,b)=>`${b} வரை ${a} நாட்கள்`),R('(Received|Spent) ₹₹',(a,b)=>`${X[a]} ${b}`),

@@ -1,7 +1,7 @@
 /* Opens the app without internet and keeps downloads small, because the free plan has a daily limit.
    Pictures, fonts and libraries come from the saved copy. After changing one of them, raise the number in N.
    The page itself comes from the network; after 4 seconds without an answer the saved copy opens. */
-const N='pongal-v27',F=['./','config.js','lang.js','hero.jpg','kadampari.woff2','lib/qrcode.js','manifest.webmanifest','logo.webp','logo-192.png','lib/firebase-app-compat.js','lib/firebase-auth-compat.js','lib/firebase-firestore-compat.js'];
+const N='pongal-v28',F=['./','config.js','lang.js','hero.jpg','kadampari.woff2','lib/qrcode.js','manifest.webmanifest','logo.webp','logo-192.png','lib/firebase-app-compat.js','lib/firebase-auth-compat.js','lib/firebase-firestore-compat.js'];
 const FIX=/\/lib\/|\.(jpg|png|webp|woff2)$/;
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(N).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==N&&x.startsWith('pongal-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
