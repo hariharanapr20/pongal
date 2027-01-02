@@ -171,25 +171,50 @@ table{width:100%;border-collapse:collapse}th,td{padding:8px 4px;text-align:end;b
 .rgn{list-style:none;margin:0;padding:0}.rgn li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 2px;border-bottom:1px solid #ecd9a6}.rgn b{font-size:16.5px;overflow-wrap:anywhere}.rgn span{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;flex:0 1 55%}.rgn i{font-style:normal;font-size:13px;font-weight:600;background:#ffe9b0;border-radius:99px;padding:2px 9px;white-space:nowrap}#rgAll{width:100%;margin-top:10px;background:#fff;color:#3a0c10;border-color:#e6c67a}
 @media(min-width:760px){.svs{grid-template-columns:repeat(5,minmax(0,1fr))}.svs button,.svs button:nth-child(n+4){grid-column:auto}#rgGo{width:auto;padding-inline:34px;display:block;margin-inline:auto}.rgn{columns:2;column-gap:28px}.rgn li{break-inside:avoid}.rgb{padding:18px}}
 </style>
-<section id="rgBox" aria-labelledby="rgT"><div class="rgh"><h2 id="rgT">Thaipusam registration</h2><p id="rgP">Friday, 22 January 2027. Please register. Our team will contact you.</p></div>
-<div class="rgb"><div class="svs" id="svs"></div><button id="rgGo" data-go="reg">Register now</button><div id="rgM"></div><div id="rgL" hidden></div></div></section>
-<h2 class="sec" id="acc">Live accounts</h2>
-<div class="al" data-al style="margin:0 0 14px"></div>
+<style>
+/* Compact live page */
+#v-live{display:grid;gap:14px}#v-live>*{margin:0;min-width:0}#v-live .sec{margin:0 0 8px!important;font-size:clamp(20px,5.4vw,26px);padding-bottom:3px;border-bottom-width:2px}
+.ah{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--sun);margin-bottom:-6px!important}#v-live .ah .sec{border:0;margin:0!important;flex:none}.ah{align-items:center}.ah p{line-height:1.3;text-wrap:balance}.ah p{margin:0;font-size:12.5px;text-align:end}
+#v-live .tiles{gap:8px}#v-live .tiles>span{padding:7px 12px;font-size:13.5px;line-height:1.3}#v-live .tiles b{font-size:21px;line-height:1.15}#v-live .tiles small{display:block;font-size:12px;line-height:1.3}
+.lp2{display:contents}.lt{display:flex;gap:3px;margin:10px 0 8px;padding:4px;border-radius:14px;background:var(--field)}.lt button{flex:1 1 auto;min-height:44px;padding:4px;border:0;border-radius:11px;background:none;font-size:13.5px;line-height:1.2;font-weight:700}.lt [aria-pressed=true]{background:#7d0f1c;color:#ffe9b0}
+#v-live .card{padding:12px 14px}#v-live .card h2{font-size:17px;line-height:1.25}.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 10px}.hd small{font-size:12.5px;color:var(--soft)}.hd .big{font-size:28px}.nx{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+#v-live .bar{height:9px;margin-top:5px}#v-live .key{gap:2px 14px;font-size:13.5px}#v-live .seg{height:14px;margin:7px 0 6px}#v-live .plot{margin-top:4px}#v-live details{margin:0}#v-live summary{font-size:13.5px;min-height:32px;padding-block:5px}
+#v-live .hb{padding:4px 0;font-size:14px}#v-live .hb .t{height:8px;margin-top:2px}#cSt{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}#cSt .top{flex-wrap:wrap;gap:0 6px}#cSt b{font-size:12.5px}
+#v-live .ppl .line{padding:7px 0;line-height:1.35}#v-live .ppl .line:last-child{padding-bottom:0}#v-live .ppl br+.soft,#v-live .ppl [translate]{font-size:14px}#v-live .ppl a{padding:4px 12px;font-size:14px}#v-live .card>p{margin:0;font-size:13.5px;line-height:1.4;color:var(--soft)}.ppb{display:grid;gap:14px}
+.ft{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.ft .al{flex:1 1 210px}.ft .al button{font-size:14px;min-height:44px}.ft .al p{font-size:12px;line-height:1.35;margin:4px 0 0}.ft a{color:inherit;font-weight:600;font-size:14px;padding:10px 0}
+#rgBox{margin:0;border-radius:16px}.rgh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-bottom-width:2px}.rgh h2{font-size:clamp(19px,5.2vw,25px)}.rgh p{margin:1px 0 0;font-size:13px;line-height:1.35}#rgGo{flex:none;width:auto;min-height:44px;margin:0;padding-inline:16px;font-size:15px;background:#ffd34d;color:#3a0c10;border-color:#ffd34d}
+.rgb{padding:10px}.svs{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.svs button,.svs button:nth-child(n+4){grid-column:auto;min-height:84px;padding:7px 1px 5px;gap:2px;border-radius:12px;font-size:12.5px;line-height:1.2}.svs svg{width:28px;height:28px}.svs small{font-size:11.5px}
+.rgm{margin-top:8px;padding:7px 10px;font-size:13.5px;line-height:1.4}#rgL h3{font-size:15px;margin:10px 0 5px}#rgL .chips{flex-wrap:nowrap;overflow-x:auto;gap:5px;margin:0 -10px;padding:0 10px 2px;scrollbar-width:none}#rgL .chips button{flex:none;font-size:13px;min-height:44px;padding-inline:11px}.rgn li{padding:6px 2px}.rgn b{font-size:15px;line-height:1.3}.rgn i{font-size:12px;padding:1px 8px}#rgAll{min-height:44px;margin-top:6px;font-size:14px}
+body.lv main{padding-block:12px}
+@media(max-width:899px){.lp:not(.on){display:none}
+#hero .pic>img{aspect-ratio:2.3;object-fit:cover;object-position:50% 100%}.tn{padding:2px 12px 10px}.tn .pl{margin:5px auto 2px;font-size:13px;line-height:1.4}.tn h1{font-size:clamp(21px,6.5vw,46px);line-height:1.22}.tn h1.en{font-size:clamp(18px,5.2vw,38px)}.plq{margin-top:9px;font-size:clamp(18px,5vw,34px);padding:.3em .9em .26em;outline-width:3px}
+body.lv #hero .cta{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:12px}.cta>.go{grid-column:span 3!important;min-height:50px;font-size:14.5px;line-height:1.2;padding:4px 8px;gap:6px}.cta>.go svg{width:20px;height:20px}.cta>.pn{order:1!important;font-size:12.5px;line-height:1.4}body.lv .cta>:not(.go,.pn){grid-column:span 2;order:2;min-height:44px}
+.evs{padding-bottom:10px}.days{margin-bottom:6px}.days button{min-height:44px}.days b{font-size:17px}.prog p{padding:2px 12px;font-size:14px}.prog h3{padding:3px 12px}
+#pnav{padding-block:4px calc(4px + env(safe-area-inset-bottom,0px))!important}#pnav button{min-height:50px}}
+@media(max-width:759px){.svs{grid-template-columns:repeat(6,minmax(0,1fr))}.svs button{grid-column:span 2!important;grid-template-columns:auto minmax(0,1fr);justify-items:start;align-items:center;align-content:center;text-align:start;gap:0 6px;min-height:52px!important;padding:5px 4px 5px 7px!important;font-size:13.5px}.svs button:nth-child(n+4){grid-column:span 3!important}.svs svg{width:25px;height:25px;grid-row:1/3}.svs small:empty{display:none}.svs span:has(+small:empty){grid-row:1/3}}
+@media(max-width:375px){.svs button{font-size:12.5px;gap:0 4px;padding-inline:5px 2px!important}.svs svg{width:20px;height:20px}.cta>.go{font-size:13px;padding-inline:5px}.cta>.go svg{display:none}#v-live .ppl a{padding-inline:8px;font-size:13px}#v-live .ppl .line>span:last-child{gap:5px}.lt button{font-size:12px;padding:2px 0}}
+.ppb:has(>div:not([hidden])~div:not([hidden])) #hpBox{margin-top:-6px}
+@media(max-width:340px){.svs button{grid-column:span 3!important}.svs button:last-child{grid-column:span 6!important}.ah{flex-wrap:wrap}}
+@media(min-width:900px){.lp2{display:grid;gap:12px}.lt{display:none}.lps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px;align-items:start}#v-live .tiles b{font-size:25px}.ppb{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.svs button,.svs button:nth-child(n+4){font-size:15px}.svs small{font-size:13px}body.lv main{max-width:1180px}}
+</style>
+<section id="rgBox" aria-labelledby="rgT"><div class="rgh"><div><h2 id="rgT">Thaipusam registration</h2><p id="rgP">Friday, 22 January 2027. Please register. Our team will contact you.</p></div><button id="rgGo" data-go="reg">Register</button></div>
+<div class="rgb"><div class="svs" id="svs"></div><div id="rgM"></div><div id="rgL" hidden></div></div></section>
+<div class="ah"><h2 class="sec" id="acc">Live accounts</h2><p class="soft" id="lAt"></p></div>
 <p id="lNone" class="soft" hidden>The figures and graphs will appear here when the committee starts the collection.</p>
-<div id="dash">
-<h2 class="sub">Overall</h2><div class="dash"><div class="wide"><div class="tiles" id="lTrio"></div></div>
-<div class="card wide"><h2>Money received and spent</h2><p class="soft">Running total, day by day</p><div class="key" id="kTime"></div><div class="plot" id="cTime"></div><details><summary>Show these figures as a table</summary><div id="tTime"></div></details></div></div>
-<h2 class="sub">Collection</h2><div class="dash">
-<div class="card wide"><b class="big" id="lGot"></b><div class="soft" id="lOf"></div><div class="bar" style="margin-top:8px"><i id="lBar"></i></div></div>
-<div class="card"><h2>Received each day</h2><p class="soft" id="dayT"></p><div class="plot" id="cDay"></div></div>
-<div class="two2"><div class="card"><h2>Houses</h2><p class="soft">How many houses have paid</p><div id="cHs"></div></div><div class="card"><h2>How people paid</h2><p class="soft">House payments only</p><div id="cMd"></div></div></div>
-<div class="card wide"><h2>Collection by street</h2><p class="soft">Collected, out of the fixed amount</p><div id="cSt"></div></div></div>
-<h2 class="sub">Expenses</h2><div class="dash"><div class="card wide"><b class="big" id="lOut"></b><h2 style="margin-top:8px">Where the money went</h2><p class="soft">Expenses, biggest first</p><div id="lEx"></div></div></div>
-</div>
-<p class="soft" id="lAt"></p>
-<div id="tmBox" hidden><h2 class="sec">Collection committee</h2><div class="card"><p>Give your money only to these people, or pay by UPI. Ask for a receipt.</p><div class="ppl" id="tm"></div></div></div>
-<p><a href="invite.jpg" target="_blank" rel="noopener" style="color:inherit;font-weight:600">See the invitation</a></p>
-<div id="hpBox" hidden><h2 class="sec">Questions?</h2><div class="card"><p>For any question about the collection or this page, contact:</p><div class="ppl" id="hp"></div></div></div>
+<div id="dash"><div class="tiles" id="lTrio"></div>
+<div class="lt" id="lT" role="group" aria-label="Sections"><button data-lt="0" aria-pressed="true">Graph</button><button data-lt="1" aria-pressed="false">Day by day</button><button data-lt="2" aria-pressed="false">Collection</button><button data-lt="3" aria-pressed="false">Expenses</button></div>
+<div class="lps">
+<div class="lp2"><div class="card lp on"><div class="hd"><h2>Money received and spent</h2><small>Running total, day by day</small></div><div class="key" id="kTime"></div><div class="plot" id="cTime"></div><details><summary>Show these figures as a table</summary><div id="tTime"></div></details></div>
+<div class="card lp"><div class="hd"><h2>Received each day</h2><small id="dayT"></small></div><div class="plot" id="cDay"></div></div></div>
+<div class="card lp"><div class="hd"><b class="big" id="lGot"></b><small id="lOf"></small></div><div class="bar"><i id="lBar"></i></div>
+<div class="hd nx"><h2>Collection by street</h2><small>Collected, out of the fixed amount</small></div><div id="cSt"></div>
+<div class="hd nx"><h2>Houses</h2><small>How many houses have paid</small></div><div id="cHs"></div>
+<div class="hd nx"><h2>How people paid</h2><small>House payments only</small></div><div id="cMd"></div></div>
+<div class="card lp"><div class="hd"><b class="big" id="lOut"></b><small>Expenses, biggest first</small></div><div class="hd"><h2>Where the money went</h2></div><div id="lEx"></div></div>
+</div></div>
+<div class="ppb"><div id="tmBox" hidden><h2 class="sec">Collection committee</h2><div class="card"><p>Give your money only to these people, or pay by UPI. Ask for a receipt.</p><div class="ppl" id="tm"></div></div></div>
+<div id="hpBox" hidden><h2 class="sec">Questions?</h2><div class="card"><p>For any question about the collection or this page, contact:</p><div class="ppl" id="hp"></div></div></div></div>
+<div class="ft"><div class="al" data-al></div><a href="invite.jpg" target="_blank" rel="noopener">See the invitation</a></div>
 </section>
 <section id="v-sign" hidden><div class="card sign"><img src="hero.jpg" width="1200" height="617" alt="">
 <h2>Committee sign in</h2><p>For the people who collect the money. Only a Google account that the super admin has added can enter.</p>
@@ -411,7 +436,7 @@ const key=(c,n,v)=>`<span><i style="background:var(--${c})"></i>${n} ${v==null?'
 function ticks(m){const e=10**Math.floor(Math.log10(m/3||1)),s=[1,2,2.5,5,10].map(x=>x*e).find(x=>m/x<=4)||m,o=[];for(let v=0;;v+=s){o.push(v);if(v>=m)return o}}
 /* One plot for lines or columns. rows: [{d, v:[…]}], cols: colour of each series */
 function plot(el,rows,cols,names,lines){
- const W=el.clientWidth;if(!W)return;const Hh=lines?240:200,L=76,R=W-14,T=12,B=Hh-26,tk=ticks(Math.max(1,...rows.flatMap(r=>r.v))),mx=tk[tk.length-1];
+ const W=el.clientWidth;if(!W)return;const Hh=lines?172:132,L=76,R=W-14,T=12,B=Hh-26,tk=ticks(Math.max(1,...rows.flatMap(r=>r.v))),mx=tk[tk.length-1];
  const t0=+new Date(rows[0].d+'T00:00'),t1=+new Date(rows[rows.length-1].d+'T00:00'),bw=(R-L)/rows.length;
  const X=lines?i=>L+(R-L)*(new Date(rows[i].d+'T00:00')-t0)/(t1-t0||1):i=>L+bw*(i+.5),Y=v=>B-(B-T)*v/mx,f=x=>x.toFixed(1);
  let s=tk.map(v=>`<line x1="${L}" x2="${R}" y1="${f(Y(v))}" y2="${f(Y(v))}" stroke="var(--line)"/><text x="${L-8}" y="${f(Y(v)+4)}" text-anchor="end">${rs(v)}</text>`).join('');
@@ -496,7 +521,7 @@ const payQr=()=>{const on=ctx?.t==='house'&&$('mode').value==='UPI'&&U.id;$('pQr
 $('mode').onchange=payQr;$('amt').oninput=payQr;
 /* Contacts on the live page */
 let TEAM=[],SF=null;const wam=(p,t)=>`https://wa.me/${phone(p)}${t?'?text='+encodeURIComponent(t):''}`,stN=s=>ST[s]?ST[s]+' street':'All streets';
-const person=(n,s,p)=>`<div class="line"><span><b>${esc(n)}</b>${s?`<br><span class="soft">${s}</span>`:''}<br><span translate="no">${esc(showPhone(p))}</span></span><span><a href="tel:+${phone(p)}">Call</a><a href="${wam(p)}" target="_blank" rel="noopener">WhatsApp</a></span></div>`;
+const person=(n,s,p)=>`<div class="line"><span><b>${esc(n)}</b><br>${s?`<span class="soft">${s}</span>, `:''}<span translate="no" style="white-space:nowrap">${esc(showPhone(p))}</span></span><span><a href="tel:+${phone(p)}">Call</a><a href="${wam(p)}" target="_blank" rel="noopener">WhatsApp</a></span></div>`;
 function dTeam(){const L=TEAM.filter(x=>x&&x.n&&phone(x.p)).sort((a,b)=>'PSNK'.indexOf(a.s)-'PSNK'.indexOf(b.s));$('tmBox').hidden=!L.length;$('tm').innerHTML=L.map(x=>person(x.n,stN(x.s),x.p)).join('');
  $('hpBox').hidden=!HP.phone;if(HP.phone)$('hp').innerHTML=person(HP.name,'',HP.phone);
  $('tmE').innerHTML=L.map(x=>`<div class="line"><span><b>${esc(x.n)}</b> <small class="soft"><span>${stN(x.s)}</span><br><span translate="no">${esc(showPhone(x.p))}</span></small></span><button data-tm="${TEAM.indexOf(x)}">Remove</button></div>`).join('')||'<p class="soft">Nobody is shown yet.</p>'}
@@ -541,7 +566,7 @@ $('rW').insertAdjacentHTML('beforeend',Object.entries(SV).map(([k,[n]])=>`<label
 function dReg(){const open=SR?.on!==false,L=(SR?.list||[]).filter(x=>x?.n);$('rgGo').hidden=!open;$('rgP').textContent=open?'Friday, 22 January 2027. Please register. Our team will contact you.':'Registration is closed now. Please call the team.';
  document.querySelectorAll('[data-sc]').forEach(s=>{const n=L.filter(x=>ws(x.w).includes(s.dataset.sc)).length;s.textContent=n?n+' registered':''});
  const M=mine().filter(x=>!L.some(y=>y.i===x.i));$('rgM').innerHTML=M.map(x=>`<div class="rgm"><b translate="no">${esc(x.n)}</b>: ${ws(x.w).map(k=>`<span>${sv(k)}</span>`).join(', ')}<br><span>You are registered. Our team will contact you.</span></div>`).join('');
- $('rgL').hidden=!L.length;if(!L.length)return;const F=L.filter(x=>rgF==='all'||ws(x.w).includes(rgF)),S=rgFull?F:F.slice(0,10);
+ $('rgL').hidden=!L.length;if(!L.length)return;const F=L.filter(x=>rgF==='all'||ws(x.w).includes(rgF)),S=rgFull||F.length<5?F:F.slice(0,3);
  $('rgL').innerHTML=`<h3>People who registered</h3><div class="chips"><button data-rf="all" aria-pressed="${rgF==='all'}">All</button>${Object.keys(SV).filter(k=>L.some(x=>ws(x.w).includes(k))).map(k=>`<button data-rf="${k}" aria-pressed="${rgF===k}">${sv(k)}</button>`).join('')}</div><ul class="rgn">${S.map(x=>`<li><b translate="no">${esc(x.n)}</b><span>${ws(x.w).map(k=>`<i>${sv(k)}</i>`).join('')}</span></li>`).join('')}</ul>${F.length>S.length?'<button id="rgAll">Show all names</button>':''}`}
 function regOpen(k){if(SR?.on===false)return jump('rgBox');if(!rBusy){$('fReg').reset();$('eReg').textContent='';$('fReg').hidden=false;$('rOk').hidden=true;if(k)$('rW').querySelector(`[value=${k}]`).checked=true}$('dReg').showModal();$('dReg').scrollTop=0}
 GO.reg=()=>regOpen();$('fReg').addEventListener('input',()=>{if(!rBusy)$('eReg').textContent=''});$('rMore').onclick=()=>{$('fReg').reset();$('eReg').textContent='';$('fReg').hidden=false;$('rOk').hidden=true;$('dReg').scrollTop=0};
@@ -561,16 +586,16 @@ function dRegA(){if(me?.role!=='admin')return;const R=regs(),N=R.filter(r=>r.st!
  $('rgA').innerHTML=R.filter(r=>(r.st==='ok')===(rgA==='ok')).map(r=>{const W=ws(r.what).map(k=>tr(sv(k))).join(', ');return `<div class="rgc ${r.st==='ok'?'':'nw'}"><b style="font-size:18px">${esc(r.name)}</b><p><b>${ws(r.what).map(sv).join(', ')}</b></p><p translate="no">${esc(showPhone(r.phone))}<br>${esc(r.addr)}</p>${r.note?`<p>Message: ${esc(r.note)}</p>`:''}<small class="soft">${new Date(at(r)).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</small><div class="chips"><a href="tel:+${phone(r.phone)}">Call</a><a target="_blank" rel="noopener" href="${esc(wam(r.phone,`வணக்கம் ${r.name}. தைப்பூசத் திருவிழா ${YEAR}-க்கான உங்கள் பதிவு கிடைத்தது: ${W}. விவரங்களை உங்களுடன் பேசி உறுதி செய்கிறோம்.\n\n${tr(VIL)}`))}">WhatsApp</a>${r.st==='ok'?`<button data-rs="new" data-id="${esc(r.id)}">Hide name</button>`:`<button class="go" data-rs="ok" data-id="${esc(r.id)}">Confirm</button>`}<button data-rd="${esc(r.id)}">Delete</button></div></div>`}).join('')||`<p class="soft">${rgA==='ok'?'Nobody is confirmed yet.':'No new registrations.'}</p>`}
 const pubReg=()=>regs().filter(r=>r.st==='ok').reverse().slice(-1000).map(r=>({i:r.id,n:String(r.name),w:ws(r.what)})),rsig=L=>JSON.stringify((L||[]).map(x=>[x.i,x.n,x.w]));
 /* The admin who pressed the button updates the live page at once. Another admin's phone does it only if that did not happen. */
-let rOwn=false;function pushReg(){clearTimeout(rgT);rgT=setTimeout(()=>{rOwn=false;if(!me||!rgK||!SR)return;const L=pubReg();if(rsig(L)!==rsig(SR.list))fs.doc('site/reg').set({on:SR.on!==false,list:L}).catch(()=>{})},rOwn?400:15000+Math.random()*15000)}
+let rOwn=0;function pushReg(){clearTimeout(rgT);rgT=setTimeout(()=>{if(!me||!rgK||!SR)return;const L=pubReg();if(rsig(L)!==rsig(SR.list))fs.doc('site/reg').set({on:SR.on!==false,list:L}).catch(()=>{})},Date.now()-rOwn<12000?400:15000+Math.random()*15000)}
 function subReg(){return db.collection('reg').onSnapshot({includeMetadataChanges:true},q=>{RG={};q.forEach(x=>RG[x.id]=x.data({serverTimestamps:'estimate'}));dRegA();if(q.metadata.fromCache||q.metadata.hasPendingWrites)return;
  const R=regs(),was=rgK;rgK=new Set(R.map(r=>r.id));const N=was?R.filter(r=>!was.has(r.id)):R.filter(r=>r.st!=='ok');
  if(!was){if(N.length)toast(`${N.length} new ${N.length===1?'registration':'registrations'}`,['Open More, then Thaipusam registrations'])}else if(N.length>3)toast(`${N.length} new registrations`,[N.map(r=>r.name).join(', ')]);else for(const r of N)toast(`New registration: ${r.name}`,[ws(r.what).map(sv).join(', '),showPhone(r.phone)]);pushReg()},()=>{})}
 $('rgBar').onclick=()=>{tab='more';rgA='new';history.replaceState(null,'','#more');draw();$('rgSet').open=true;$('rgSet').scrollIntoView()};
 $('rgSw').onclick=async()=>{const b=$('rgSw');b.disabled=true;$('eRg').textContent='';try{await fs.doc('site/reg').set({on:SR?.on===false,list:SR?.list||[]})}catch(x){$('eRg').textContent=why(x)}b.disabled=false};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,ref=i=>db.doc('reg/'+i),bad=x=>$('eRg').textContent=why(x);
- if(d.sv)regOpen(d.sv);else if(d.rf){rgF=d.rf;rgFull=false;dReg()}else if(b.id==='rgAll'){rgFull=true;dReg()}else if(d.ra){rgA=d.ra;dRegA()}
- else if(d.rs){$('eRg').textContent='';rOwn=true;ref(d.id).update({st:d.rs,doneBy:me.email}).catch(bad)}
- else if(d.rd){if(b.dataset.sure){rOwn=true;ref(d.rd).delete().catch(bad)}else{b.dataset.sure=1;b.textContent='Tap again to delete'}}});
+ if(d.sv)regOpen(d.sv);else if(d.lt){document.querySelectorAll('#lT button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.lp').forEach((x,i)=>x.classList.toggle('on',i===+d.lt));dLive()}else if(d.rf){rgF=d.rf;rgFull=false;dReg()}else if(b.id==='rgAll'){rgFull=true;dReg()}else if(d.ra){rgA=d.ra;dRegA()}
+ else if(d.rs){$('eRg').textContent='';rOwn=Date.now();ref(d.id).update({st:d.rs,doneBy:me.email}).catch(bad)}
+ else if(d.rd){if(b.dataset.sure){rOwn=Date.now();ref(d.rd).delete().catch(bad)}else{b.dataset.sure=1;b.textContent='Tap again to delete'}}});
 /* Language */
 const lngBtn=()=>{$('lng').textContent=LANG.now==='ta'?'English':'தமிழ்';$('lng').lang=LANG.now==='ta'?'en':'ta'};
 $('lng').onclick=()=>{LANG.set(LANG.now==='ta'?'en':'ta');lngBtn();draw();dReg()};
