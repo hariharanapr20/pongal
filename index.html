@@ -3,7 +3,7 @@
 <title>தைப்பொங்கல் மற்றும் தைப்பூசத் திருவிழா, ஆர். நயம்பாடி</title>
 <meta name="description" content="ஆர். நயம்பாடி திருவிழா நிகழ்ச்சி விவரம், நேரலை வரவு செலவு, UPI மூலம் பணம் செலுத்துதல்.">
 <meta property="og:title" content="தைப்பொங்கல் மற்றும் தைப்பூசத் திருவிழா 2027, ஆர். நயம்பாடி"><meta property="og:description" content="நிகழ்ச்சி விவரம், நேரலை வரவு செலவு, UPI மூலம் பணம் செலுத்த."><meta property="og:type" content="website"><meta property="og:url" content="https://nayampadi.web.app/"><meta property="og:image" content="https://nayampadi.web.app/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="theme-color" content="#6d0f1c"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="app-192.png"><link rel="apple-touch-icon" href="app-192.png"><meta name="apple-mobile-web-app-title" content="Pongal 2K27"><meta name="application-name" content="Pongal 2K27">
+<meta name="theme-color" content="#6d0f1c"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo-192.png"><link rel="apple-touch-icon" href="logo-apple-180.png"><link rel="preload" as="image" href="logo.webp"><meta name="apple-mobile-web-app-title" content="Pongal 2K27"><meta name="application-name" content="Pongal 2K27">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@700&family=Mukta+Malar:wght@400;600;700&family=Noto+Serif+Tamil:wght@800&display=swap">
 <style>
@@ -77,8 +77,37 @@ body.lv #lng{background:#ffe9b0;color:#3a0c10}#hero .cta{display:none}
 .tst{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:16px;background:#6d0f1c;color:#fff;border:1.5px solid #ffc93c;box-shadow:0 8px 26px #0006;animation:drop .4s cubic-bezier(.2,1.2,.4,1)}@keyframes drop{from{transform:translateY(-30px);opacity:0}}.tst.bye{opacity:0;transition:opacity .35s}.tst>svg{width:34px;height:34px;flex:none;padding:6px;border-radius:50%;background:#ffc93c;color:#3a0c10;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tst b{display:block;font-size:17px;line-height:1.3;color:#ffe14d;overflow-wrap:anywhere}.tst small{font-size:14px;line-height:1.3;display:block;overflow-wrap:anywhere}
 .hit{animation:hit 1.8s ease-out}@keyframes hit{0%,45%{box-shadow:0 0 0 4px #ffc93c}to{box-shadow:0 0 0 14px #ffc93c00}}.al p{margin:6px 0 0;font-size:14px}
 </style>
+<style>
+/* Opening: the logo builds itself (ring turns in, vel comes down, feathers open, flower blooms) and then moves to its place at the top. Once per visit. */
+#logo{flex:none;width:48px;height:48px;min-height:0;padding:0;border:0;border-radius:50%;background:none;margin-right:auto}#logo img{display:block;width:100%;height:100%}.hbar{gap:10px}#logo:active{transform:scale(.94)}
+body:not(.lv) header .in{position:relative;padding-left:68px}body:not(.lv) .hbar{position:static}body:not(.lv) #logo{position:absolute;left:12px;top:50%;margin-top:-23px;width:46px;height:46px}
+@media(max-width:480px){body.lv #logo{width:44px;height:44px}body.lv .hbar{gap:8px}body.lv .hr{gap:6px}body.lv #lng,body.lv #toSign{font-size:14px;padding-inline:9px}body.lv .pill{font-size:14px;gap:6px}}
+.pill{min-width:0}#pillT{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pill i,.hr,#lng{flex:none}@media(max-width:375px){body.lv #toSign{max-width:96px;line-height:1.2}}
+#open{position:fixed;inset:0;z-index:99;display:grid;place-items:center;cursor:pointer}#open::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,#8f1626,#6d0f1c 45%,#4a0812);transition:opacity .42s ease-out}
+#open .st{position:relative;width:min(70vw,44vh,340px);aspect-ratio:1;transform-origin:0 0}#open .st>*{position:absolute;inset:0;width:100%;height:100%}
+#open .dc{border-radius:50%;background:#fffaf0;scale:.74;animation:o-in .4s cubic-bezier(.2,.8,.3,1) both}
+#open .rg{-webkit-mask:radial-gradient(circle closest-side,#0000 69.6%,#000 70%);mask:radial-gradient(circle closest-side,#0000 69.6%,#000 70%);animation:o-rg 1s .05s cubic-bezier(.2,.8,.3,1) both}
+#open .vl{clip-path:polygon(50.00% 20.56%,62.19% 34.50%,62.19% 50.00%,54.13% 57.75%,54.13% 59.30%,53.10% 63.53%,46.90% 63.53%,45.87% 59.30%,45.87% 57.75%,37.81% 50.00%,37.81% 34.50%);animation:o-vl .62s .42s cubic-bezier(.25,1.25,.4,1) both}
+#open .fl{clip-path:polygon(35.28% 59.30%,45.87% 59.30%,46.90% 63.53%,53.10% 63.53%,54.13% 59.30%,64.72% 59.30%,64.72% 75.83%,35.28% 75.83%);transform-origin:50% 71%;animation:o-fl .6s .98s cubic-bezier(.3,1.3,.5,1) both}
+#open .ft{transform-origin:50% 58%;animation:o-ft .55s calc(.72s + var(--d)*.07s) cubic-bezier(.2,.8,.3,1) both}
+#open .whole{animation:o-al .25s 1.5s linear both}
+#open .sh{border-radius:50%;overflow:hidden}#open .sh::after{content:"";position:absolute;inset:-20% 30%;background:linear-gradient(90deg,#0000,#fff6cf99,#0000);rotate:20deg;animation:o-sh .6s 1.55s both ease-in-out}
+#open.go::before{opacity:0}#open.go .st{transition:transform .46s cubic-bezier(.5,0,.15,1),opacity .12s .4s;opacity:0}#open.cut .st{transition:opacity .2s}
+@keyframes o-in{from{opacity:0;transform:scale(.5)}}@keyframes o-rg{from{opacity:0;transform:rotate(-150deg) scale(1.25)}}@keyframes o-vl{from{opacity:0;transform:translateY(-62%)}}@keyframes o-fl{from{opacity:0;transform:scale(.1)}}@keyframes o-ft{from{opacity:0;transform:rotate(var(--r)) scale(.25)}}@keyframes o-al{from{opacity:0}}@keyframes o-sh{from{transform:translateX(-260%)}to{transform:translateX(260%)}}
+</style>
+<script>
+/* Plays once per visit. A tap skips it. It does not run for people who turned movement off, nor if the picture is slow to come. */
+function opening(again){const el=document.documentElement,ss=k=>{try{return again?'':k()}catch{return ''}};
+ if(document.getElementById('open')||matchMedia('(prefers-reduced-motion:reduce)').matches||ss(()=>localStorage.getItem('pongal-still'))||ss(()=>sessionStorage.getItem('pongal-open')))return;
+ try{sessionStorage.setItem('pongal-open','1')}catch{}
+ const o=document.createElement('div'),F=[["polygon(21.07% 32.44%,37.71% 32.44%,37.71% 46.90%,29.34% 44.47%,21.07% 41.74%)", 2, "40deg"], ["polygon(21.07% 41.74%,29.34% 44.47%,37.71% 46.90%,37.71% 55.17%,21.07% 55.17%)", 1, "25deg"], ["polygon(21.07% 55.17%,37.71% 55.17%,37.71% 59.30%,33.99% 66.53%,21.07% 66.53%)", 0, "-35deg"], ["polygon(78.93% 32.44%,62.29% 32.44%,62.29% 46.90%,70.66% 44.47%,78.93% 41.74%)", 2, "-40deg"], ["polygon(78.93% 41.74%,70.66% 44.47%,62.29% 46.90%,62.29% 55.17%,78.93% 55.17%)", 1, "-25deg"], ["polygon(78.93% 55.17%,62.29% 55.17%,62.29% 59.30%,66.01% 66.53%,78.93% 66.53%)", 0, "35deg"]],i=(c,s='')=>`<img class="${c}" src="logo.webp" alt="" style="${s}">`;o.id='open';o.setAttribute('aria-hidden','true');document.body.prepend(o);
+ let done=false;const end=cut=>{if(done)return;done=true;const L=document.querySelector('#logo'),s=o.querySelector('.st');if(s&&!cut&&L){const a=s.getBoundingClientRect(),b=L.getBoundingClientRect();if(b.width&&b.bottom>0)s.style.transform=`translate(${b.left-a.left}px,${b.top-a.top}px) scale(${b.width/a.width})`}o.classList.add('go');if(cut)o.classList.add('cut');o.style.pointerEvents='none';setTimeout(()=>o.remove(),560)};
+ o.onclick=()=>end(true);const p=new Image();p.src='logo.webp';const late=setTimeout(()=>end(true),1500);
+ p.decode().then(()=>{clearTimeout(late);if(done)return;o.innerHTML='<div class="st"><i class="dc"></i>'+i('rg')+F.map(f=>i('ft',`clip-path:${f[0]};--d:${f[1]};--r:${f[2]}`)).join('')+i('fl')+i('vl')+i('whole')+'<i class="sh"></i></div>';setTimeout(end,2150)},()=>{clearTimeout(late);end(true)})}
+opening();
+</script>
 <header><div class="in">
-<div class="hbar"><span id="pill" class="pill" role="status"><i></i><span id="pillT">Connecting</span></span><span class="hr"><button id="lng" aria-label="Language"></button><button id="toSign">Committee sign in</button></span></div>
+<div class="hbar"><button id="logo" aria-label="Play the opening"><img src="logo.webp" width="48" height="48" alt=""></button><span id="pill" class="pill" role="status"><i></i><span id="pillT">Connecting</span></span><span class="hr"><button id="lng" aria-label="Language"></button><button id="toSign">Committee sign in</button></span></div>
 <div class="ttl"><h1 id="ttl">Pongal festival fund</h1><p id="vil"></p></div>
 <div id="got">₹0</div><p id="gotof">Loading</p><div class="bar"><i id="gotbar" style="width:0"></i></div>
 <svg viewBox="0 -14 200 184" aria-hidden="true"><g stroke-linecap="round" fill="none"><path d="M28 168 48 12M166 168 146 12" stroke="#5b2140" stroke-width="10"/><path d="m31 142 8 1M36 108l8 1M40 74l8 1M44 40l8 1M159 142l-8 1M154 108l-8 1M150 74l-8 1M146 40l-8 1" stroke="#c98aa5" stroke-width="3"/><path d="M48 14C30 4 14 14 6 34M48 14C44-2 62-4 78 8M146 14c18-10 34 0 42 20M146 14c4-16-14-18-30-6" stroke="#3f7d35" stroke-width="7"/></g><path d="M62 78c-34 26-26 78 8 84h50c34-6 42-58 8-84z" fill="#b5482a"/><path d="M128 78c34 26 26 78-8 84h-18c30-14 38-56 14-84z" fill="#8d3019"/><path d="M58 66h74v13H58z" fill="#d06a3c"/><path d="M56 68c-2-18 12-24 20-16 6-16 30-16 36-1 12-6 24 4 20 17-4 12-12 4-16 12-5 11-13 3-17-3-7 9-17 3-21-3-8 8-20 6-22-6z" fill="#fffaf0"/><path d="M52 112q43 16 86 0" stroke="#f7d36a" stroke-width="5" fill="none"/><g fill="#fffaf0"><circle cx="75" cy="133" r="4"/><circle cx="95" cy="136" r="4"/><circle cx="115" cy="133" r="4"/></g></svg>
@@ -405,7 +434,7 @@ async function setAl(){if(alOn())AL=false;else{let p='denied';try{p=await Notifi
 function toast(a,b){const T=$('toast'),d=document.createElement('div'),L=x=>LANG.ui==='ta'?tr(x):x;d.className='tst';d.innerHTML=BELL+`<span><b>${esc(a)}</b>${b.map(x=>`<small>${esc(x)}</small>`).join('')}</span>`;
  while(T.children.length>2)T.firstChild.remove();T.append(d);try{if(T.matches(':popover-open'))T.hidePopover();T.showPopover()}catch{}
  setTimeout(()=>{d.classList.add('bye');setTimeout(()=>{d.remove();if(!T.children.length)try{T.hidePopover()}catch{}},400)},6500);
- if(document.hidden&&alOn())navigator.serviceWorker.ready.then(g=>g.showNotification(L(a),{body:b.map(L).join('\n'),icon:'app-192.png',tag:'pongal-'+Date.now(),vibrate:[120,60,120]})).catch(()=>{})}
+ if(document.hidden&&alOn())navigator.serviceWorker.ready.then(g=>g.showNotification(L(a),{body:b.map(L).join('\n'),icon:'logo-192.png',tag:'pongal-'+Date.now(),vibrate:[120,60,120]})).catch(()=>{})}
 const flash=()=>{const e=$('lGot').closest('.card');if(calm())return;e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')};
 /* Visitors: compare the public totals. They carry no house names. */
 let pubWas=null;function pubNews(p){const o=pubWas;pubWas=p;if(me||back||!o||!p)return;const up=Object.keys(ST).map(k=>[k,num(p.st?.[k]?.a)-num(o.st?.[k]?.a)]).filter(x=>x[1]>0),x=num(p.inc)-num(o.inc);
